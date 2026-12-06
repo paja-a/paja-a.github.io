@@ -1,0 +1,4132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F3EFE7" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>관제탑 · Control Tower</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --r-sm: 6px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-full: 9999px;
+      --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+                   'Apple SD Gothic Neo', 'Noto Sans CJK KR', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      --font-serif: 'KoPubBatang', 'Noto Serif CJK KR', 'AppleMyungjo', Georgia, serif;
+      --reader-size: 16.5px;
+      --reader-lh: 1.86;
+      --measure: 680px;
+    }
+
+    /* Theme 1: 서재 (Paper) — Prussian Slate Accent */
+    body[data-theme="paper"] {
+      --bg: #F3EFE7;
+      --surface: #FCFBF9;
+      --elevated: #FFFFFF;
+      --tint: rgba(38, 35, 31, 0.055);
+      --tint-hover: rgba(38, 35, 31, 0.09);
+      --ink: #171614;
+      --ink-body: rgba(30, 28, 25, 0.88);
+      --ink-muted: rgba(38, 35, 31, 0.61);
+      --ink-faint: rgba(38, 35, 31, 0.43);
+      --rule: rgba(92, 86, 76, 0.14);
+      --rule-strong: rgba(92, 86, 76, 0.28);
+      --card-border: rgba(92, 86, 76, 0.14);
+      --card-shadow: none;
+      --interact-hover: rgba(23, 22, 20, 0.055);
+      --interact-active: rgba(23, 22, 20, 0.12);
+      --accent: #24466B;
+      --accent-soft: rgba(36, 70, 107, 0.08);
+      --accent-ink: #FFFFFF;
+      --labor-hand: #8A3324;
+      --labor-hand-soft: rgba(138, 51, 36, 0.085);
+      --labor-mind: #24466B;
+      --labor-mind-soft: rgba(36, 70, 107, 0.085);
+      --mark-bg: #EFE0A8;
+      --mark-ink: #171614;
+      --ok: #285B41;
+      --ok-soft: rgba(40, 91, 65, 0.08);
+      --warn: #8B5A1E;
+      --warn-soft: rgba(139, 90, 30, 0.09);
+      --shadow-1: 0 1px 2px rgba(23, 22, 20, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
+      --sheet-shadow: 0 8px 24px rgba(23, 22, 20, 0.12), 0 2px 6px rgba(23, 22, 20, 0.06);
+    }
+
+    /* Theme 2: 야간 (Night Study) */
+    body[data-theme="night"] {
+      --bg: #131210;
+      --surface: #1B1917;
+      --elevated: #2A2724;
+      --tint: rgba(247, 245, 240, 0.06);
+      --tint-hover: rgba(247, 245, 240, 0.10);
+      --ink: #F7F5F0;
+      --ink-body: rgba(247, 245, 240, 0.88);
+      --ink-muted: rgba(247, 245, 240, 0.61);
+      --ink-faint: rgba(247, 245, 240, 0.43);
+      --rule: rgba(247, 245, 240, 0.10);
+      --rule-strong: rgba(247, 245, 240, 0.24);
+      --card-border: rgba(247, 245, 240, 0.12);
+      --card-shadow: none;
+      --interact-hover: rgba(247, 245, 240, 0.075);
+      --interact-active: rgba(247, 245, 240, 0.16);
+      --accent: #84ACD6;
+      --accent-soft: rgba(132, 172, 214, 0.14);
+      --accent-ink: #131210;
+      --labor-hand: #D98E73;
+      --labor-hand-soft: rgba(217, 142, 115, 0.14);
+      --labor-mind: #84ACD6;
+      --labor-mind-soft: rgba(132, 172, 214, 0.14);
+      --mark-bg: rgba(218, 174, 96, 0.30);
+      --mark-ink: #F7F5F0;
+      --ok: #7AB193;
+      --ok-soft: rgba(122, 177, 147, 0.14);
+      --warn: #D7A667;
+      --warn-soft: rgba(215, 166, 103, 0.14);
+      --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.40);
+      --sheet-shadow: 0 12px 32px rgba(0, 0, 0, 0.56);
+    }
+
+    /* Theme 3: BOOX 팔마 등 E-Ink 단말기 전용 (1-Bit 무모션·무디더링) */
+    body[data-theme="eink"] {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --elevated: #FFFFFF;
+      --tint: #FFFFFF;
+      --tint-hover: #FFFFFF;
+      --ink: #000000;
+      --ink-body: #000000;
+      --ink-muted: #1F1F1F;
+      --ink-faint: #4A4A4A;
+      --rule: #000000;
+      --rule-strong: #000000;
+      --card-border: #000000;
+      --card-shadow: none;
+      --interact-hover: #FFFFFF;
+      --interact-active: #000000;
+      --accent: #000000;
+      --accent-soft: #FFFFFF;
+      --accent-ink: #FFFFFF;
+      --labor-hand: #000000;
+      --labor-hand-soft: #FFFFFF;
+      --labor-mind: #000000;
+      --labor-mind-soft: #FFFFFF;
+      --mark-bg: #FFFFFF;
+      --mark-ink: #000000;
+      --ok: #000000;
+      --ok-soft: #FFFFFF;
+      --warn: #000000;
+      --warn-soft: #FFFFFF;
+      --shadow-1: none;
+      --sheet-shadow: none;
+    }
+
+    body[data-theme="eink"],
+    body[data-theme="eink"] *,
+    body[data-theme="eink"] *::before,
+    body[data-theme="eink"] *::after {
+      transition: none !important;
+      animation: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      letter-spacing: 0.0096em;
+      font-feature-settings: "ss20", "calt", "kern";
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      text-spacing-trim: trim-start;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+      border: 0;
+      background: none;
+      padding: 0;
+      margin: 0;
+    }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .num-tab { font-variant-numeric: tabular-nums; }
+
+    /* ============================================================
+       MASTHEAD (Top Bar)
+       ============================================================ */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+      min-height: calc(56px + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .masthead-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    /* Segment Navigation */
+    .top-nav,
+    .theme-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--tint);
+      padding: 3px;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+    }
+
+    .top-nav button,
+    .theme-strip button {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.0145em;
+      padding: 6px 14px;
+      border-radius: calc(var(--r-md) - 2px);
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 140ms ease, color 140ms ease;
+    }
+
+    .theme-strip button {
+      font-size: 13px;
+      letter-spacing: 0.0194em;
+      padding: 5px 10px;
+      flex: 1;
+      text-align: center;
+    }
+
+    .top-nav button:hover,
+    .theme-strip button:hover {
+      color: var(--ink);
+    }
+
+    .top-nav button.active,
+    .theme-strip button.active {
+      background: var(--elevated);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-1);
+    }
+
+    body[data-theme="night"] .top-nav button.active,
+    body[data-theme="night"] .theme-strip button.active {
+      background: #332F2B;
+      border-color: rgba(247, 245, 240, 0.15);
+    }
+
+    body[data-theme="eink"] .top-nav,
+    body[data-theme="eink"] .theme-strip {
+      border: 1px solid #000000;
+      background: #FFFFFF;
+    }
+
+    body[data-theme="eink"] .top-nav button.active,
+    body[data-theme="eink"] .theme-strip button.active {
+      background: #000000;
+      color: #FFFFFF;
+      border-color: #000000;
+    }
+
+    .mast-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover { background: var(--interact-hover); }
+
+    body[data-theme="eink"] .icon-btn {
+      border: 1.25px solid #000000;
+      background: #FFFFFF;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--r-full);
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+    .sync-dot.warn { background: var(--warn); }
+    .sync-dot.offline { background: var(--ink-faint); }
+    body[data-theme="eink"] .sync-dot { background: #000000; }
+
+    /* ============================================================
+       AA POPOVER (Typography & Theme Settings)
+       ============================================================ */
+    .aa-popover {
+      position: fixed;
+      top: calc(62px + env(safe-area-inset-top, 0px));
+      right: 20px;
+      width: 280px;
+      max-width: calc(100vw - 32px);
+      background: var(--elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-lg);
+      box-shadow: var(--sheet-shadow);
+      padding: 16px;
+      z-index: 90;
+      display: none;
+    }
+    .aa-popover.open { display: block; }
+    body[data-theme="eink"] .aa-popover {
+      border: 1.5px solid #000000;
+    }
+
+    .aa-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .aa-row:last-child { margin-bottom: 0; }
+    .aa-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    .size-stepper {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--tint);
+      border-radius: var(--r-md);
+      padding: 3px;
+    }
+    .size-stepper button {
+      height: 30px;
+      border-radius: calc(var(--r-md) - 2px);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      background: var(--elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    .size-stepper span {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 6px;
+      color: var(--ink);
+    }
+    body[data-theme="eink"] .size-stepper {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+    }
+    body[data-theme="eink"] .size-stepper button {
+      border: 1px solid #000000;
+    }
+
+    /* ============================================================
+       SHARED PAGE FOLIO SHELL & HEADERS
+       ============================================================ */
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .folio-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .folio-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .folio-h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: -0.0253em;
+      color: var(--ink);
+    }
+
+    .folio-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.0145em;
+      color: var(--ink-muted);
+    }
+
+    .header-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.014em;
+      color: var(--ink);
+    }
+
+    .section-meta {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    /* Collapsible Editorial Note */
+    .folio-note {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      margin-bottom: 18px;
+    }
+    .folio-note summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .folio-note summary::-webkit-details-marker { display: none; }
+    .folio-note summary::after {
+      content: '+';
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .folio-note[open] summary::after { content: '−'; }
+    .folio-note-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--rule);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-body);
+    }
+    body[data-theme="eink"] .folio-note {
+      border: 1.25px solid #000000;
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.0194em;
+      padding: 6px 12px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .filter-chip:hover { color: var(--ink); background: var(--interact-hover); }
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    body[data-theme="eink"] .filter-chip {
+      border: 1px solid #666666;
+      background: #FFFFFF;
+      color: #000000;
+    }
+    body[data-theme="eink"] .filter-chip.active {
+      background: #000000;
+      border-color: #000000;
+      color: #FFFFFF;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.0252em;
+      padding: 3px 8px;
+      border-radius: var(--r-sm);
+      background: var(--tint);
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .meta-chip.accent { background: var(--accent-soft); color: var(--accent); }
+    .meta-chip.hand { background: var(--labor-hand-soft); color: var(--labor-hand); }
+    .meta-chip.mind { background: var(--labor-mind-soft); color: var(--labor-mind); }
+    .meta-chip.ok { background: var(--ok-soft); color: var(--ok); }
+    .meta-chip.warn { background: var(--warn-soft); color: var(--warn); }
+
+    body[data-theme="eink"] .meta-chip {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #666666;
+    }
+    body[data-theme="eink"] .meta-chip.accent,
+    body[data-theme="eink"] .meta-chip.warn {
+      border: 1.25px solid #000000;
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       VIEW 1: WEEKLY BLOCK BOARD
+       ============================================================ */
+    .draft-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 15px;
+      border-radius: var(--r-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.0194em;
+      color: var(--ink-body);
+      margin-bottom: 18px;
+    }
+    body[data-theme="eink"] .draft-banner {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+      border-left: 4px solid #000000;
+    }
+
+    .capacity-strip {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    body[data-theme="eink"] .capacity-strip {
+      border: 1.25px solid #000000;
+    }
+
+    .cap-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .kpi-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.014em;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-faint);
+    }
+
+    .balance-row {
+      margin-top: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .balance-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--r-full);
+      background: var(--tint);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+
+    .bal-seg-hand { background: var(--labor-hand); height: 100%; }
+    .bal-seg-mind { background: var(--labor-mind); height: 100%; }
+    .bal-seg-buf  { background: var(--ok); opacity: 0.45; height: 100%; }
+
+    body[data-theme="eink"] .balance-bar {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      gap: 0;
+    }
+    body[data-theme="eink"] .bal-seg-hand {
+      background: #000000;
+      border-right: 2px solid #FFFFFF;
+    }
+    body[data-theme="eink"] .bal-seg-mind {
+      background: repeating-linear-gradient(
+        -45deg,
+        #000000 0px,
+        #000000 2px,
+        #FFFFFF 2px,
+        #FFFFFF 5px
+      );
+      border-right: 1px solid #000000;
+    }
+    body[data-theme="eink"] .bal-seg-buf {
+      background: #FFFFFF;
+      opacity: 1;
+    }
+
+    .balance-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .legend-swatch.hand { background: var(--labor-hand); }
+    .legend-swatch.mind { background: var(--labor-mind); }
+    .legend-swatch.buf  { background: transparent; border: 1.5px dashed var(--ok); }
+
+    body[data-theme="eink"] .legend-swatch.hand { background: #000000; }
+    body[data-theme="eink"] .legend-swatch.mind {
+      background: repeating-linear-gradient(-45deg, #000 0, #000 1.5px, #fff 1.5px, #fff 4px);
+      border: 1px solid #000;
+    }
+    body[data-theme="eink"] .legend-swatch.buf { border: 1.25px dashed #000000; }
+
+    /* Mobile Day Switcher */
+    .day-switcher {
+      display: none;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .day-pill {
+      height: 34px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .day-pill.active {
+      background: var(--ink);
+      color: var(--elevated);
+      border-color: var(--ink);
+    }
+    body[data-theme="eink"] .day-pill {
+      border: 1px solid #666666;
+      color: #000000;
+    }
+    body[data-theme="eink"] .day-pill.active {
+      background: #000000;
+      color: #FFFFFF;
+      border-color: #000000;
+    }
+
+    /* 7-Day Block Grid */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .day-col-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 8px 4px;
+      border-top: 2px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .day-col.is-weekend .day-col-head {
+      border-top-color: var(--accent);
+    }
+
+    .day-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.0145em;
+      color: var(--ink);
+    }
+
+    .day-hours {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    .day-empty {
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--r-md);
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-faint);
+    }
+
+    .block-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--r-md);
+      padding: 11px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: none;
+      text-align: left;
+      width: 100%;
+      position: relative;
+      cursor: pointer;
+    }
+    .block-card:hover { background: var(--elevated); }
+    .block-card[data-kind="hand"] { border-left-color: var(--labor-hand); }
+    .block-card[data-kind="mind"] { border-left-color: var(--labor-mind); }
+    .block-card[data-kind="buffer"] {
+      background: transparent;
+      border: 1.25px dashed var(--rule-strong);
+      border-left: 3px dashed var(--ok);
+    }
+
+    .block-card.is-done {
+      opacity: 0.58;
+    }
+    .block-card.is-done .block-title {
+      text-decoration: line-through;
+    }
+
+    body[data-theme="eink"] .block-card {
+      border: 1.25px solid #000000;
+      border-left: 4px solid #000000;
+      background: #FFFFFF;
+    }
+    body[data-theme="eink"] .block-card[data-kind="buffer"] {
+      border: 1.25px dashed #000000;
+      border-left: 3px dashed #000000;
+    }
+    body[data-theme="eink"] .block-card.is-done {
+      opacity: 1;
+      border-style: dotted;
+    }
+
+    .block-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .block-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .block-slot {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.0311em;
+      color: var(--ink-faint);
+    }
+
+    .block-code {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.0311em;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--tint);
+      color: var(--ink);
+    }
+    .block-card[data-kind="hand"] .block-code { background: var(--labor-hand-soft); color: var(--labor-hand); }
+    .block-card[data-kind="mind"] .block-code { background: var(--labor-mind-soft); color: var(--labor-mind); }
+    .block-card[data-kind="buffer"] .block-code { background: var(--ok-soft); color: var(--ok); }
+
+    body[data-theme="eink"] .block-code {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      border: 1px solid #666666;
+    }
+
+    .block-check {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--r-full);
+      border: 1.5px solid var(--rule-strong);
+      background: var(--elevated);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: transparent;
+    }
+    .block-card.is-done .block-check {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    body[data-theme="eink"] .block-check {
+      border: 1.5px solid #000000;
+      background: #FFFFFF;
+    }
+    body[data-theme="eink"] .block-card.is-done .block-check {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .block-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.002em;
+      color: var(--ink);
+    }
+
+    .block-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px solid var(--rule);
+      font-size: 11.5px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    .block-moved-dot {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Must / Hold 2-column split */
+    .priority-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1.5px solid var(--rule-strong);
+    }
+
+    .prio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prio-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "num title status"
+        ". details details";
+      gap: 6px 12px;
+      align-items: baseline;
+    }
+    body[data-theme="eink"] .prio-card {
+      border: 1.25px solid #000000;
+    }
+
+    .prio-num {
+      grid-area: num;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+    .prio-title {
+      grid-area: title;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+    .prio-status {
+      grid-area: status;
+      justify-self: end;
+    }
+    .prio-details {
+      grid-area: details;
+      font-size: 13px;
+      letter-spacing: 0.0194em;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hold-panel {
+      background: var(--bg);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-lg);
+      padding: 16px;
+    }
+    body[data-theme="eink"] .hold-panel {
+      border: 1.25px dashed #000000;
+    }
+
+    .hold-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hold-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .hold-item:first-child { padding-top: 2px; }
+
+    .hold-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .hold-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+    .hold-reason {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       VIEW 2: PORTFOLIO HUB & APP LAUNCHER
+       ============================================================ */
+    .bottleneck-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .bottleneck-item {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-left: 3px solid var(--warn);
+      border-radius: var(--r-md);
+      padding: 12px 15px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-body);
+    }
+    body[data-theme="eink"] .bottleneck-item {
+      border: 1.25px solid #000000;
+      border-left: 4px solid #000000;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: none;
+    }
+    body[data-theme="eink"] .project-card {
+      border: 1.25px solid #000000;
+    }
+
+    .proj-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "num title status"
+        ". details details";
+      gap: 5px 10px;
+      align-items: center;
+    }
+
+    .proj-code {
+      grid-area: num;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: var(--r-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    body[data-theme="eink"] .proj-code {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .proj-title {
+      grid-area: title;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.412;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+
+    .proj-status {
+      grid-area: status;
+      justify-self: end;
+    }
+
+    .proj-meta {
+      grid-area: details;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    .proj-wip-list {
+      margin: 0;
+      padding: 12px 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .proj-wip-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--ink-body);
+    }
+
+    .proj-wip-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 6px;
+      height: 1px;
+      background: var(--ink-faint);
+    }
+    body[data-theme="eink"] .proj-wip-list li::before { background: #000000; }
+
+    .proj-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--r-md);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--elevated);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+    }
+    .btn-secondary:hover { background: var(--interact-hover); }
+
+    body[data-theme="eink"] .btn-primary {
+      background: #000000;
+      color: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    body[data-theme="eink"] .btn-secondary {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.25px solid #000000;
+    }
+
+    .expansion-card {
+      background: transparent;
+      border: 1.25px dashed var(--rule-strong);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    body[data-theme="eink"] .expansion-card {
+      border: 1.25px dashed #000000;
+    }
+
+    /* ============================================================
+       VIEW 3: MASTER ROADMAP & INCUBATOR
+       ============================================================ */
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .milestone-entry {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 15px 18px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "num title status"
+        ". details details";
+      gap: 6px 14px;
+      align-items: baseline;
+    }
+    body[data-theme="eink"] .milestone-entry {
+      border: 1.25px solid #000000;
+    }
+
+    .ms-id {
+      grid-area: num;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .ms-title {
+      grid-area: title;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+    .ms-status {
+      grid-area: status;
+      justify-self: end;
+    }
+    .ms-details {
+      grid-area: details;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .incubator-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .inc-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 15px 17px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .inc-card:hover { background: var(--elevated); }
+    body[data-theme="eink"] .inc-card {
+      border: 1.25px solid #000000;
+    }
+
+    /* ============================================================
+       VIEW 4: EDITORIAL DOCUMENT READER (Split-Pane + Mobile Reading)
+       ============================================================ */
+    .reader-workspace {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      min-height: calc(100vh - 57px);
+    }
+
+    .index-rail {
+      background: var(--bg);
+      border-right: 1px solid var(--rule);
+      padding: 18px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rail-search {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      font-size: 14px;
+      letter-spacing: 0.0145em;
+      color: var(--ink);
+    }
+    .rail-search::placeholder { color: var(--ink-faint); }
+    body[data-theme="eink"] .rail-search {
+      border: 1.25px solid #000000;
+    }
+
+    .rail-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      padding: 4px 4px 2px;
+    }
+
+    .work-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .work-entry {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-md);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: none;
+    }
+    .work-entry:hover { background: var(--elevated); }
+    .work-entry.selected {
+      background: var(--elevated);
+      border-color: var(--accent);
+      border-left: 3px solid var(--accent);
+    }
+    body[data-theme="eink"] .work-entry {
+      border: 1.25px solid #000000;
+    }
+    body[data-theme="eink"] .work-entry.selected {
+      border: 2px solid #000000;
+      background: #000000;
+      color: #FFFFFF;
+    }
+    body[data-theme="eink"] .work-entry.selected .work-entry-meta {
+      color: #FFFFFF;
+    }
+
+    .work-entry-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.004em;
+    }
+    .work-entry-meta {
+      font-size: 12px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    .reader-pane {
+      background: var(--surface);
+      min-width: 0;
+    }
+    body[data-theme="eink"] .reader-pane {
+      background: #FFFFFF;
+    }
+
+    .reader-mobile-top {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      min-height: calc(52px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 20px 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .reader-mobile-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+      text-align: center;
+    }
+
+    .article-canvas {
+      max-width: calc(var(--measure) + 64px);
+      margin: 0 auto;
+      padding: 34px 32px 72px;
+    }
+
+    .article-head {
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--rule-strong);
+      margin-bottom: 26px;
+    }
+
+    .article-h1 {
+      margin: 8px 0 10px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.0253em;
+      color: var(--ink);
+    }
+
+    .article-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+
+    /* Prose Typography */
+    .prose {
+      font-family: var(--font-sans);
+      font-size: var(--reader-size);
+      line-height: var(--reader-lh);
+      letter-spacing: 0.004em;
+      color: var(--ink-body);
+    }
+    body[data-font="serif"] .prose {
+      font-family: var(--font-serif);
+    }
+    .prose h1, .prose h2, .prose h3, .prose h4 {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      font-weight: 700;
+      margin: 1.8em 0 0.65em;
+    }
+    .prose h2 {
+      font-size: 19px;
+      line-height: 1.38;
+      letter-spacing: -0.014em;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .prose h3 {
+      font-size: 17px;
+      line-height: 1.412;
+      letter-spacing: -0.005em;
+    }
+    .prose p { margin: 0 0 1.05em; }
+    .prose hr {
+      border: 0;
+      border-top: 1px solid var(--rule);
+      margin: 24px 0;
+    }
+    .prose blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      font-size: 0.94em;
+      color: var(--ink-body);
+    }
+    body[data-theme="eink"] .prose blockquote {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      border-left: 4px solid #000000;
+    }
+    .prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      background: var(--tint);
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    body[data-theme="eink"] .prose code {
+      background: #FFFFFF;
+      border: 1px solid #666666;
+    }
+    .prose pre {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .prose pre code { background: none; border: 0; padding: 0; }
+    .prose ul, .prose ol {
+      margin: 0 0 1.1em;
+      padding-left: 20px;
+    }
+    .prose ul { list-style: none; padding-left: 0; }
+    .prose ul > li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+    .prose ul > li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.85em;
+      width: 6px;
+      height: 1px;
+      background: var(--ink-faint);
+    }
+    .prose ul ul {
+      margin: 6px 0 4px 4px;
+      padding-left: 14px;
+      border-left: 1px solid var(--rule);
+    }
+    .prose a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Editorial Table + Zero-Overflow Mobile Stack */
+    .table-wrap {
+      margin: 18px 0;
+      width: 100%;
+    }
+    table.ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    table.ed-table th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+      padding: 8px 10px;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--bg);
+    }
+    table.ed-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-body);
+    }
+
+    .doc-pager-links {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pager-btn {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pager-btn.next { text-align: right; }
+    .pager-dir { font-size: 11px; font-weight: 600; color: var(--ink-faint); }
+    .pager-label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    body[data-theme="eink"] .pager-btn { border: 1.25px solid #000000; background: #FFFFFF; }
+
+    /* ============================================================
+       MODAL & MOBILE BOTTOM SHEET
+       ============================================================ */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 22, 20, 0.45);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .sheet-backdrop.open { display: flex; }
+    body[data-theme="eink"] .sheet-backdrop {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-lg);
+      box-shadow: var(--sheet-shadow);
+      padding: 20px;
+    }
+    body[data-theme="eink"] .modal-sheet {
+      border: 2px solid #000000;
+      background: #FFFFFF;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.014em;
+    }
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--rule);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .move-day-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+    .move-day-btn {
+      height: 36px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .move-day-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    body[data-theme="eink"] .move-day-btn { border: 1px solid #000000; }
+    body[data-theme="eink"] .move-day-btn.active { background: #000000; color: #FFFFFF; }
+
+    .token-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .repo-sync-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .repo-sync-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--r-md);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      font-size: 12.5px;
+    }
+
+    .qr-panel {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--r-lg);
+      border: 1px solid var(--rule-strong);
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .qr-panel.open { display: flex; }
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      padding: 8px;
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-frame svg { width: 100%; height: 100%; display: block; }
+    .sr-only-field {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    /* Lock Screen */
+    .lock-screen {
+      max-width: 480px;
+      margin: 56px auto;
+      padding: 0 20px;
+    }
+    .lock-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--elevated);
+      padding: 9px 16px;
+      border-radius: var(--r-full);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--sheet-shadow);
+      z-index: 120;
+      display: none;
+      white-space: nowrap;
+    }
+    .toast.show { display: block; }
+    body[data-theme="eink"] .toast {
+      background: #000000;
+      color: #FFFFFF;
+      border: 1.5px solid #000000;
+    }
+
+    /* ============================================================
+       MOBILE BOTTOM DOCK (Safe Area Aware)
+       ============================================================ */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-top: 1px solid var(--rule-strong);
+      height: auto;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    body[data-theme="eink"] .mobile-dock {
+      background: #FFFFFF;
+      border-top: 1.5px solid #000000;
+    }
+
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: var(--r-md);
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.0311em;
+    }
+    .dock-btn svg { width: 20px; height: 20px; stroke-width: 1.8; }
+    .dock-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    body[data-theme="eink"] .dock-btn {
+      color: #000000;
+    }
+    body[data-theme="eink"] .dock-btn.active {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1120px) {
+      .week-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .priority-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .top-nav,
+      .brand-sub { display: none; }
+      .mobile-dock { display: grid; }
+      .folio-shell {
+        padding: 20px 20px calc(86px + env(safe-area-inset-bottom, 0px));
+      }
+      .masthead-inner { padding: 0 20px; }
+
+      .project-grid,
+      .incubator-grid { grid-template-columns: 1fr; }
+
+      /* Mobile single-column reader & distraction-free reading mode */
+      .reader-workspace {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .index-rail {
+        border-right: 0;
+        padding: 18px 20px calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+      .reader-pane { display: none; }
+
+      body.mobile-reading .masthead,
+      body.mobile-reading .mobile-dock,
+      body.mobile-reading .index-rail {
+        display: none !important;
+      }
+      body.mobile-reading .reader-pane {
+        display: block;
+      }
+      body.mobile-reading .reader-mobile-top {
+        display: flex;
+      }
+      .article-canvas {
+        padding: 22px 20px 64px;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .proj-head,
+      .prio-card,
+      .milestone-entry {
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          "num status"
+          "title title"
+          "details details";
+      }
+      .cap-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .folio-h1, .article-h1 { font-size: 24px; }
+      .prose { font-size: calc(var(--reader-size) - 1px); }
+      .day-switcher { display: grid; }
+      .week-grid { grid-template-columns: 1fr; gap: 14px; }
+      .day-col.hidden-day { display: none; }
+
+      /* Stacked Zero-Overflow Tables */
+      table.ed-table thead { display: none; }
+      table.ed-table,
+      table.ed-table tbody,
+      table.ed-table tr,
+      table.ed-table td {
+        display: block;
+        width: 100%;
+      }
+      table.ed-table tr {
+        background: var(--surface);
+        border: 1px solid var(--card-border);
+        border-radius: var(--r-lg);
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        box-shadow: none;
+      }
+      body[data-theme="eink"] table.ed-table tr {
+        border: 1.25px solid #000000;
+        background: #FFFFFF;
+      }
+      table.ed-table td {
+        border-bottom: 1px solid var(--rule);
+        padding: 7px 0;
+      }
+      table.ed-table td:last-child { border-bottom: 0; }
+      table.ed-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.0311em;
+        color: var(--ink-faint);
+        margin-bottom: 2px;
+      }
+      table.ed-table td[data-short="1"] {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      table.ed-table td[data-short="1"]::before {
+        margin-bottom: 0;
+        flex-shrink: 0;
+      }
+      .doc-pager-links { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .folio-header {
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        gap: 10px;
+      }
+      .capacity-strip {
+        padding: 14px 15px;
+        margin-bottom: 14px;
+      }
+      .sheet-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-sheet {
+        max-width: 100%;
+        border-radius: 12px 12px 0 0;
+        border-bottom: 0;
+        padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      }
+      .draft-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 13px;
+        margin-bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="paper" data-font="sans">
+  <!-- GLOBAL MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <span class="brand-mark">관제탑</span>
+        <span class="brand-sub">Control Tower</span>
+      </div>
+
+      <nav class="top-nav" aria-label="주요 화면">
+        <button type="button" data-nav="weekly" class="active">주간 블럭</button>
+        <button type="button" data-nav="portfolio">포트폴리오</button>
+        <button type="button" data-nav="roadmap">로드맵</button>
+        <button type="button" data-nav="docs">문서</button>
+      </nav>
+
+      <div class="mast-actions">
+        <button type="button" class="icon-btn" id="open-sync-btn" aria-label="저장소 동기화">
+          <span class="sync-dot" id="sync-dot"></span>
+          <span id="sync-btn-label">동기화</span>
+        </button>
+        <button type="button" class="icon-btn" id="open-aa-btn" aria-label="화면 및 글꼴 설정">Aa</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AA TYPOGRAPHY & THEME POPOVER -->
+  <aside class="aa-popover" id="aa-popover" aria-label="화면 및 읽기 설정">
+    <div class="aa-row">
+      <span class="aa-label">화면 테마</span>
+      <div class="theme-strip" id="theme-strip">
+        <button type="button" data-set-theme="paper" class="active">서재</button>
+        <button type="button" data-set-theme="eink">E-Ink</button>
+        <button type="button" data-set-theme="night">야간</button>
+      </div>
+    </div>
+    <div class="aa-row">
+      <span class="aa-label">문서 본문 서체</span>
+      <div class="theme-strip" id="font-strip">
+        <button type="button" data-set-font="sans" class="active">고딕</button>
+        <button type="button" data-set-font="serif">명조</button>
+      </div>
+    </div>
+    <div class="aa-row">
+      <span class="aa-label">글자 크기</span>
+      <div class="size-stepper">
+        <button type="button" id="font-dec">가−</button>
+        <span class="num-tab" id="font-size-val">16.5px</span>
+        <button type="button" id="font-inc">가+</button>
+      </div>
+    </div>
+    <div class="aa-row">
+      <span class="aa-label">줄 간격</span>
+      <div class="theme-strip" id="lh-strip">
+        <button type="button" data-set-lh="1.72">좁게</button>
+        <button type="button" data-set-lh="1.86" class="active">보통</button>
+        <button type="button" data-set-lh="2.10">넓게</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LOCK SCREEN (Public Shell without PAT & without Embedded Snapshot) -->
+  <main id="lock-view" class="lock-screen" style="display:none;">
+    <div class="lock-card">
+      <div class="eyebrow">Master Read-Only Sync</div>
+      <h1 class="folio-h1" style="font-size:23px;margin-top:4px;">관제탑 마스터 토큰 연결</h1>
+      <p class="folio-sub" style="margin-bottom:14px;"><strong>읽기 전용 마스터 토큰 1개</strong>만 등록하면 <code>관제탑</code> · <code>교양 서재</code> · <code>포리 작업실</code> · <code>알바 원고함</code>과 향후 신규 웹앱까지 재로그인 없이 모두 연결됩니다.</p>
+      <div style="font-size:13px;line-height:1.65;color:var(--ink-body);background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-md);padding:12px 14px;margin-bottom:14px;">
+        <div><strong>1.</strong> GitHub → Settings → Developer settings → <strong>Fine-grained tokens</strong></div>
+        <div><strong>2.</strong> Repository access: <strong>All repositories</strong> 선택 (향후 새 저장소 자동 포함 · 만료 1년 권장)</div>
+        <div><strong>3.</strong> Permissions → <strong>Contents: Read-only</strong> (읽기 전용 1개만) 선택 후 발급</div>
+      </div>
+      <form id="lock-pat-form" autocomplete="on">
+        <input type="text" name="username" autocomplete="username" value="paja-a-master-pat" readonly tabindex="-1" aria-hidden="true" class="sr-only-field" />
+        <input type="password" name="password" autocomplete="current-password" class="token-field" id="lock-pat-input" placeholder="github_pat_..." />
+        <button type="submit" class="btn-primary" id="lock-connect-btn" style="width:100%;">마스터 토큰 연결 · 전체 동기화</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- VIEW 1: WEEKLY BLOCK BOARD -->
+  <main id="view-weekly" class="view-panel active">
+    <div class="folio-shell">
+      <header class="folio-header">
+        <div>
+          <div class="eyebrow">Weekly Block Planner</div>
+          <h1 class="folio-h1">주간 블럭표</h1>
+          <p class="folio-sub" id="weekly-period-sub">데이터를 불러오는 중...</p>
+        </div>
+        <div class="header-meta-right">
+          <span class="meta-chip ok num-tab" id="weekly-done-chip">완료 0 / 0 블럭</span>
+          <button type="button" class="btn-secondary" id="reset-local-blocks-btn" style="display:none;height:30px;padding:0 10px;font-size:12px;">임시 이동 초기화</button>
+        </div>
+      </header>
+
+      <div id="weekly-draft-banner" class="draft-banner" style="display:none;"></div>
+
+      <!-- Capacity & Labor Balance Strip -->
+      <section class="capacity-strip" aria-label="주간 가용 시간 및 노동 균형">
+        <div class="cap-kpis" id="capacity-kpis"></div>
+        <div class="balance-row">
+          <div class="balance-bar" id="balance-bar"></div>
+          <div class="balance-legend" id="balance-legend"></div>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="chip-row" id="weekly-project-filters"></div>
+        <span class="section-meta" id="weekly-hint">블럭을 누르면 요일 이동 · 완료 체크 · 전용 웹앱 실행</span>
+      </div>
+
+      <!-- Mobile Day Switcher -->
+      <div class="day-switcher" id="day-switcher" aria-label="요일 선택"></div>
+
+      <!-- 7-Day Block Grid -->
+      <section class="week-grid" id="week-grid" aria-label="월요일~일요일 블럭 배정"></section>
+
+      <!-- Must / Should / Hold Split -->
+      <section class="priority-grid">
+        <div>
+          <div class="section-head" style="margin-top:0;">
+            <h2 class="section-h2">이번 주 핵심 집중 (Must · Should)</h2>
+            <span class="section-meta" id="must-count-meta">0건</span>
+          </div>
+          <div class="prio-list" id="must-list"></div>
+          <div class="section-head">
+            <h2 class="section-h2" style="font-size:16px;">여유 시 진행 (Should Do)</h2>
+          </div>
+          <div class="prio-list" id="should-list"></div>
+        </div>
+
+        <div>
+          <div class="section-head" style="margin-top:0;">
+            <h2 class="section-h2">이번 주 의도적 보류 (Hold)</h2>
+            <span class="section-meta">압박 해제 구역</span>
+          </div>
+          <div class="hold-panel" id="hold-list"></div>
+
+          <details class="folio-note" style="margin-top:14px;">
+            <summary>실무 채팅방 실행 지시서 (Room Dispatch)</summary>
+            <div class="folio-note-body" id="dispatch-body"></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- VIEW 2: PORTFOLIO HUB & APP LAUNCHER -->
+  <main id="view-portfolio" class="view-panel">
+    <div class="folio-shell">
+      <header class="folio-header">
+        <div>
+          <div class="eyebrow">Portfolio Command &amp; App Launcher</div>
+          <h1 class="folio-h1">프로젝트 허브</h1>
+          <p class="folio-sub" id="portfolio-sub">등록된 전체 실무 저장소의 최신 상태와 전용 웹앱을 한곳에서 관제합니다.</p>
+        </div>
+        <div class="header-meta-right" id="portfolio-header-chips"></div>
+      </header>
+
+      <div class="section-head" style="margin-top:0;">
+        <h2 class="section-h2">교차 병목 &amp; 운영 경보</h2>
+        <span class="section-meta" id="bottleneck-count-meta">실시간 점검</span>
+      </div>
+      <div class="bottleneck-list" id="bottleneck-list"></div>
+
+      <div class="section-head">
+        <h2 class="section-h2">운영 중인 프로젝트</h2>
+        <span class="section-meta" id="managed-count-meta">0개 프로젝트</span>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+
+      <div id="local-tracks-section" style="display:none;">
+        <div class="section-head">
+          <h2 class="section-h2">저장소 미개설 · 내부 트랙</h2>
+          <span class="section-meta">단기 · 초기 기획</span>
+        </div>
+        <div class="milestone-list" id="local-tracks-list"></div>
+      </div>
+
+      <details class="folio-note" style="margin-top:24px;">
+        <summary>보조 배포 저장소 &amp; 신규 프로젝트 확장 규격</summary>
+        <div class="folio-note-body" id="aux-repos-body"></div>
+      </details>
+    </div>
+  </main>
+
+  <!-- VIEW 3: MASTER ROADMAP & INCUBATOR -->
+  <main id="view-roadmap" class="view-panel">
+    <div class="folio-shell">
+      <header class="folio-header">
+        <div>
+          <div class="eyebrow">Master Roadmap &amp; Incubator</div>
+          <h1 class="folio-h1">마스터 로드맵 · 인큐베이터</h1>
+          <p class="folio-sub">전 프로젝트 핵심 마일스톤과 신규 프로젝트 사전 타당성 검증(Zero-Sum) 기록입니다.</p>
+        </div>
+      </header>
+
+      <div class="filter-bar">
+        <div class="chip-row" id="roadmap-filters"></div>
+        <span class="section-meta" id="milestone-count-meta">0건</span>
+      </div>
+      <div class="milestone-list" id="milestone-list"></div>
+
+      <div class="section-head">
+        <h2 class="section-h2">신규 프로젝트 인큐베이터</h2>
+        <span class="section-meta">incubator/</span>
+      </div>
+      <div class="incubator-grid" id="incubator-grid"></div>
+    </div>
+  </main>
+
+  <!-- VIEW 4: EDITORIAL DOCUMENT READER -->
+  <main id="view-docs" class="view-panel">
+    <div class="reader-workspace">
+      <aside class="index-rail" aria-label="문서 목록">
+        <input type="search" class="rail-search" id="doc-search-input" placeholder="문서 · 키워드 검색" aria-label="문서 검색" />
+        <div id="doc-rail-groups"></div>
+      </aside>
+
+      <section class="reader-pane" id="reader-pane">
+        <div class="reader-mobile-top">
+          <button type="button" class="icon-btn" id="mobile-back-btn" style="height:32px;padding:0 10px;">← 목록</button>
+          <span class="reader-mobile-title" id="reader-mobile-title">문서</span>
+          <button type="button" class="icon-btn" id="mobile-aa-btn" style="height:32px;padding:0 10px;">Aa</button>
+        </div>
+        <article class="article-canvas">
+          <header class="article-head" id="doc-article-head"></header>
+          <div class="prose" id="doc-prose"></div>
+          <div class="doc-pager-links" id="doc-pager"></div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- MOBILE 4-TAB BOTTOM DOCK -->
+  <nav class="mobile-dock" aria-label="모바일 하단 메뉴">
+    <button type="button" class="dock-btn active" data-nav="weekly">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/><line x1="15" y1="9" x2="15" y2="21"/></svg>
+      <span>주간 블럭</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="portfolio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>포트폴리오</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="roadmap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="12" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6h4.5a3 3 0 0 1 0 6H11a3 3 0 0 0 0 6h-2.5"/></svg>
+      <span>로드맵</span>
+    </button>
+    <button type="button" class="dock-btn" data-nav="docs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <span>문서</span>
+    </button>
+  </nav>
+
+  <!-- BLOCK INSPECTOR MODAL / BOTTOM SHEET -->
+  <div class="sheet-backdrop" id="block-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="bs-title">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="chip-row" id="bs-chips" style="margin-bottom:6px;"></div>
+          <h2 class="sheet-title" id="bs-title">블럭 상세</h2>
+        </div>
+        <button type="button" class="sheet-close" id="bs-close" aria-label="닫기">×</button>
+      </div>
+      <div id="bs-body" style="font-size:14px;line-height:1.65;color:var(--ink-body);margin-bottom:14px;"></div>
+      <div class="aa-label">요일 임시 이동 (이 기기에 저장)</div>
+      <div class="move-day-grid" id="bs-move-days"></div>
+      <div class="proj-actions" id="bs-actions"></div>
+    </div>
+  </div>
+
+  <!-- MULTI-REPO SYNC MODAL / BOTTOM SHEET -->
+  <div class="sheet-backdrop" id="sync-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Master Read-Only Sync</div>
+          <h2 class="sheet-title" id="sync-modal-title">통합 토큰 · 다중 기기 연결</h2>
+        </div>
+        <button type="button" class="sheet-close" id="sync-close" aria-label="닫기">×</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-muted);">
+        <code>All repositories · Contents: Read-only</code> 마스터 토큰 1개로 <code>관제탑</code>과 모든 하위 웹앱(<code>교양 서재</code> · <code>포리 작업실</code> · <code>알바 원고함</code>)이 공통 키(<code>paja_master_pat_v1</code>)를 공유합니다.
+      </p>
+      <div class="repo-sync-list" id="repo-sync-list"></div>
+      <form id="sync-pat-form" autocomplete="on">
+        <label class="aa-label" for="sync-pat-input" style="display:block;margin:12px 0 6px;">마스터 읽기 전용 토큰 (Fine-Grained PAT)</label>
+        <input type="text" name="username" autocomplete="username" value="paja-a-master-pat" readonly tabindex="-1" aria-hidden="true" class="sr-only-field" />
+        <input type="password" name="password" autocomplete="current-password" class="token-field" id="sync-pat-input" placeholder="github_pat_..." />
+        <div class="proj-actions">
+          <button type="submit" class="btn-primary" id="sync-now-btn" style="flex:1;">저장 · 지금 동기화</button>
+          <button type="button" class="btn-secondary" id="sync-qr-toggle-btn">다른 기기 QR</button>
+          <button type="button" class="btn-secondary" id="sync-clear-btn">해제</button>
+        </div>
+      </form>
+      <div class="qr-panel" id="qr-panel">
+        <div style="font-size:13px;font-weight:700;color:var(--ink);">다른 기기(팔마 · 폰) 카메라로 스캔</div>
+        <div class="qr-frame" id="qr-frame"></div>
+        <div style="font-size:12px;line-height:1.55;color:var(--ink-muted);">
+          오프라인 브라우저 내에서 직접 생성되며 외부 서버로 전송되지 않습니다. 접속 직후 주소창에서 토큰이 자동 삭제됩니다.
+        </div>
+        <button type="button" class="btn-secondary" id="copy-pair-link-btn" style="width:100%;">연결 링크 복사 (내 기기 전송용)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Private-Safe: MUST remain strictly empty in public docs/index.html -->
+  <script id="snapshot-b64" type="text/plain"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TOWER_OWNER = 'paja-a';
+      var TOWER_REPO = 'control-tower';
+      var TOWER_BRANCH = 'main';
+      var DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+      var SLOT_ORDER = { '오전': 1, '오후': 2, '저녁': 3, '유동': 4 };
+
+      var LS_MASTER_PAT = 'paja_master_pat_v1';
+      var LS_PREFS = 'control_tower_prefs_v1';
+      var LS_PAT   = 'control_tower_pat_v1';
+      var LS_CACHE = 'control_tower_cache_v1';
+      var LS_STATE = 'control_tower_block_state_v1';
+
+      function getPat() {
+        try {
+          return (localStorage.getItem(LS_MASTER_PAT) || localStorage.getItem(LS_PAT) || '').trim();
+        } catch (e) { return ''; }
+      }
+
+      function savePat(val) {
+        var v = String(val || '').trim();
+        if (!v) return;
+        try {
+          localStorage.setItem(LS_MASTER_PAT, v);
+          localStorage.setItem(LS_PAT, v);
+        } catch (e) {}
+      }
+
+      function clearPat() {
+        try {
+          localStorage.removeItem(LS_MASTER_PAT);
+          localStorage.removeItem(LS_PAT);
+          localStorage.removeItem(LS_CACHE);
+        } catch (e) {}
+      }
+
+      function ingestHashPat() {
+        try {
+          var h = window.location.hash || '';
+          var m = h.match(/[#&]pat=([^&]+)/);
+          if (m && m[1]) {
+            var token = decodeURIComponent(m[1]).trim();
+            if (token.length >= 10) {
+              savePat(token);
+              try {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+              } catch (e) {
+                window.location.hash = '';
+              }
+              return token;
+            }
+          }
+        } catch (e) {}
+        return '';
+      }
+
+      function isSameOriginHubUrl(url) {
+        return /^https:\/\/paja-a\.github\.io\//i.test(String(url || '')) || /^\//.test(String(url || ''));
+      }
+
+      function renderAppLink(app, cls, suffix) {
+        if (!app || !app.url) return '';
+        var same = isSameOriginHubUrl(app.url);
+        var href = app.url;
+        if (same && window.location.origin === 'https://paja-a.github.io') {
+          href = app.url.replace(/^https:\/\/paja-a\.github\.io/i, '') || '/';
+        }
+        var targetAttr = same ? '' : ' target="_blank" rel="noopener"';
+        var arrow = same ? ' →' : ' ↗';
+        return '<a class="' + cls + '" href="' + esc(href) + '"' + targetAttr + '>' + esc(app.label) + (suffix || '') + arrow + '</a>';
+      }
+
+      /* Verified 100% Offline ISO-18004 QR Code SVG Generator (Versions 1..10, Byte Mode, Level L) */
+      function makeQrSvg(text) {
+        var bytes = Array.from(new TextEncoder().encode(text));
+        var SPECS = [
+          null,
+          [1,  26,  7, 1, 0, []],
+          [2,  44, 10, 1, 0, [6, 18]],
+          [3,  70, 15, 1, 0, [6, 22]],
+          [4, 100, 20, 1, 0, [6, 26]],
+          [5, 134, 26, 1, 0, [6, 30]],
+          [6, 172, 18, 2, 0, [6, 34]],
+          [7, 196, 20, 2, 0, [6, 22, 38]],
+          [8, 242, 24, 2, 0, [6, 24, 42]],
+          [9, 292, 30, 2, 0, [6, 26, 46]],
+          [10, 346, 18, 2, 2, [6, 28, 50]]
+        ];
+        var spec = null;
+        for (var v = 1; v <= 10; v++) {
+          var s = SPECS[v];
+          var cap = s[1] - s[2] * (s[3] + s[4]);
+          var need = Math.ceil((4 + (v < 10 ? 8 : 16) + bytes.length * 8) / 8);
+          if (need <= cap) { spec = s; break; }
+        }
+        if (!spec) return '';
+        var ver = spec[0], totalCW = spec[1], ecPerBlock = spec[2], g1Blocks = spec[3], g2Blocks = spec[4], align = spec[5];
+        var totalBlocks = g1Blocks + g2Blocks;
+        var dataCap = totalCW - ecPerBlock * totalBlocks;
+
+        var bits = [];
+        function pushBits(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+        pushBits(4, 4);
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        for (var bi = 0; bi < bytes.length; bi++) pushBits(bytes[bi], 8);
+        var maxBits = dataCap * 8;
+        for (var ti = 0; ti < 4 && bits.length < maxBits; ti++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+        var dataCW = [];
+        for (var i = 0; i < bits.length; i += 8) {
+          var by = 0;
+          for (var j = 0; j < 8; j++) by = (by << 1) | bits[i + j];
+          dataCW.push(by);
+        }
+        var pads = [0xec, 0x11];
+        for (var pi = 0; dataCW.length < dataCap; pi++) dataCW.push(pads[pi & 1]);
+
+        var EXP = new Uint8Array(512), LOG = new Uint8Array(256), x = 1;
+        for (var gi = 0; gi < 255; gi++) { EXP[gi] = x; LOG[x] = gi; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+        for (var gi2 = 255; gi2 < 512; gi2++) EXP[gi2] = EXP[gi2 - 255];
+        function gfMul(a, b) { return a && b ? EXP[LOG[a] + LOG[b]] : 0; }
+        function rsRemainder(data, ecLen) {
+          var poly = [1];
+          for (var d = 0; d < ecLen; d++) {
+            var next = new Array(poly.length + 1).fill(0), fac = EXP[d];
+            for (var p = 0; p < poly.length; p++) { next[p] ^= poly[p]; next[p + 1] ^= gfMul(poly[p], fac); }
+            poly = next;
+          }
+          var rem = new Array(ecLen).fill(0);
+          for (var k = 0; k < data.length; k++) {
+            var f = data[k] ^ rem.shift(); rem.push(0);
+            if (f !== 0) { for (var m = 0; m < ecLen; m++) rem[m] ^= gfMul(poly[m + 1], f); }
+          }
+          return rem;
+        }
+
+        var shortLen = Math.floor(dataCap / totalBlocks);
+        var dataBlocks = [], ecBlocks = [], offset = 0;
+        for (var b = 0; b < totalBlocks; b++) {
+          var bLen = shortLen + (b >= g1Blocks ? 1 : 0);
+          var blk = dataCW.slice(offset, offset + bLen);
+          offset += bLen;
+          dataBlocks.push(blk);
+          ecBlocks.push(rsRemainder(blk, ecPerBlock));
+        }
+        var finalCW = [], maxDataLen = shortLen + (g2Blocks > 0 ? 1 : 0);
+        for (var c1 = 0; c1 < maxDataLen; c1++) for (var b1 = 0; b1 < totalBlocks; b1++) if (c1 < dataBlocks[b1].length) finalCW.push(dataBlocks[b1][c1]);
+        for (var c2 = 0; c2 < ecPerBlock; c2++) for (var b2 = 0; b2 < totalBlocks; b2++) finalCW.push(ecBlocks[b2][c2]);
+
+        var size = ver * 4 + 17;
+        var mat = [], isFunc = [];
+        for (var r0 = 0; r0 < size; r0++) { mat.push(new Int8Array(size).fill(-1)); isFunc.push(new Uint8Array(size)); }
+        function setFunc(r, c, val) { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = val ? 1 : 0; isFunc[r][c] = 1; } }
+        function drawFinder(fr, fc) {
+          for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+            var rr = fr + dr, cc = fc + dc;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            var dist = Math.max(Math.abs(dr - 3), Math.abs(dc - 3));
+            setFunc(rr, cc, dist !== 2 && dist !== 4);
+          }
+        }
+        drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+        for (var t = 8; t < size - 8; t++) { setFunc(6, t, (t & 1) === 0); setFunc(t, 6, (t & 1) === 0); }
+        for (var ai = 0; ai < align.length; ai++) {
+          for (var aj = 0; aj < align.length; aj++) {
+            if ((ai === 0 && aj === 0) || (ai === 0 && aj === align.length - 1) || (ai === align.length - 1 && aj === 0)) continue;
+            var ar = align[ai], ac = align[aj];
+            for (var dr2 = -2; dr2 <= 2; dr2++) for (var dc2 = -2; dc2 <= 2; dc2++) setFunc(ar + dr2, ac + dc2, Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1);
+          }
+        }
+        for (var fi = 0; fi < 9; fi++) { if (!isFunc[8][fi]) setFunc(8, fi, 0); if (!isFunc[fi][8]) setFunc(fi, 8, 0); }
+        for (var fi2 = 0; fi2 < 8; fi2++) { setFunc(8, size - 1 - fi2, 0); setFunc(size - 1 - fi2, 8, 0); }
+        setFunc(size - 8, 8, 1);
+        if (ver >= 7) {
+          var vr = ver;
+          for (var vi = 0; vi < 12; vi++) vr = (vr << 1) ^ ((vr >>> 11) * 0x1f25);
+          var vBits = (ver << 12) | vr;
+          for (var vb = 0; vb < 18; vb++) {
+            var vbit = (vBits >>> vb) & 1, va = size - 11 + (vb % 3), vbb = Math.floor(vb / 3);
+            setFunc(va, vbb, vbit); setFunc(vbb, va, vbit);
+          }
+        }
+
+        var allBits = [];
+        for (var fcw = 0; fcw < finalCW.length; fcw++) for (var kb = 7; kb >= 0; kb--) allBits.push((finalCW[fcw] >>> kb) & 1);
+        var bitIdx = 0;
+        for (var right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          var upward = (((right + 1) & 2) === 0);
+          for (var vert = 0; vert < size; vert++) {
+            var rr2 = upward ? size - 1 - vert : vert;
+            for (var jj = 0; jj < 2; jj++) {
+              var cc2 = right - jj;
+              if (!isFunc[rr2][cc2]) mat[rr2][cc2] = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+            }
+          }
+        }
+
+        var MASKS = [
+          function (r, c) { return (r + c) % 2 === 0; },
+          function (r, c) { return r % 2 === 0; },
+          function (r, c) { return c % 3 === 0; },
+          function (r, c) { return (r + c) % 3 === 0; },
+          function (r, c) { return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; },
+          function (r, c) { return ((r * c) % 2) + ((r * c) % 3) === 0; },
+          function (r, c) { return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0; },
+          function (r, c) { return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0; }
+        ];
+        function writeFormat(grid, mask) {
+          var fd = (1 << 3) | mask, rem = fd;
+          for (var ii = 0; ii < 10; ii++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+          var fmt = ((fd << 10) | rem) ^ 0x5412;
+          for (var i1 = 0; i1 <= 5; i1++) grid[8][i1] = (fmt >>> (14 - i1)) & 1;
+          grid[8][7] = (fmt >>> 8) & 1; grid[8][8] = (fmt >>> 7) & 1; grid[7][8] = (fmt >>> 6) & 1;
+          for (var i2 = 9; i2 < 15; i2++) grid[14 - i2][8] = (fmt >>> (14 - i2)) & 1;
+          for (var i3 = 0; i3 < 8; i3++) grid[8][size - 1 - i3] = (fmt >>> i3) & 1;
+          for (var i4 = 8; i4 < 15; i4++) grid[size - 15 + i4][8] = (fmt >>> i4) & 1;
+          grid[size - 8][8] = 1;
+        }
+        function scoreGrid(grid) {
+          var sc = 0;
+          for (var r = 0; r < size; r++) {
+            var run = 1;
+            for (var c = 1; c < size; c++) { if (grid[r][c] === grid[r][c - 1]) { run++; if (run === 5) sc += 3; else if (run > 5) sc++; } else run = 1; }
+          }
+          for (var c2 = 0; c2 < size; c2++) {
+            var run2 = 1;
+            for (var r2 = 1; r2 < size; r2++) { if (grid[r2][c2] === grid[r2 - 1][c2]) { run2++; if (run2 === 5) sc += 3; else if (run2 > 5) sc++; } else run2 = 1; }
+          }
+          for (var r3 = 0; r3 < size - 1; r3++) for (var c3 = 0; c3 < size - 1; c3++) {
+            var v0 = grid[r3][c3];
+            if (v0 === grid[r3][c3 + 1] && v0 === grid[r3 + 1][c3] && v0 === grid[r3 + 1][c3 + 1]) sc += 3;
+          }
+          return sc;
+        }
+
+        var bestGrid = null, bestScore = Infinity;
+        for (var m = 0; m < 8; m++) {
+          var g = mat.map(function (row, r) { return Array.from(row, function (val, c) { return (!isFunc[r][c] && MASKS[m](r, c)) ? (val ^ 1) : val; }); });
+          writeFormat(g, m);
+          var sc = scoreGrid(g);
+          if (sc < bestScore) { bestScore = sc; bestGrid = g; }
+        }
+        var q = 4, full = size + q * 2, path = '';
+        for (var pr = 0; pr < size; pr++) for (var pc = 0; pc < size; pc++) if (bestGrid[pr][pc]) path += 'M' + (pc + q) + ',' + (pr + q) + 'h1v1h-1z';
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + full + ' ' + full + '" shape-rendering="crispEdges" role="img" aria-label="기기 연결 QR 코드"><rect width="' + full + '" height="' + full + '" fill="#FFFFFF"/><path d="' + path + '" fill="#000000"/></svg>';
+      }
+
+      var state = {
+        prefs: { theme: 'paper', font: 'sans', size: 16.5, lh: '1.86' },
+        blockState: { done: {}, movedDay: {} },
+        activeTab: 'weekly',
+        weeklyFilter: 'ALL',
+        selectedDay: 'ALL',
+        roadmapFilter: 'ALL',
+        docSearch: '',
+        activeDocId: '',
+        inspectBlockId: '',
+        bundle: null,
+        parsed: null
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function saveJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function cleanCell(str) {
+        return String(str || '')
+          .trim()
+          .replace(/^`+|`+$/g, '')
+          .replace(/^\*\*|\*\*$/g, '')
+          .replace(/^`+|`+$/g, '')
+          .trim();
+      }
+
+      function stripMdInline(str) {
+        return String(str || '')
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/\*\*([^*]+)\*\*/g, '$1')
+          .replace(/\*([^*]+)\*/g, '$1')
+          .replace(/`([^`]+)`/g, '$1')
+          .trim();
+      }
+
+      function parseLinkCell(cell) {
+        var m = String(cell || '').match(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/);
+        if (m) return { label: m[1].trim(), url: m[2].trim() };
+        var urlM = String(cell || '').match(/(https?:\/\/\S+)/);
+        if (urlM) return { label: '전용 웹앱', url: urlM[1].trim() };
+        return null;
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      /* ============================================================
+         PREFERENCES (Theme, Font, Size, Line-Height)
+         ============================================================ */
+      function applyPrefs() {
+        var saved = loadJSON(LS_PREFS, null);
+        if (saved) state.prefs = Object.assign({}, state.prefs, saved);
+        var p = state.prefs;
+        document.body.setAttribute('data-theme', p.theme);
+        document.body.setAttribute('data-font', p.font);
+        document.documentElement.style.setProperty('--reader-size', p.size + 'px');
+        document.documentElement.style.setProperty('--reader-lh', p.lh);
+        var themeColorMap = { paper: '#F3EFE7', night: '#131210', eink: '#FFFFFF' };
+        var metaTc = document.getElementById('meta-theme-color');
+        if (metaTc) metaTc.setAttribute('content', themeColorMap[p.theme] || '#F3EFE7');
+
+        document.querySelectorAll('#theme-strip button').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-theme') === p.theme);
+        });
+        document.querySelectorAll('#font-strip button').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-font') === p.font);
+        });
+        document.querySelectorAll('#lh-strip button').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-set-lh') === String(p.lh));
+        });
+        var sv = document.getElementById('font-size-val');
+        if (sv) sv.textContent = p.size.toFixed(1) + 'px';
+      }
+
+      function updatePref(patch) {
+        state.prefs = Object.assign({}, state.prefs, patch);
+        saveJSON(LS_PREFS, state.prefs);
+        applyPrefs();
+      }
+
+      /* ============================================================
+         MARKDOWN PARSERS (Structured Tables + Editorial Prose)
+         ============================================================ */
+      function parseMarkdownTables(mdText) {
+        var lines = String(mdText || '').split(/\r?\n/);
+        var tables = [];
+        var curHeading = '';
+        var i = 0;
+        while (i < lines.length) {
+          var line = lines[i].trim();
+          if (/^##+\s+/.test(line)) {
+            curHeading = line.replace(/^#+\s+/, '').trim();
+            i++;
+            continue;
+          }
+          if (line.startsWith('|') && line.endsWith('|') && i + 1 < lines.length) {
+            var next = lines[i + 1].trim();
+            if (/^\|[\s:|-]+\|$/.test(next)) {
+              var headers = line.slice(1, -1).split('|').map(function (c) { return c.trim(); });
+              var rows = [];
+              i += 2;
+              while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+                var cells = lines[i].trim().slice(1, -1).split('|').map(function (c) { return c.trim(); });
+                rows.push(cells);
+                i++;
+              }
+              tables.push({ heading: curHeading, headers: headers, rows: rows });
+              continue;
+            }
+          }
+          i++;
+        }
+        return tables;
+      }
+
+      function extractMarkedTable(text, startTag, endTag) {
+        var s = text.indexOf(startTag);
+        var e = text.indexOf(endTag);
+        if (s < 0 || e < 0 || e <= s) return [];
+        var slice = text.slice(s + startTag.length, e);
+        var t = parseMarkdownTables(slice);
+        return t.length ? t[0].rows : [];
+      }
+
+      function parseHours(str) {
+        var m = String(str || '').match(/(\d+(?:\.\d+)?)/);
+        return m ? parseFloat(m[1]) : 0;
+      }
+
+      function normalizeLaborKind(rawKind, projCode) {
+        var k = String(rawKind || '').toLowerCase();
+        if (projCode === 'BUFFER' || k.indexOf('버퍼') >= 0 || k.indexOf('예비') >= 0) return 'buffer';
+        if (k.indexOf('손') >= 0 || k.indexOf('수공예') >= 0 || k.indexOf('필사') >= 0 || k.indexOf('촬영') >= 0) return 'hand';
+        return 'mind';
+      }
+
+      function parseRegistry(mdText) {
+        var managed = extractMarkedTable(mdText, '<!-- MANAGED_PROJECTS_START -->', '<!-- MANAGED_PROJECTS_END -->')
+          .filter(function (r) { return r.length >= 6 && cleanCell(r[0]) && cleanCell(r[0]) !== '-'; })
+          .map(function (r) {
+            var hasAppCol = r.length >= 8;
+            return {
+              code: cleanCell(r[0]),
+              name: cleanCell(r[1]),
+              repo: cleanCell(r[2]),
+              trackPath: cleanCell(r[3]).replace(/^\/|\/$/g, ''),
+              skill: cleanCell(r[4]),
+              laborType: cleanCell(r[5]),
+              app: hasAppCol ? parseLinkCell(r[6]) : null,
+              rule: stripMdInline(hasAppCol ? r[7] : (r[6] || ''))
+            };
+          });
+
+        var ignored = extractMarkedTable(mdText, '<!-- IGNORED_REPOS_START -->', '<!-- IGNORED_REPOS_END -->')
+          .filter(function (r) { return r.length >= 2 && cleanCell(r[0]) && cleanCell(r[0]) !== '-'; })
+          .map(function (r) {
+            return {
+              repo: cleanCell(r[0]),
+              kind: cleanCell(r[1]),
+              parent: stripMdInline(r[2] || ''),
+              note: stripMdInline(r[3] || '')
+            };
+          });
+
+        var localTracks = extractMarkedTable(mdText, '<!-- LOCAL_TRACKS_START -->', '<!-- LOCAL_TRACKS_END -->')
+          .filter(function (r) { return r.length >= 4 && cleanCell(r[0]) && cleanCell(r[0]) !== '-'; })
+          .map(function (r) {
+            return {
+              code: cleanCell(r[0]),
+              name: cleanCell(r[1]),
+              kind: cleanCell(r[2]),
+              status: cleanCell(r[3]),
+              weeklyLoad: cleanCell(r[4] || ''),
+              note: stripMdInline(r[5] || '')
+            };
+          });
+
+        return { managed: managed, ignored: ignored, localTracks: localTracks };
+      }
+
+      function parseWeeklyPlan(mdText) {
+        var periodMatch = mdText.match(/대상 주차\*\*:\s*`?([^`\n]+)`?/);
+        var capMatch = mdText.match(/이번 주 총 가용 시간\*\*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
+        var effMatch = mdText.match(/실효 배정 상한[^:]*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
+        var isDraft = mdText.indexOf('예시 초안') >= 0 || mdText.indexOf('예시 배치') >= 0;
+
+        var rawBlocks = extractMarkedTable(mdText, '<!-- WEEKLY_BLOCKS_START -->', '<!-- WEEKLY_BLOCKS_END -->');
+        var blocks = rawBlocks
+          .filter(function (r) { return r.length >= 7 && cleanCell(r[0]) && cleanCell(r[0]) !== '-'; })
+          .map(function (r) {
+            var code = cleanCell(r[3]);
+            var kind = normalizeLaborKind(cleanCell(r[6]), code);
+            return {
+              id: cleanCell(r[0]),
+              day: cleanCell(r[1]),
+              slot: cleanCell(r[2]) || '유동',
+              project: code,
+              title: stripMdInline(r[4]),
+              hours: parseHours(r[5]),
+              kind: kind,
+              kindLabel: cleanCell(r[6]),
+              doneCriteria: stripMdInline(r[7] || '')
+            };
+          });
+
+        var tables = parseMarkdownTables(mdText);
+        var must = [], should = [], hold = [], dispatch = [];
+        tables.forEach(function (t) {
+          if (t.heading.indexOf('Must Do') >= 0) {
+            t.rows.forEach(function (r) {
+              if (r.length >= 5 && cleanCell(r[0]) && cleanCell(r[0]) !== '-') {
+                must.push({
+                  rank: cleanCell(r[0]),
+                  project: cleanCell(r[1]),
+                  goal: stripMdInline(r[2]),
+                  hours: cleanCell(r[3]),
+                  labor: cleanCell(r[4]),
+                  room: stripMdInline(r[5] || ''),
+                  status: cleanCell(r[6] || '')
+                });
+              }
+            });
+          } else if (t.heading.indexOf('Should Do') >= 0) {
+            t.rows.forEach(function (r) {
+              if (r.length >= 4 && cleanCell(r[0]) && cleanCell(r[0]) !== '-' && cleanCell(r[0]).indexOf('(대기)') < 0) {
+                should.push({
+                  project: cleanCell(r[0]),
+                  goal: stripMdInline(r[1]),
+                  hours: cleanCell(r[2]),
+                  labor: cleanCell(r[3]),
+                  room: stripMdInline(r[4] || ''),
+                  status: cleanCell(r[5] || '')
+                });
+              }
+            });
+          } else if (t.heading.indexOf('Hold') >= 0) {
+            t.rows.forEach(function (r) {
+              if (r.length >= 3 && cleanCell(r[0]) && cleanCell(r[0]) !== '-' && cleanCell(r[0]).indexOf('(대기)') < 0) {
+                hold.push({
+                  project: cleanCell(r[0]),
+                  item: stripMdInline(r[1]),
+                  reason: stripMdInline(r[2]),
+                  review: stripMdInline(r[3] || '')
+                });
+              }
+            });
+          } else if (t.heading.indexOf('실행 지시서') >= 0 || t.heading.indexOf('Room Dispatch') >= 0) {
+            t.rows.forEach(function (r) {
+              if (r.length >= 3 && cleanCell(r[0]) && cleanCell(r[0]) !== '-') {
+                dispatch.push({
+                  order: cleanCell(r[0]),
+                  room: stripMdInline(r[1]),
+                  task: stripMdInline(r[2])
+                });
+              }
+            });
+          }
+        });
+
+        var totalCap = capMatch ? parseFloat(capMatch[1]) : 0;
+        var effCap = effMatch ? parseFloat(effMatch[1]) : (totalCap ? +(totalCap * 0.8).toFixed(1) : 0);
+        return {
+          period: periodMatch ? periodMatch[1].trim() : '주차 미지정',
+          totalHours: totalCap,
+          effectiveCap: effCap,
+          isDraft: isDraft,
+          blocks: blocks,
+          must: must,
+          should: should,
+          hold: hold,
+          dispatch: dispatch
+        };
+      }
+
+      function parseMasterTracker(mdText) {
+        var tables = parseMarkdownTables(mdText);
+        var summaryMap = {};
+        var milestones = [];
+        tables.forEach(function (t) {
+          if (t.heading.indexOf('통합 현황 요약') >= 0) {
+            t.rows.forEach(function (r) {
+              if (r.length >= 5) {
+                summaryMap[cleanCell(r[0])] = {
+                  wipHtml: r[2],
+                  bottleneck: stripMdInline(r[3]),
+                  status: cleanCell(r[4])
+                };
+              }
+            });
+          } else if (t.heading.indexOf('마일스톤') >= 0 || t.heading.indexOf('Milestones') >= 0) {
+            t.rows.forEach(function (r) {
+              if (r.length >= 6 && cleanCell(r[0])) {
+                milestones.push({
+                  id: cleanCell(r[0]),
+                  project: cleanCell(r[1]),
+                  goal: stripMdInline(r[2]),
+                  prereq: stripMdInline(r[3]),
+                  target: stripMdInline(r[4]),
+                  status: cleanCell(r[5])
+                });
+              }
+            });
+          }
+        });
+
+        // Parse Bottleneck Watch numbered section
+        var bottlenecks = [];
+        var bSec = mdText.split(/##\s+.*교차 병목/);
+        if (bSec.length > 1) {
+          var body = bSec[1].split(/\n##\s+/)[0].replace(/\n---+\s*$/g, '').trim();
+          var items = body.split(/\n(?=\d+\.\s+)/);
+          items.forEach(function (it) {
+            var trimmed = it.replace(/\n---+\s*$/g, '').trim();
+            if (/^\d+\.\s+/.test(trimmed)) {
+              var lines = trimmed.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l && !/^---+$/.test(l); });
+              var head = lines[0].replace(/^\d+\.\s+/, '').replace(/:$/, '');
+              var subs = lines.slice(1).map(function (l) { return l.replace(/^-\s+/, ''); });
+              bottlenecks.push({ head: head, subs: subs });
+            }
+          });
+        }
+        return { summaryMap: summaryMap, milestones: milestones, bottlenecks: bottlenecks };
+      }
+
+      function extractRepoLiveWip(proj, reposMap) {
+        var repoObj = reposMap && reposMap[proj.repo];
+        if (!repoObj || !repoObj.files) return { items: [], live: false, commitDate: '', bufferAlert: null, wipCount: 0 };
+
+        var commitDate = '';
+        if (repoObj.commit && repoObj.commit.date) {
+          commitDate = repoObj.commit.date.slice(0, 10);
+        }
+
+        if (proj.trackPath.endsWith('.md')) {
+          var raw = repoObj.files[proj.trackPath];
+          if (!raw) return { items: [], live: false, commitDate: commitDate, bufferAlert: null, wipCount: 0 };
+          var items = [];
+          var bufferAlert = null;
+          var wipCount = 0;
+
+          var bufM = raw.match(/인스타 초고 미작성 버퍼[^:]*:\s*\*\*`?(\d+)\s*\/\s*(\d+)편`?\*\*/);
+          if (bufM) {
+            var c = parseInt(bufM[1], 10), m = parseInt(bufM[2], 10);
+            bufferAlert = { current: c, max: m };
+            items.push('인스타 초고 미작성 버퍼 ' + c + ' / ' + m + '편');
+          }
+
+          var tables = parseMarkdownTables(raw);
+          tables.forEach(function (t) {
+            if (/(현재 진행|WIP|슬롯|통판)/.test(t.heading) && !/(대기열|완료 목록|디지털 도안|밸런스)/.test(t.heading)) {
+              var isSlot = t.heading.indexOf('슬롯') >= 0;
+              var stIdx = t.headers.findIndex(function (h) { return h.indexOf('현재 단계') >= 0 || cleanCell(h) === '상태'; });
+              t.rows.forEach(function (r) {
+                var first = cleanCell(r[0]);
+                if (!first || first === '-') return;
+                if (!isSlot && /(현재 진행|WIP)/.test(t.heading)) wipCount++;
+                if (stIdx === 1 && r.length >= 3) {
+                  items.push(stripMdInline(r[0]) + ' · ' + stripMdInline(r[2]) + ' (' + cleanCell(r[1]) + ')');
+                } else if (stIdx > 1 && r[stIdx]) {
+                  items.push(first + ' ' + stripMdInline(r[1]) + ' — ' + cleanCell(r[stIdx]));
+                } else if (r.length >= 3) {
+                  items.push(first + ' · ' + stripMdInline(r[2]));
+                }
+              });
+            }
+          });
+          return { items: items.slice(0, 6), live: true, commitDate: commitDate, bufferAlert: bufferAlert, wipCount: wipCount };
+        } else {
+          // Directory track (e.g. insta-posts)
+          var prefix = proj.trackPath + '/';
+          var keys = Object.keys(repoObj.files).filter(function (k) { return k.indexOf(prefix) === 0; }).sort().reverse();
+          var dirItems = keys.slice(0, 5).map(function (k) {
+            var content = repoObj.files[k] || '';
+            var titleM = content.match(/^#\s+(.+)/m);
+            var stM = content.match(/진행 상태\*\*:\s*`?([^`\n]+)`?/);
+            var title = titleM ? stripMdInline(titleM[1]).replace(/^\[[^\]]+\]\s*/, '') : k.replace(prefix, '');
+            return title + (stM ? ' — ' + stM[1].trim() : '');
+          });
+          return { items: dirItems, live: keys.length > 0, commitDate: commitDate, bufferAlert: null, wipCount: keys.length };
+        }
+      }
+
+      /* ============================================================
+         FULL EDITORIAL MARKDOWN RENDERER (Zero-Overflow Tables)
+         ============================================================ */
+      function renderInlineMd(text) {
+        var s = esc(text);
+        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1 ↗</a>');
+        s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span>$1</span>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        return s;
+      }
+
+      function renderMarkdownToHtml(md) {
+        var lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+        var out = [];
+        var i = 0;
+
+        while (i < lines.length) {
+          var line = lines[i];
+          var trimmed = line.trim();
+
+          if (!trimmed || /^<!--.*-->$/.test(trimmed)) { i++; continue; }
+
+          // Fenced code block
+          if (trimmed.startsWith('```')) {
+            var codeLines = [];
+            i++;
+            while (i < lines.length && !lines[i].trim().startsWith('```')) {
+              codeLines.push(lines[i]);
+              i++;
+            }
+            i++;
+            out.push('<pre><code>' + esc(codeLines.join('\n')) + '</code></pre>');
+            continue;
+          }
+
+          // Horizontal rule
+          if (/^---+$/.test(trimmed)) {
+            out.push('<hr />');
+            i++;
+            continue;
+          }
+
+          // Headings
+          var hm = trimmed.match(/^(#{1,4})\s+(.+)/);
+          if (hm) {
+            var lvl = hm[1].length;
+            if (lvl === 1) { i++; continue; } // H1 rendered in article-head
+            out.push('<h' + lvl + '>' + renderInlineMd(hm[2]) + '</h' + lvl + '>');
+            i++;
+            continue;
+          }
+
+          // Blockquote / GitHub Alert
+          if (trimmed.startsWith('>')) {
+            var bqLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('>')) {
+              var bqText = lines[i].trim().replace(/^>\s?/, '');
+              if (!/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]$/.test(bqText)) {
+                bqLines.push(bqText);
+              }
+              i++;
+            }
+            out.push('<blockquote>' + bqLines.map(renderInlineMd).join('<br />') + '</blockquote>');
+            continue;
+          }
+
+          // Markdown Table (with data-label for mobile 0-overflow stack)
+          if (trimmed.startsWith('|') && trimmed.endsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+            var headers = trimmed.slice(1, -1).split('|').map(function (c) { return stripMdInline(c); });
+            i += 2;
+            var bodyRows = [];
+            while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+              bodyRows.push(lines[i].trim().slice(1, -1).split('|').map(function (c) { return c.trim(); }));
+              i++;
+            }
+            var html = '<div class="table-wrap"><table class="ed-table"><thead><tr>';
+            headers.forEach(function (h) { html += '<th>' + esc(h) + '</th>'; });
+            html += '</tr></thead><tbody>';
+            bodyRows.forEach(function (row) {
+              html += '<tr>';
+              headers.forEach(function (h, idx) {
+                var cellRaw = row[idx] || '';
+                var plainLen = stripMdInline(cellRaw).length;
+                var isShort = plainLen <= 16 && cellRaw.indexOf('<br') < 0 ? ' data-short="1"' : '';
+                var cellHtml = cellRaw.split(/<br\s*\/?>/i).map(renderInlineMd).join('<br />');
+                html += '<td data-label="' + esc(h) + '"' + isShort + '>' + cellHtml + '</td>';
+              });
+              html += '</tr>';
+            });
+            html += '</tbody></table></div>';
+            out.push(html);
+            continue;
+          }
+
+          // Unordered / Ordered Lists (supports 2-level nesting)
+          if (/^(\s*)([-*]|\d+\.)\s+/.test(line)) {
+            var isOrdered = /^\s*\d+\.\s+/.test(line);
+            var listTag = isOrdered ? 'ol' : 'ul';
+            var listHtml = '<' + listTag + '>';
+            while (i < lines.length && /^(\s*)([-*]|\d+\.)\s+/.test(lines[i])) {
+              var mLi = lines[i].match(/^(\s*)([-*]|\d+\.)\s+(.+)/);
+              var indent = mLi[1].length;
+              var content = renderInlineMd(mLi[3]);
+              i++;
+              var nested = [];
+              while (i < lines.length && /^(\s+)([-*]|\d+\.)\s+/.test(lines[i]) && lines[i].match(/^(\s+)/)[1].length > indent) {
+                nested.push('<li>' + renderInlineMd(lines[i].replace(/^\s+([-*]|\d+\.)\s+/, '')) + '</li>');
+                i++;
+              }
+              listHtml += '<li>' + content + (nested.length ? '<ul>' + nested.join('') + '</ul>' : '') + '</li>';
+            }
+            listHtml += '</' + listTag + '>';
+            out.push(listHtml);
+            continue;
+          }
+
+          // Paragraph
+          var pLines = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !/^(#{1,4}\s+|```|---+$|>|\||(\s*)([-*]|\d+\.)\s+)/.test(lines[i])
+          ) {
+            pLines.push(lines[i].trim());
+            i++;
+          }
+          out.push('<p>' + renderInlineMd(pLines.join(' ')) + '</p>');
+        }
+
+        return out.join('\n');
+      }
+
+      /* ============================================================
+         HYDRATE BUNDLE INTO STRUCTURED MODEL
+         ============================================================ */
+      function buildDocsIndex(bundle, registry) {
+        var docs = [];
+        var files = bundle.files || {};
+
+        var towerOrder = ['weekly-plan.md', 'tracker.md', 'registry.md'];
+        var towerLabels = {
+          'weekly-plan.md': '주간 블럭 & 실행 보드',
+          'tracker.md': '포트폴리오 마스터 현황판',
+          'registry.md': '저장소 통합 레지스트리'
+        };
+
+        towerOrder.forEach(function (k) {
+          if (files[k]) {
+            docs.push({
+              id: 'tower:' + k,
+              group: '컨트롤 타워 본진',
+              title: towerLabels[k] || k,
+              meta: 'paja-a/control-tower · ' + k,
+              content: files[k]
+            });
+          }
+        });
+
+        Object.keys(files).sort().forEach(function (k) {
+          if (towerOrder.indexOf(k) >= 0) return;
+          var h1M = files[k].match(/^#\s+(.+)/m);
+          docs.push({
+            id: 'tower:' + k,
+            group: k.indexOf('incubator/') === 0 ? '인큐베이터 기획안' : '주간 아카이브',
+            title: h1M ? stripMdInline(h1M[1]) : k,
+            meta: 'paja-a/control-tower · ' + k,
+            content: files[k]
+          });
+        });
+
+        var repos = bundle.repos || {};
+        var seenDocKey = {};
+        registry.managed.forEach(function (proj) {
+          var rObj = repos[proj.repo];
+          if (!rObj || !rObj.files) return;
+          Object.keys(rObj.files).sort().forEach(function (relPath) {
+            var docKey = proj.repo + '/' + relPath;
+            if (seenDocKey[docKey]) return;
+            seenDocKey[docKey] = true;
+            var content = rObj.files[relPath];
+            var h1M = content.match(/^#\s+(.+)/m);
+            docs.push({
+              id: 'repo:' + docKey,
+              group: '연동 실무 트래커',
+              projectCode: proj.code,
+              repo: proj.repo,
+              relPath: relPath,
+              title: h1M ? stripMdInline(h1M[1]) : (proj.name + ' · ' + relPath),
+              meta: proj.code + ' · ' + docKey,
+              content: content
+            });
+          });
+        });
+
+        return docs;
+      }
+
+      function hydrate(bundle) {
+        state.bundle = bundle;
+        state.blockState = loadJSON(LS_STATE, { done: {}, movedDay: {} });
+        var files = bundle.files || {};
+        var registry = parseRegistry(files['registry.md'] || '');
+        var weekly = parseWeeklyPlan(files['weekly-plan.md'] || '');
+        var master = parseMasterTracker(files['tracker.md'] || '');
+        var docs = buildDocsIndex(bundle, registry);
+
+        var projByCode = {};
+        registry.managed.forEach(function (p) { projByCode[p.code] = p; });
+
+        state.parsed = {
+          registry: registry,
+          projByCode: projByCode,
+          weekly: weekly,
+          master: master,
+          docs: docs
+        };
+
+        if (!state.activeDocId && docs.length) state.activeDocId = docs[0].id;
+
+        document.getElementById('lock-view').style.display = 'none';
+        renderSyncIndicator();
+        renderAll();
+      }
+
+      function renderSyncIndicator() {
+        var dot = document.getElementById('sync-dot');
+        var label = document.getElementById('sync-btn-label');
+        var b = state.bundle;
+        if (!b) return;
+        var hasErr = Object.keys(b.repos || {}).some(function (r) { return b.repos[r].status !== 'ok'; });
+        dot.className = 'sync-dot' + (hasErr ? ' warn' : '');
+        label.textContent = b.source === 'github-live' ? '실시간' : '스냅샷';
+      }
+
+      /* ============================================================
+         RENDER VIEW 1: WEEKLY BLOCK BOARD
+         ============================================================ */
+      function getEffectiveDay(block) {
+        return (state.blockState.movedDay && state.blockState.movedDay[block.id]) || block.day;
+      }
+
+      function renderWeekly() {
+        var p = state.parsed;
+        if (!p) return;
+        var w = p.weekly;
+        var blocks = w.blocks;
+
+        document.getElementById('weekly-period-sub').textContent = w.period;
+
+        var draftBanner = document.getElementById('weekly-draft-banner');
+        if (w.isDraft) {
+          draftBanner.style.display = 'flex';
+          draftBanner.innerHTML =
+            '<span><strong>미리보기 예시 배치</strong> — 총괄 채팅방에서 이번 주 실제 가용 시간과 신규 프로젝트를 확정하면 즉시 실데이터로 갱신됩니다.</span>' +
+            '<span class="meta-chip accent">안전계수 0.8 적용</span>';
+        } else {
+          draftBanner.style.display = 'none';
+        }
+
+        // Compute dynamic hours from actual blocks
+        var handH = 0, mindH = 0, bufH = 0, doneCount = 0, workCount = 0;
+        blocks.forEach(function (b) {
+          if (b.kind === 'hand') { handH += b.hours; workCount++; }
+          else if (b.kind === 'mind') { mindH += b.hours; workCount++; }
+          else { bufH += b.hours; }
+          if (state.blockState.done && state.blockState.done[b.id] && b.kind !== 'buffer') doneCount++;
+        });
+        var plannedWorkH = +(handH + mindH).toFixed(1);
+        var totalCap = w.totalHours || +(plannedWorkH + bufH).toFixed(1);
+        var effCap = w.effectiveCap || +(totalCap * 0.8).toFixed(1);
+        var loadPct = effCap > 0 ? Math.round((plannedWorkH / effCap) * 100) : 0;
+        var isOver = effCap > 0 && plannedWorkH > effCap;
+
+        document.getElementById('weekly-done-chip').textContent = '완료 ' + doneCount + ' / ' + workCount + ' 블럭';
+
+        var hasMoved = Object.keys(state.blockState.movedDay || {}).length > 0;
+        document.getElementById('reset-local-blocks-btn').style.display = hasMoved ? 'inline-flex' : 'none';
+
+        document.getElementById('capacity-kpis').innerHTML =
+          '<div class="kpi-cell">' +
+            '<span class="kpi-label">주간 총 가용</span>' +
+            '<span class="kpi-value num-tab">' + totalCap.toFixed(1) + ' h</span>' +
+            '<span class="kpi-sub">평일 · 주말 합산</span>' +
+          '</div>' +
+          '<div class="kpi-cell">' +
+            '<span class="kpi-label">실효 상한 (×0.8)</span>' +
+            '<span class="kpi-value num-tab">' + effCap.toFixed(1) + ' h</span>' +
+            '<span class="kpi-sub">과부하 방지 상한선</span>' +
+          '</div>' +
+          '<div class="kpi-cell">' +
+            '<span class="kpi-label">계획 배정 합계</span>' +
+            '<span class="kpi-value num-tab" style="color:' + (isOver ? 'var(--warn)' : 'var(--ink)') + ';">' + plannedWorkH.toFixed(1) + ' h</span>' +
+            '<span class="kpi-sub num-tab">상한 대비 ' + loadPct + '% ' + (isOver ? '· 초과' : '· 적정') + '</span>' +
+          '</div>' +
+          '<div class="kpi-cell">' +
+            '<span class="kpi-label">예비 버퍼 (20%)</span>' +
+            '<span class="kpi-value num-tab">' + bufH.toFixed(1) + ' h</span>' +
+            '<span class="kpi-sub">이월 · 휴식 보호 칸</span>' +
+          '</div>';
+
+        var barTotal = Math.max(totalCap, plannedWorkH + bufH, 0.1);
+        var handW = ((handH / barTotal) * 100).toFixed(1);
+        var mindW = ((mindH / barTotal) * 100).toFixed(1);
+        var bufW  = ((bufH / barTotal) * 100).toFixed(1);
+        document.getElementById('balance-bar').innerHTML =
+          '<div class="bal-seg-hand" style="width:' + handW + '%"></div>' +
+          '<div class="bal-seg-mind" style="width:' + mindW + '%"></div>' +
+          '<div class="bal-seg-buf" style="width:' + bufW + '%"></div>';
+
+        var workSum = Math.max(plannedWorkH, 0.1);
+        var handPct = Math.round((handH / workSum) * 100);
+        var mindPct = Math.round((mindH / workSum) * 100);
+        document.getElementById('balance-legend').innerHTML =
+          '<div class="legend-items">' +
+            '<span class="legend-item"><span class="legend-swatch hand"></span>손노동 <strong class="num-tab">' + handH.toFixed(1) + 'h (' + handPct + '%)</strong></span>' +
+            '<span class="legend-item"><span class="legend-swatch mind"></span>사유·집필 <strong class="num-tab">' + mindH.toFixed(1) + 'h (' + mindPct + '%)</strong></span>' +
+            '<span class="legend-item"><span class="legend-swatch buf"></span>예비 버퍼 <strong class="num-tab">' + bufH.toFixed(1) + 'h</strong></span>' +
+          '</div>' +
+          '<span class="num-tab">' + (handPct >= 75 ? '손목 피로 편중 주의' : '에너지 균형 양호') + '</span>';
+
+        // Dynamic project filter chips
+        var filterCodes = ['ALL'];
+        p.registry.managed.forEach(function (m) { filterCodes.push(m.code); });
+        filterCodes.push('BUFFER');
+        document.getElementById('weekly-project-filters').innerHTML = filterCodes.map(function (code) {
+          var label = code === 'ALL' ? '전체' : (code === 'BUFFER' ? '예비 버퍼' : code);
+          return '<button type="button" class="filter-chip' + (state.weeklyFilter === code ? ' active' : '') + '" data-wfilter="' + esc(code) + '">' + esc(label) + '</button>';
+        }).join('');
+
+        // Mobile Day Switcher
+        var dayOpts = ['ALL'].concat(DAYS);
+        document.getElementById('day-switcher').innerHTML = dayOpts.map(function (d) {
+          return '<button type="button" class="day-pill' + (state.selectedDay === d ? ' active' : '') + '" data-select-day="' + esc(d) + '">' + (d === 'ALL' ? '전체' : d) + '</button>';
+        }).join('');
+
+        // 7-Day Grid
+        var gridHtml = DAYS.map(function (day) {
+          var dayBlocks = blocks.filter(function (b) {
+            if (getEffectiveDay(b) !== day) return false;
+            if (state.weeklyFilter !== 'ALL' && b.project !== state.weeklyFilter) return false;
+            return true;
+          }).sort(function (a, b) {
+            return (SLOT_ORDER[a.slot] || 9) - (SLOT_ORDER[b.slot] || 9);
+          });
+
+          var dayHours = dayBlocks.reduce(function (acc, b) { return acc + b.hours; }, 0);
+          var isWeekend = day === '토' || day === '일';
+          var hiddenCls = (state.selectedDay !== 'ALL' && state.selectedDay !== day) ? ' hidden-day' : '';
+
+          var cardsHtml = dayBlocks.length ? dayBlocks.map(function (b) {
+            var isDone = !!(state.blockState.done && state.blockState.done[b.id]);
+            var isMoved = !!(state.blockState.movedDay && state.blockState.movedDay[b.id] && state.blockState.movedDay[b.id] !== b.day);
+            return '<div class="block-card' + (isDone ? ' is-done' : '') + '" data-kind="' + esc(b.kind) + '" data-open-block="' + esc(b.id) + '" role="button" tabindex="0">' +
+              '<div class="block-top">' +
+                '<div class="block-tags">' +
+                  '<span class="block-slot">' + esc(b.slot) + '</span>' +
+                  '<span class="block-code">' + esc(b.project === 'BUFFER' ? '버퍼' : b.project) + '</span>' +
+                '</div>' +
+                '<button type="button" class="block-check" data-toggle-done="' + esc(b.id) + '" aria-label="완료 표시">' + (isDone ? '✓' : '') + '</button>' +
+              '</div>' +
+              '<div class="block-title">' + esc(b.title) + '</div>' +
+              '<div class="block-foot">' +
+                '<span class="num-tab">' + b.hours.toFixed(1) + ' h · ' + esc(b.kindLabel) + '</span>' +
+                (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '') +
+              '</div>' +
+            '</div>';
+          }).join('') : '<div class="day-empty">배정 없음</div>';
+
+          return '<div class="day-col' + (isWeekend ? ' is-weekend' : '') + hiddenCls + '">' +
+            '<div class="day-col-head">' +
+              '<span class="day-name">' + day + '요일</span>' +
+              '<span class="day-hours num-tab">' + (dayHours > 0 ? dayHours.toFixed(1) + ' h' : '—') + '</span>' +
+            '</div>' +
+            cardsHtml +
+          '</div>';
+        }).join('');
+        document.getElementById('week-grid').innerHTML = gridHtml;
+
+        // Must / Should / Hold / Dispatch
+        document.getElementById('must-count-meta').textContent = w.must.length + '건';
+        document.getElementById('must-list').innerHTML = w.must.length ? w.must.map(function (m) {
+          return '<div class="prio-card">' +
+            '<span class="prio-num num-tab">0' + esc(m.rank) + '</span>' +
+            '<div class="prio-title">' + esc(m.goal) + '</div>' +
+            '<span class="prio-status meta-chip accent num-tab">' + esc(m.project) + ' · ' + esc(m.hours) + '</span>' +
+            '<div class="prio-details">' +
+              '<span>' + esc(m.labor) + '</span>' +
+              '<span>·</span>' +
+              '<span>' + esc(m.room) + '</span>' +
+            '</div>' +
+          '</div>';
+        }).join('') : '<div class="day-empty">배정된 Must Do 항목이 없습니다.</div>';
+
+        document.getElementById('should-list').innerHTML = w.should.length ? w.should.map(function (s) {
+          return '<div class="prio-card">' +
+            '<span class="prio-num">후순위</span>' +
+            '<div class="prio-title">' + esc(s.goal) + '</div>' +
+            '<span class="prio-status meta-chip num-tab">' + esc(s.project) + ' · ' + esc(s.hours) + '</span>' +
+            '<div class="prio-details"><span>' + esc(s.room) + '</span></div>' +
+          '</div>';
+        }).join('') : '<div class="day-empty">후순위 항목 없음</div>';
+
+        document.getElementById('hold-list').innerHTML = w.hold.length ? w.hold.map(function (h) {
+          return '<div class="hold-item">' +
+            '<div class="hold-item-head">' +
+              '<span class="hold-title">' + esc(h.item) + '</span>' +
+              '<span class="meta-chip">' + esc(h.project) + '</span>' +
+            '</div>' +
+            '<div class="hold-reason">' + esc(h.reason) + (h.review ? ' · 재검토: ' + esc(h.review) : '') + '</div>' +
+          '</div>';
+        }).join('') : '<div class="day-empty">이번 주 보류 항목 없음</div>';
+
+        document.getElementById('dispatch-body').innerHTML = w.dispatch.length ? w.dispatch.map(function (d) {
+          return '<p style="margin:8px 0;"><strong>' + esc(d.order) + '. ' + esc(d.room) + '</strong><br />' + esc(d.task) + '</p>';
+        }).join('') : '<p style="margin:8px 0;">실무 지시서가 아직 없습니다.</p>';
+      }
+
+      /* ============================================================
+         RENDER VIEW 2: PORTFOLIO HUB & APP LAUNCHER
+         ============================================================ */
+      function renderPortfolio() {
+        var p = state.parsed;
+        if (!p) return;
+        var reposMap = (state.bundle && state.bundle.repos) || {};
+        var managed = p.registry.managed;
+
+        var genDate = state.bundle && state.bundle.generatedAt ? state.bundle.generatedAt.slice(0, 10) : '';
+        document.getElementById('portfolio-header-chips').innerHTML =
+          '<span class="meta-chip accent num-tab">관리 프로젝트 ' + managed.length + '개</span>' +
+          (genDate ? '<span class="meta-chip num-tab">동기화 ' + esc(genDate) + '</span>' : '');
+
+        // Bottlenecks
+        var alerts = p.master.bottlenecks.slice();
+        document.getElementById('bottleneck-count-meta').textContent = alerts.length + '건 주의';
+        document.getElementById('bottleneck-list').innerHTML = alerts.length ? alerts.map(function (al) {
+          var headHtml = '<div style="font-weight:700;color:var(--ink);margin-bottom:5px;">' + renderInlineMd(al.head) + '</div>';
+          var subsHtml = al.subs.map(function (s) {
+            return '<div style="margin-top:3px;font-size:13px;color:var(--ink-body);">' + renderInlineMd(s) + '</div>';
+          }).join('');
+          return '<div class="bottleneck-item">' + headHtml + subsHtml + '</div>';
+        }).join('') : '<div class="day-empty">현재 교차 병목 경보 없음</div>';
+
+        // Managed Project Cards + Expansion Slot
+        document.getElementById('managed-count-meta').textContent = managed.length + '개 등록 · 확장 가능';
+        var cardsHtml = managed.map(function (proj) {
+          var liveInfo = extractRepoLiveWip(proj, reposMap);
+          var summary = p.master.summaryMap[proj.code] || {};
+          var statusText = summary.status || (liveInfo.live ? '정상 연동' : '요약 참조');
+          var statusClass = statusText.indexOf('주의') >= 0 || statusText.indexOf('대기') >= 0 ? 'warn' : 'ok';
+
+          var wipBullets = liveInfo.items.length
+            ? liveInfo.items
+            : (summary.wipHtml ? summary.wipHtml.split(/<br\s*\/?>/i).map(function (s) { return stripMdInline(s).replace(/^[•·-]\s*/, ''); }) : ['연결된 진행 항목 없음']);
+
+          // Find matching reader doc ID
+          var targetDoc = p.docs.find(function (d) {
+            return d.repo === proj.repo && (d.relPath === proj.trackPath || (d.relPath && d.relPath.indexOf(proj.trackPath + '/') === 0));
+          });
+
+          var actionsHtml = '';
+          if (proj.app && proj.app.url) {
+            actionsHtml += renderAppLink(proj.app, 'btn-primary', ' 열기');
+          }
+          if (targetDoc) {
+            actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">트래커 정독</button>';
+          } else {
+            actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="tower:tracker.md">요약 보기</button>';
+          }
+
+          return '<article class="project-card">' +
+            '<div class="proj-head">' +
+              '<span class="proj-code num-tab">' + esc(proj.code) + '</span>' +
+              '<h3 class="proj-title">' + esc(proj.name) + '</h3>' +
+              '<span class="proj-status meta-chip ' + statusClass + '">' + esc(statusText) + '</span>' +
+              '<div class="proj-meta">' +
+                '<span>' + esc(proj.laborType) + '</span>' +
+                '<span>·</span>' +
+                '<code>' + esc(proj.repo) + '</code>' +
+                (liveInfo.commitDate ? '<span>· 최근 ' + esc(liveInfo.commitDate) + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            '<ul class="proj-wip-list">' + wipBullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+            '<div class="proj-actions">' + actionsHtml + '</div>' +
+          '</article>';
+        }).join('');
+
+        // Expansion slot card for upcoming major projects
+        cardsHtml += '<div class="expansion-card">' +
+          '<div class="eyebrow" style="margin-bottom:0;">Upcoming Slot · PRJ-0' + (managed.length + 1) + '</div>' +
+          '<div style="font-size:16px;font-weight:700;color:var(--ink);">신규 주요 프로젝트 확장 대기</div>' +
+          '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-muted);">총괄 채팅방에서 새 프로젝트를 등록해 <code>registry.md</code>에 한 줄만 추가하면, 이 허브에 카드·트래커·전용 웹앱 런처가 자동으로 생성됩니다.</p>' +
+          '<div style="margin-top:4px;"><button type="button" class="btn-secondary" data-open-doc="tower:registry.md">레지스트리 규격 확인</button></div>' +
+        '</div>';
+
+        document.getElementById('project-grid').innerHTML = cardsHtml;
+
+        // Local tracks
+        var locals = p.registry.localTracks;
+        var localSec = document.getElementById('local-tracks-section');
+        if (locals.length) {
+          localSec.style.display = 'block';
+          document.getElementById('local-tracks-list').innerHTML = locals.map(function (lt) {
+            return '<div class="milestone-entry">' +
+              '<span class="ms-id">' + esc(lt.code) + '</span>' +
+              '<div class="ms-title">' + esc(lt.name) + '</div>' +
+              '<span class="ms-status meta-chip">' + esc(lt.status) + '</span>' +
+              '<div class="ms-details"><span>' + esc(lt.kind) + ' · 주간 부하 ' + esc(lt.weeklyLoad) + '</span><span>' + esc(lt.note) + '</span></div>' +
+            '</div>';
+          }).join('');
+        } else {
+          localSec.style.display = 'none';
+        }
+
+        // Auxiliary repos note
+        document.getElementById('aux-repos-body').innerHTML =
+          '<p style="margin:10px 0 8px;">아래 저장소는 뷰어 껍데기 또는 컨트롤 타워 본진으로 분류되어 실무 스캔 중복에서 제외됩니다.</p>' +
+          '<ul style="margin:0;padding-left:18px;">' +
+            p.registry.ignored.map(function (ig) {
+              return '<li style="margin-bottom:4px;"><code>' + esc(ig.repo) + '</code> — ' + esc(ig.kind) + ' (' + esc(ig.note) + ')</li>';
+            }).join('') +
+          '</ul>';
+      }
+
+      /* ============================================================
+         RENDER VIEW 3: MASTER ROADMAP & INCUBATOR
+         ============================================================ */
+      function renderRoadmap() {
+        var p = state.parsed;
+        if (!p) return;
+        var ms = p.master.milestones;
+
+        var codes = ['ALL'];
+        p.registry.managed.forEach(function (m) { codes.push(m.code); });
+        codes.push('전체');
+        document.getElementById('roadmap-filters').innerHTML = codes.map(function (c) {
+          var label = c === 'ALL' ? '전체 보기' : (c === '전체' ? '포트폴리오 공통' : c);
+          return '<button type="button" class="filter-chip' + (state.roadmapFilter === c ? ' active' : '') + '" data-rfilter="' + esc(c) + '">' + esc(label) + '</button>';
+        }).join('');
+
+        var filtered = ms.filter(function (m) {
+          return state.roadmapFilter === 'ALL' || m.project === state.roadmapFilter;
+        });
+        document.getElementById('milestone-count-meta').textContent = filtered.length + '건';
+
+        document.getElementById('milestone-list').innerHTML = filtered.length ? filtered.map(function (m) {
+          var chipCls = m.status.indexOf('진행') >= 0 || m.status.indexOf('본제작') >= 0 ? 'accent' : (m.status.indexOf('확정') >= 0 ? 'ok' : '');
+          return '<article class="milestone-entry">' +
+            '<span class="ms-id num-tab">' + esc(m.id) + '</span>' +
+            '<div class="ms-title">' + esc(m.goal) + '</div>' +
+            '<span class="ms-status meta-chip ' + chipCls + '">' + esc(m.status) + '</span>' +
+            '<div class="ms-details">' +
+              '<span><strong>대상:</strong> ' + esc(m.project) + ' · <strong>목표 시기:</strong> ' + esc(m.target) + '</span>' +
+              '<span><strong>선행 조건:</strong> ' + esc(m.prereq) + '</span>' +
+            '</div>' +
+          '</article>';
+        }).join('') : '<div class="day-empty">해당 조건의 마일스톤이 없습니다.</div>';
+
+        var incDocs = p.docs.filter(function (d) { return d.id.indexOf('tower:incubator/') === 0; });
+        document.getElementById('incubator-grid').innerHTML = incDocs.map(function (d) {
+          return '<button type="button" class="inc-card" data-open-doc="' + esc(d.id) + '">' +
+            '<span class="eyebrow" style="margin-bottom:0;">Incubator Doc</span>' +
+            '<strong style="font-size:15.5px;line-height:1.4;color:var(--ink);">' + esc(d.title) + '</strong>' +
+            '<span style="font-size:12.5px;color:var(--ink-muted);">' + esc(d.meta) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      /* ============================================================
+         RENDER VIEW 4: EDITORIAL DOCUMENT READER
+         ============================================================ */
+      function renderDocs() {
+        var p = state.parsed;
+        if (!p) return;
+        var q = state.docSearch.trim().toLowerCase();
+        var filtered = p.docs.filter(function (d) {
+          if (!q) return true;
+          return d.title.toLowerCase().indexOf(q) >= 0 ||
+            d.meta.toLowerCase().indexOf(q) >= 0 ||
+            d.content.toLowerCase().indexOf(q) >= 0;
+        });
+
+        var groups = {};
+        var groupOrder = [];
+        filtered.forEach(function (d) {
+          if (!groups[d.group]) { groups[d.group] = []; groupOrder.push(d.group); }
+          groups[d.group].push(d);
+        });
+
+        document.getElementById('doc-rail-groups').innerHTML = groupOrder.length ? groupOrder.map(function (gName) {
+          return '<div style="margin-bottom:14px;">' +
+            '<div class="rail-group-title">' + esc(gName) + '</div>' +
+            '<div class="work-list">' +
+              groups[gName].map(function (d) {
+                var sel = d.id === state.activeDocId ? ' selected' : '';
+                return '<button type="button" class="work-entry' + sel + '" data-select-doc="' + esc(d.id) + '">' +
+                  '<span class="work-entry-title">' + esc(d.title) + '</span>' +
+                  '<span class="work-entry-meta">' + esc(d.meta) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+        }).join('') : '<div class="day-empty">검색 결과가 없습니다.</div>';
+
+        var activeIdx = p.docs.findIndex(function (d) { return d.id === state.activeDocId; });
+        var doc = activeIdx >= 0 ? p.docs[activeIdx] : p.docs[0];
+        if (!doc) return;
+        state.activeDocId = doc.id;
+
+        document.getElementById('reader-mobile-title').textContent = doc.title;
+        document.getElementById('doc-article-head').innerHTML =
+          '<div class="eyebrow">' + esc(doc.group) + '</div>' +
+          '<h1 class="article-h1">' + esc(doc.title) + '</h1>' +
+          '<div class="article-meta-row">' +
+            '<code>' + esc(doc.meta) + '</code>' +
+            '<span class="num-tab">· ' + doc.content.length.toLocaleString() + '자</span>' +
+          '</div>';
+
+        document.getElementById('doc-prose').innerHTML = renderMarkdownToHtml(doc.content);
+
+        var prevDoc = activeIdx > 0 ? p.docs[activeIdx - 1] : null;
+        var nextDoc = activeIdx < p.docs.length - 1 ? p.docs[activeIdx + 1] : null;
+        var pagerHtml = '';
+        if (prevDoc) {
+          pagerHtml += '<button type="button" class="pager-btn" data-select-doc="' + esc(prevDoc.id) + '"><span class="pager-dir">← 이전 문서</span><span class="pager-label">' + esc(prevDoc.title) + '</span></button>';
+        } else {
+          pagerHtml += '<div></div>';
+        }
+        if (nextDoc) {
+          pagerHtml += '<button type="button" class="pager-btn next" data-select-doc="' + esc(nextDoc.id) + '"><span class="pager-dir">다음 문서 →</span><span class="pager-label">' + esc(nextDoc.title) + '</span></button>';
+        }
+        document.getElementById('doc-pager').innerHTML = pagerHtml;
+      }
+
+      /* ============================================================
+         BLOCK INSPECTOR SHEET & SYNC SHEET
+         ============================================================ */
+      function openBlockSheet(blockId) {
+        var p = state.parsed;
+        if (!p) return;
+        var b = p.weekly.blocks.find(function (x) { return x.id === blockId; });
+        if (!b) return;
+        state.inspectBlockId = blockId;
+
+        var proj = p.projByCode[b.project];
+        var effDay = getEffectiveDay(b);
+        var isDone = !!(state.blockState.done && state.blockState.done[b.id]);
+
+        document.getElementById('bs-chips').innerHTML =
+          '<span class="meta-chip ' + (b.kind === 'hand' ? 'hand' : (b.kind === 'buffer' ? 'ok' : 'mind')) + '">' + esc(b.kindLabel) + '</span>' +
+          '<span class="meta-chip num-tab">' + esc(effDay) + '요일 · ' + esc(b.slot) + ' · ' + b.hours.toFixed(1) + ' h</span>' +
+          (proj ? '<span class="meta-chip">' + esc(proj.code) + '</span>' : '');
+
+        document.getElementById('bs-title').textContent = b.title;
+        document.getElementById('bs-body').innerHTML =
+          '<div><strong>완료 기준:</strong> ' + esc(b.doneCriteria || '미기재') + '</div>' +
+          (proj ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">프로젝트: ' + esc(proj.name) + ' (<code>' + esc(proj.repo) + '</code>)</div>' : '');
+
+        document.getElementById('bs-move-days').innerHTML = DAYS.map(function (d) {
+          return '<button type="button" class="move-day-btn' + (d === effDay ? ' active' : '') + '" data-move-day="' + esc(d) + '">' + d + '</button>';
+        }).join('');
+
+        var actHtml = '<button type="button" class="btn-primary" id="bs-toggle-done-btn" style="flex:1;">' + (isDone ? '미완료로 되돌리기' : '블럭 완료 체크') + '</button>';
+        if (proj && proj.app && proj.app.url) {
+          actHtml += renderAppLink(proj.app, 'btn-secondary', '');
+        }
+        if (proj) {
+          var targetDoc = p.docs.find(function (d) { return d.repo === proj.repo; });
+          if (targetDoc) {
+            actHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">트래커</button>';
+          }
+        }
+        document.getElementById('bs-actions').innerHTML = actHtml;
+        document.getElementById('block-sheet-backdrop').classList.add('open');
+      }
+
+      function closeBlockSheet() {
+        document.getElementById('block-sheet-backdrop').classList.remove('open');
+      }
+
+      function openSyncSheet() {
+        var pat = getPat();
+        document.getElementById('sync-pat-input').value = pat;
+        document.getElementById('qr-panel').classList.remove('open');
+        document.getElementById('qr-frame').innerHTML = '';
+
+        var rows = [];
+        rows.push({ repo: TOWER_OWNER + '/' + TOWER_REPO, status: state.bundle ? '연결됨 (' + state.bundle.source + ')' : '대기' });
+        var repos = (state.bundle && state.bundle.repos) || {};
+        Object.keys(repos).forEach(function (r) {
+          var info = repos[r];
+          var cnt = Object.keys(info.files || {}).length;
+          rows.push({
+            repo: r,
+            status: info.status === 'ok' ? ('정상 · ' + cnt + '문서') : ('권한 필요 (' + info.status + ')')
+          });
+        });
+
+        document.getElementById('repo-sync-list').innerHTML = rows.map(function (row) {
+          return '<div class="repo-sync-row"><code>' + esc(row.repo) + '</code><span class="meta-chip">' + esc(row.status) + '</span></div>';
+        }).join('');
+
+        document.getElementById('sync-sheet-backdrop').classList.add('open');
+      }
+
+      function closeSyncSheet() {
+        document.getElementById('sync-sheet-backdrop').classList.remove('open');
+      }
+
+      function switchTab(tabName, enterMobileReading) {
+        state.activeTab = tabName;
+        if (!enterMobileReading) document.body.classList.remove('mobile-reading');
+
+        document.querySelectorAll('.view-panel').forEach(function (el) {
+          el.classList.toggle('active', el.id === 'view-' + tabName);
+        });
+        document.querySelectorAll('[data-nav]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-nav') === tabName);
+        });
+        window.scrollTo(0, 0);
+      }
+
+      function renderAll() {
+        renderWeekly();
+        renderPortfolio();
+        renderRoadmap();
+        renderDocs();
+      }
+
+      /* ============================================================
+         GITHUB MULTI-REPO LIVE SYNC & 3-STEP BOOTSTRAP
+         ============================================================ */
+      async function decodeSnapshotB64(b64) {
+        var bin = atob(b64.trim());
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        if (typeof DecompressionStream !== 'undefined') {
+          var ds = new DecompressionStream('gzip');
+          var stream = new Blob([bytes]).stream().pipeThrough(ds);
+          var text = await new Response(stream).text();
+          return JSON.parse(text);
+        }
+        return JSON.parse(new TextDecoder('utf-8').decode(bytes));
+      }
+
+      async function ghFetchText(url, headers) {
+        var res = await fetch(url, { headers: headers, cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.text();
+      }
+
+      async function ghFetchJson(url, headers) {
+        var res = await fetch(url, { headers: headers, cache: 'no-store' });
+        if (!res.ok) return { ok: false, status: res.status, data: null };
+        return { ok: true, status: res.status, data: await res.json() };
+      }
+
+      async function fetchMultiRepoFromGitHub(pat) {
+        var jsonHeaders = { 'Accept': 'application/vnd.github+json' };
+        var rawHeaders = { 'Accept': 'application/vnd.github.raw' };
+        if (pat) {
+          jsonHeaders['Authorization'] = 'Bearer ' + pat.trim();
+          rawHeaders['Authorization'] = 'Bearer ' + pat.trim();
+        }
+
+        // 1. Fetch control-tower repo tree
+        var treeUrl = 'https://api.github.com/repos/' + TOWER_OWNER + '/' + TOWER_REPO + '/git/trees/' + TOWER_BRANCH + '?recursive=1';
+        var treeResp = await ghFetchJson(treeUrl, jsonHeaders);
+        if (!treeResp.ok) throw new Error('control-tower 응답 오류 (' + treeResp.status + ')');
+
+        var towerTargets = (treeResp.data.tree || []).filter(function (it) {
+          return it.type === 'blob' && /\.md$/.test(it.path) &&
+            /^(registry\.md|tracker\.md|weekly-plan\.md|incubator\/|archive\/weekly\/)/.test(it.path);
+        });
+
+        var towerFiles = {};
+        await Promise.all(towerTargets.map(async function (it) {
+          var bResp = await ghFetchJson(it.url, jsonHeaders);
+          if (!bResp.ok || !bResp.data) return;
+          var raw = atob((bResp.data.content || '').replace(/\s+/g, ''));
+          var arr = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+          towerFiles[it.path] = new TextDecoder('utf-8').decode(arr);
+        }));
+
+        // 2. Dynamically parse registry.md and fetch every registered Managed Repo!
+        var reg = parseRegistry(towerFiles['registry.md'] || '');
+        var reposData = {};
+        var uniqueRepos = {};
+        reg.managed.forEach(function (m) {
+          if (!uniqueRepos[m.repo]) uniqueRepos[m.repo] = [];
+          uniqueRepos[m.repo].push(m.trackPath);
+        });
+
+        await Promise.all(Object.keys(uniqueRepos).map(async function (repoName) {
+          var rec = { repo: repoName, status: 'ok', commit: {}, files: {} };
+          var cResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/commits?per_page=1', jsonHeaders);
+          if (!cResp.ok) {
+            rec.status = 'HTTP ' + cResp.status;
+            reposData[repoName] = rec;
+            return;
+          }
+          if (cResp.data && cResp.data[0] && cResp.data[0].commit) {
+            rec.commit = {
+              date: cResp.data[0].commit.committer.date,
+              message: cResp.data[0].commit.message.split('\n')[0]
+            };
+          }
+
+          await Promise.all(uniqueRepos[repoName].map(async function (tpath) {
+            if (tpath.endsWith('.md')) {
+              var txt = await ghFetchText('https://api.github.com/repos/' + repoName + '/contents/' + tpath, rawHeaders);
+              if (txt != null) rec.files[tpath] = txt;
+            } else {
+              var listResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/contents/' + tpath, jsonHeaders);
+              if (listResp.ok && Array.isArray(listResp.data)) {
+                var mdEntries = listResp.data.filter(function (e) {
+                  return e.type === 'file' && /\.md$/.test(e.name) && e.name !== 'account-strategy.md';
+                }).slice(0, 6);
+                await Promise.all(mdEntries.map(async function (e) {
+                  var rel = tpath + '/' + e.name;
+                  var txt = await ghFetchText('https://api.github.com/repos/' + repoName + '/contents/' + encodeURI(rel), rawHeaders);
+                  if (txt != null) rec.files[rel] = txt;
+                }));
+              }
+            }
+          }));
+
+          reposData[repoName] = rec;
+        }));
+
+        var bundle = {
+          generatedAt: new Date().toISOString(),
+          source: 'github-live',
+          towerRepo: TOWER_OWNER + '/' + TOWER_REPO,
+          files: towerFiles,
+          repos: reposData
+        };
+        saveJSON(LS_CACHE, bundle);
+        return bundle;
+      }
+
+      async function bootDataSources() {
+        applyPrefs();
+        var hashToken = ingestHashPat();
+        var pat = hashToken || getPat();
+        if (hashToken) showToast('다른 기기 마스터 토큰 저장 완료 · 동기화 중...');
+
+        // Step 1: Cached live bundle (+ background live refresh if PAT present)
+        var cached = loadJSON(LS_CACHE, null);
+        if (cached && cached.files && Object.keys(cached.files).length > 0) {
+          hydrate(cached);
+          if (pat && navigator.onLine) {
+            fetchMultiRepoFromGitHub(pat).then(function (fresh) { hydrate(fresh); }).catch(function () {});
+          }
+          return;
+        }
+
+        // Step 2: Static ./archive-data.json
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          try {
+            var res = await fetch('./archive-data.json', { cache: 'no-store' });
+            if (res.ok) {
+              hydrate(await res.json());
+              return;
+            }
+          } catch (e) {}
+        }
+
+        // Step 3: Embedded gzip+base64 snapshot (local preview / QA only)
+        var snapEl = document.getElementById('snapshot-b64');
+        if (snapEl && snapEl.textContent && snapEl.textContent.trim().length > 10) {
+          try {
+            hydrate(await decodeSnapshotB64(snapEl.textContent));
+            return;
+          } catch (e) {
+            console.error('Snapshot decode failed', e);
+          }
+        }
+
+        // Step 4: Live PAT or Lock screen
+        if (pat) {
+          try {
+            hydrate(await fetchMultiRepoFromGitHub(pat));
+            switchTab(state.activeTab || 'weekly', false);
+            return;
+          } catch (e) {}
+        }
+
+        document.querySelectorAll('.view-panel').forEach(function (v) { v.classList.remove('active'); });
+        document.getElementById('lock-view').style.display = 'block';
+      }
+
+      /* ============================================================
+         EVENT WIRING
+         ============================================================ */
+      document.addEventListener('click', function (ev) {
+        var target = ev.target;
+
+        // Close Aa popover when clicking outside
+        var aaPop = document.getElementById('aa-popover');
+        if (aaPop.classList.contains('open') && !aaPop.contains(target) && !target.closest('#open-aa-btn') && !target.closest('#mobile-aa-btn')) {
+          aaPop.classList.remove('open');
+        }
+
+        // Tab Navigation
+        var navBtn = target.closest('[data-nav]');
+        if (navBtn) {
+          switchTab(navBtn.getAttribute('data-nav'), false);
+          return;
+        }
+
+        // Toggle Block Done directly on card
+        var doneBtn = target.closest('[data-toggle-done]');
+        if (doneBtn) {
+          ev.stopPropagation();
+          var bid = doneBtn.getAttribute('data-toggle-done');
+          state.blockState.done[bid] = !state.blockState.done[bid];
+          saveJSON(LS_STATE, state.blockState);
+          renderWeekly();
+          showToast(state.blockState.done[bid] ? '블럭 완료 체크됨' : '완료 해제됨');
+          return;
+        }
+
+        // Open Block Inspector
+        var card = target.closest('[data-open-block]');
+        if (card) {
+          openBlockSheet(card.getAttribute('data-open-block'));
+          return;
+        }
+
+        // Weekly project filter
+        var wf = target.closest('[data-wfilter]');
+        if (wf) {
+          state.weeklyFilter = wf.getAttribute('data-wfilter');
+          renderWeekly();
+          return;
+        }
+
+        // Mobile Day switcher
+        var ds = target.closest('[data-select-day]');
+        if (ds) {
+          state.selectedDay = ds.getAttribute('data-select-day');
+          renderWeekly();
+          return;
+        }
+
+        // Roadmap filter
+        var rf = target.closest('[data-rfilter]');
+        if (rf) {
+          state.roadmapFilter = rf.getAttribute('data-rfilter');
+          renderRoadmap();
+          return;
+        }
+
+        // Open Doc from Portfolio / Roadmap / Sheet
+        var od = target.closest('[data-open-doc]');
+        if (od) {
+          closeBlockSheet();
+          state.activeDocId = od.getAttribute('data-open-doc');
+          renderDocs();
+          var isMob = window.innerWidth <= 960;
+          switchTab('docs', isMob);
+          if (isMob) document.body.classList.add('mobile-reading');
+          return;
+        }
+
+        // Select Doc inside Doc Rail / Pager
+        var sd = target.closest('[data-select-doc]');
+        if (sd) {
+          state.activeDocId = sd.getAttribute('data-select-doc');
+          renderDocs();
+          if (window.innerWidth <= 960) document.body.classList.add('mobile-reading');
+          window.scrollTo(0, 0);
+          return;
+        }
+
+        // Move day inside Block Inspector
+        var mdBtn = target.closest('[data-move-day]');
+        if (mdBtn && state.inspectBlockId) {
+          var newDay = mdBtn.getAttribute('data-move-day');
+          state.blockState.movedDay[state.inspectBlockId] = newDay;
+          saveJSON(LS_STATE, state.blockState);
+          renderWeekly();
+          openBlockSheet(state.inspectBlockId);
+          showToast(newDay + '요일로 임시 이동됨');
+          return;
+        }
+
+        // Toggle done inside Block Inspector
+        if (target.closest('#bs-toggle-done-btn') && state.inspectBlockId) {
+          var id = state.inspectBlockId;
+          state.blockState.done[id] = !state.blockState.done[id];
+          saveJSON(LS_STATE, state.blockState);
+          renderWeekly();
+          openBlockSheet(id);
+          return;
+        }
+      });
+
+      document.getElementById('open-aa-btn').addEventListener('click', function () {
+        document.getElementById('aa-popover').classList.toggle('open');
+      });
+      document.getElementById('mobile-aa-btn').addEventListener('click', function () {
+        document.getElementById('aa-popover').classList.toggle('open');
+      });
+      document.getElementById('mobile-back-btn').addEventListener('click', function () {
+        document.body.classList.remove('mobile-reading');
+      });
+
+      document.querySelectorAll('#theme-strip button').forEach(function (b) {
+        b.addEventListener('click', function () { updatePref({ theme: b.getAttribute('data-set-theme') }); });
+      });
+      document.querySelectorAll('#font-strip button').forEach(function (b) {
+        b.addEventListener('click', function () { updatePref({ font: b.getAttribute('data-set-font') }); });
+      });
+      document.querySelectorAll('#lh-strip button').forEach(function (b) {
+        b.addEventListener('click', function () { updatePref({ lh: b.getAttribute('data-set-lh') }); });
+      });
+      document.getElementById('font-dec').addEventListener('click', function () {
+        updatePref({ size: Math.max(14, +(state.prefs.size - 0.5).toFixed(1)) });
+      });
+      document.getElementById('font-inc').addEventListener('click', function () {
+        updatePref({ size: Math.min(20, +(state.prefs.size + 0.5).toFixed(1)) });
+      });
+
+      document.getElementById('reset-local-blocks-btn').addEventListener('click', function () {
+        state.blockState.movedDay = {};
+        saveJSON(LS_STATE, state.blockState);
+        renderWeekly();
+        showToast('요일 배치를 원본으로 초기화했습니다');
+      });
+
+      document.getElementById('doc-search-input').addEventListener('input', function (e) {
+        state.docSearch = e.target.value;
+        renderDocs();
+      });
+
+      document.getElementById('bs-close').addEventListener('click', closeBlockSheet);
+      document.getElementById('block-sheet-backdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeBlockSheet();
+      });
+
+      document.getElementById('open-sync-btn').addEventListener('click', openSyncSheet);
+      document.getElementById('sync-close').addEventListener('click', closeSyncSheet);
+      document.getElementById('sync-sheet-backdrop').addEventListener('click', function (e) {
+        if (e.target === this) closeSyncSheet();
+      });
+
+      async function handleConnectPat(patVal) {
+        var cleaned = String(patVal || '').trim();
+        if (!cleaned) { showToast('토큰을 입력해 주세요'); return; }
+        showToast('마스터 토큰 저장 및 동기화 중...');
+        try {
+          savePat(cleaned);
+          var bundle = await fetchMultiRepoFromGitHub(cleaned);
+          hydrate(bundle);
+          switchTab(state.activeTab || 'weekly', false);
+          closeSyncSheet();
+          showToast('전체 저장소 실시간 동기화 완료');
+        } catch (err) {
+          showToast('동기화 실패: ' + err.message);
+        }
+      }
+
+      document.getElementById('lock-pat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        handleConnectPat(document.getElementById('lock-pat-input').value);
+      });
+      document.getElementById('sync-pat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        handleConnectPat(document.getElementById('sync-pat-input').value);
+      });
+
+      function buildPairingUrl(pat) {
+        var base = (window.location.origin === 'https://paja-a.github.io')
+          ? 'https://paja-a.github.io/'
+          : 'https://paja-a.github.io/';
+        return base + '#pat=' + encodeURIComponent(pat.trim());
+      }
+
+      document.getElementById('sync-qr-toggle-btn').addEventListener('click', function () {
+        var panel = document.getElementById('qr-panel');
+        var pat = (document.getElementById('sync-pat-input').value || getPat() || '').trim();
+        if (!pat) {
+          showToast('먼저 마스터 토큰을 입력해 주세요');
+          return;
+        }
+        if (panel.classList.contains('open')) {
+          panel.classList.remove('open');
+          return;
+        }
+        var url = buildPairingUrl(pat);
+        var svg = makeQrSvg(url);
+        if (!svg) {
+          showToast('토큰 길이가 QR 최대 용량을 초과했습니다');
+          return;
+        }
+        document.getElementById('qr-frame').innerHTML = svg;
+        panel.classList.add('open');
+      });
+
+      document.getElementById('copy-pair-link-btn').addEventListener('click', function () {
+        var pat = (document.getElementById('sync-pat-input').value || getPat() || '').trim();
+        if (!pat) { showToast('먼저 마스터 토큰을 입력해 주세요'); return; }
+        var url = buildPairingUrl(pat);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            showToast('기기 연결 링크를 복사했습니다');
+          }).catch(function () {
+            showToast('클립보드 복사가 차단되었습니다');
+          });
+        } else {
+          showToast('이 기기에서는 QR 스캔을 이용해 주세요');
+        }
+      });
+
+      document.getElementById('sync-clear-btn').addEventListener('click', function () {
+        clearPat();
+        document.getElementById('sync-pat-input').value = '';
+        document.getElementById('qr-panel').classList.remove('open');
+        document.getElementById('qr-frame').innerHTML = '';
+        showToast('마스터 토큰과 캐시를 삭제했습니다');
+      });
+
+      bootDataSources();
+    })();
+  </script>
+</body>
+</html>

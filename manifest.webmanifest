@@ -1,0 +1,19 @@
+{
+  "name": "관제탑 · Control Tower",
+  "short_name": "관제탑",
+  "description": "다중 프로젝트 포트폴리오 주간 블럭표 · 교차 병목 통제 · 통합 마스터 웹앱 허브 (E-Ink 지원)",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3EFE7",
+  "theme_color": "#F3EFE7",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
