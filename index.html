@@ -2809,6 +2809,8 @@
           .map(function (r) {
             var code = cleanCell(r[3]);
             var kind = normalizeLaborKind(cleanCell(r[6]), code);
+            var st = cleanCell(r[8] || '대기');
+            var mdDone = st.indexOf('완료') >= 0 || st.indexOf('✅') >= 0;
             return {
               id: cleanCell(r[0]),
               day: cleanCell(r[1]),
@@ -2818,7 +2820,9 @@
               hours: parseHours(r[5]),
               kind: kind,
               kindLabel: cleanCell(r[6]),
-              doneCriteria: stripMdInline(r[7] || '')
+              doneCriteria: stripMdInline(r[7] || ''),
+              status: st,
+              mdDone: mdDone
             };
           });
 
@@ -3242,6 +3246,12 @@
         return (state.blockState.movedDay && state.blockState.movedDay[block.id]) || block.day;
       }
 
+      function isBlockDone(block) {
+        if (!block) return false;
+        if (block.mdDone) return true;
+        return !!(state.blockState.done && state.blockState.done[block.id]);
+      }
+
       function renderWeekly() {
         var p = state.parsed;
         if (!p) return;
@@ -3266,7 +3276,7 @@
           if (b.kind === 'hand') { handH += b.hours; workCount++; }
           else if (b.kind === 'mind') { mindH += b.hours; workCount++; }
           else { bufH += b.hours; }
-          if (state.blockState.done && state.blockState.done[b.id] && b.kind !== 'buffer') doneCount++;
+          if (isBlockDone(b) && b.kind !== 'buffer') doneCount++;
         });
         var plannedWorkH = +(handH + mindH).toFixed(1);
         var totalCap = w.totalHours || +(plannedWorkH + bufH).toFixed(1);
@@ -3351,8 +3361,9 @@
           var hiddenCls = (state.selectedDay !== 'ALL' && state.selectedDay !== day) ? ' hidden-day' : '';
 
           var cardsHtml = dayBlocks.length ? dayBlocks.map(function (b) {
-            var isDone = !!(state.blockState.done && state.blockState.done[b.id]);
+            var isDone = isBlockDone(b);
             var isMoved = !!(state.blockState.movedDay && state.blockState.movedDay[b.id] && state.blockState.movedDay[b.id] !== b.day);
+            var statusTag = (b.status && b.status !== '대기' && !b.mdDone) ? '<span class="block-moved-dot">' + esc(b.status) + '</span>' : (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '');
             return '<div class="block-card' + (isDone ? ' is-done' : '') + '" data-kind="' + esc(b.kind) + '" data-open-block="' + esc(b.id) + '" role="button" tabindex="0">' +
               '<div class="block-top">' +
                 '<div class="block-tags">' +
@@ -3364,7 +3375,7 @@
               '<div class="block-title">' + esc(b.title) + '</div>' +
               '<div class="block-foot">' +
                 '<span class="num-tab">' + b.hours.toFixed(1) + ' h · ' + esc(b.kindLabel) + '</span>' +
-                (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '') +
+                statusTag +
               '</div>' +
             '</div>';
           }).join('') : '<div class="day-empty">배정 없음</div>';
@@ -3646,12 +3657,13 @@
 
         var proj = p.projByCode[b.project];
         var effDay = getEffectiveDay(b);
-        var isDone = !!(state.blockState.done && state.blockState.done[b.id]);
+        var isDone = isBlockDone(b);
 
         document.getElementById('bs-chips').innerHTML =
           '<span class="meta-chip ' + (b.kind === 'hand' ? 'hand' : (b.kind === 'buffer' ? 'ok' : 'mind')) + '">' + esc(b.kindLabel) + '</span>' +
           '<span class="meta-chip num-tab">' + esc(effDay) + '요일 · ' + esc(b.slot) + ' · ' + b.hours.toFixed(1) + ' h</span>' +
-          (proj ? '<span class="meta-chip">' + esc(proj.code) + '</span>' : '');
+          (proj ? '<span class="meta-chip">' + esc(proj.code) + '</span>' : '') +
+          (b.mdDone ? '<span class="meta-chip ok">총괄방 완료 확정</span>' : '');
 
         document.getElementById('bs-title').textContent = b.title;
         document.getElementById('bs-body').innerHTML =
@@ -3662,7 +3674,9 @@
           return '<button type="button" class="move-day-btn' + (d === effDay ? ' active' : '') + '" data-move-day="' + esc(d) + '">' + d + '</button>';
         }).join('');
 
-        var actHtml = '<button type="button" class="btn-primary" id="bs-toggle-done-btn" style="flex:1;">' + (isDone ? '미완료로 되돌리기' : '블럭 완료 체크') + '</button>';
+        var actHtml = b.mdDone
+          ? '<span class="btn-secondary" style="flex:1;opacity:0.85;cursor:default;">채팅방 완료 반영됨 ✓</span>'
+          : '<button type="button" class="btn-primary" id="bs-toggle-done-btn" style="flex:1;">' + (isDone ? '미완료로 되돌리기' : '임시 완료 메모') + '</button>';
         if (proj && proj.app && proj.app.url) {
           actHtml += renderAppLink(proj.app, 'btn-secondary', '');
         }
