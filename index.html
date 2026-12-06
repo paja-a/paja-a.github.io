@@ -856,6 +856,10 @@
     .block-card:hover { background: var(--elevated); }
     .block-card[data-kind="hand"] { border-left-color: var(--labor-hand); }
     .block-card[data-kind="mind"] { border-left-color: var(--labor-mind); }
+    .block-card[data-kind="work"] {
+      background: var(--bg);
+      border-left-color: var(--rule-strong);
+    }
     .block-card[data-kind="buffer"] {
       background: transparent;
       border: 1.25px dashed var(--rule-strong);
@@ -916,6 +920,7 @@
     }
     .block-card[data-kind="hand"] .block-code { background: var(--labor-hand-soft); color: var(--labor-hand); }
     .block-card[data-kind="mind"] .block-code { background: var(--labor-mind-soft); color: var(--labor-mind); }
+    .block-card[data-kind="work"] .block-code { background: var(--tint); color: var(--ink-muted); }
     .block-card[data-kind="buffer"] .block-code { background: var(--ok-soft); color: var(--ok); }
 
     body[data-theme="eink"] .block-code {
@@ -2353,7 +2358,7 @@
       var TOWER_REPO = 'control-tower';
       var TOWER_BRANCH = 'main';
       var DAYS = ['월', '화', '수', '목', '금', '토', '일'];
-      var SLOT_ORDER = { '오전': 1, '오후': 2, '저녁': 3, '유동': 4 };
+      var SLOT_ORDER = { '오전': 1, '주간': 2, '오후': 3, '저녁': 4, '유동': 5 };
 
       var LS_MASTER_PAT = 'paja_master_pat_v1';
       var LS_PREFS = 'control_tower_prefs_v1';
@@ -2749,7 +2754,8 @@
       function normalizeLaborKind(rawKind, projCode) {
         var k = String(rawKind || '').toLowerCase();
         if (projCode === 'BUFFER' || k.indexOf('버퍼') >= 0 || k.indexOf('예비') >= 0) return 'buffer';
-        if (k.indexOf('손') >= 0 || k.indexOf('수공예') >= 0 || k.indexOf('필사') >= 0 || k.indexOf('촬영') >= 0) return 'hand';
+        if (k.indexOf('근무') >= 0 || k.indexOf('출근') >= 0) return 'work';
+        if (k.indexOf('손') >= 0 || k.indexOf('수공예') >= 0 || k.indexOf('필사') >= 0 || k.indexOf('시필') >= 0 || k.indexOf('촬영') >= 0) return 'hand';
         return 'mind';
       }
 
@@ -2799,7 +2805,7 @@
 
       function parseWeeklyPlan(mdText) {
         var periodMatch = mdText.match(/대상 주차\*\*:\s*`?([^`\n]+)`?/);
-        var capMatch = mdText.match(/이번 주 총 가용 시간\*\*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
+        var capMatch = mdText.match(/(?:이번 주 총 가용 시간|개인 가용 시간[^:]*)\*\*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
         var effMatch = mdText.match(/실효 배정 상한[^:]*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
         var isDraft = mdText.indexOf('예시 초안') >= 0 || mdText.indexOf('예시 배치') >= 0;
 
@@ -2987,6 +2993,15 @@
               });
             }
           });
+          if (!items.length) {
+            raw.split(/\r?\n/).forEach(function (ln) {
+              var mChk = ln.trim().match(/^[-*]\s+\[([ xX])\]\s+(.+)/);
+              if (mChk) {
+                var done = mChk[1].toLowerCase() === 'x';
+                items.push((done ? '완료 · ' : '대기 · ') + stripMdInline(mChk[2]));
+              }
+            });
+          }
           return { items: items.slice(0, 6), live: true, commitDate: commitDate, bufferAlert: bufferAlert, wipCount: wipCount };
         } else {
           // Directory track (e.g. insta-posts)
@@ -3270,11 +3285,12 @@
           draftBanner.style.display = 'none';
         }
 
-        // Compute dynamic hours from actual blocks
-        var handH = 0, mindH = 0, bufH = 0, doneCount = 0, workCount = 0;
+        // Compute dynamic hours from actual blocks (excluding 고정근무 from personal leisure capacity)
+        var handH = 0, mindH = 0, bufH = 0, fixedWorkH = 0, doneCount = 0, workCount = 0;
         blocks.forEach(function (b) {
           if (b.kind === 'hand') { handH += b.hours; workCount++; }
           else if (b.kind === 'mind') { mindH += b.hours; workCount++; }
+          else if (b.kind === 'work') { fixedWorkH += b.hours; workCount++; }
           else { bufH += b.hours; }
           if (isBlockDone(b) && b.kind !== 'buffer') doneCount++;
         });
@@ -3291,9 +3307,9 @@
 
         document.getElementById('capacity-kpis').innerHTML =
           '<div class="kpi-cell">' +
-            '<span class="kpi-label">주간 총 가용</span>' +
+            '<span class="kpi-label">개인 가용 시간</span>' +
             '<span class="kpi-value num-tab">' + totalCap.toFixed(1) + ' h</span>' +
-            '<span class="kpi-sub">평일 · 주말 합산</span>' +
+            '<span class="kpi-sub">' + (fixedWorkH > 0 ? '출근 ' + fixedWorkH.toFixed(1) + 'h 별도' : '평일 · 주말 합산') + '</span>' +
           '</div>' +
           '<div class="kpi-cell">' +
             '<span class="kpi-label">실효 상한 (×0.8)</span>' +
@@ -3827,6 +3843,19 @@
             if (tpath.endsWith('.md')) {
               var txt = await ghFetchText('https://api.github.com/repos/' + repoName + '/contents/' + tpath, rawHeaders);
               if (txt != null) rec.files[tpath] = txt;
+              if (tpath === 'README.md') {
+                await Promise.all(['docs', 'entries'].map(async function (subDir) {
+                  var sResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/contents/' + subDir, jsonHeaders);
+                  if (sResp.ok && Array.isArray(sResp.data)) {
+                    var sFiles = sResp.data.filter(function (e) { return e.type === 'file' && /\.md$/.test(e.name); }).slice(0, 6);
+                    await Promise.all(sFiles.map(async function (e) {
+                      var rel = subDir + '/' + e.name;
+                      var stxt = await ghFetchText('https://api.github.com/repos/' + repoName + '/contents/' + encodeURI(rel), rawHeaders);
+                      if (stxt != null) rec.files[rel] = stxt;
+                    }));
+                  }
+                }));
+              }
             } else {
               var listResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/contents/' + tpath, jsonHeaders);
               if (listResp.ok && Array.isArray(listResp.data)) {
