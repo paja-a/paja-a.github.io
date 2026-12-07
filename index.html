@@ -3394,6 +3394,9 @@
         // Dynamic project filter chips (human-friendly Korean labels)
         var filterCodes = ['ALL'];
         p.registry.managed.forEach(function (m) { filterCodes.push(m.code); });
+        p.registry.localTracks.forEach(function (lt) {
+          if (blocks.some(function (b) { return b.project === lt.code; })) filterCodes.push(lt.code);
+        });
         filterCodes.push('BUFFER');
         document.getElementById('weekly-project-filters').innerHTML = filterCodes.map(function (code) {
           var label = projLabel(code);
@@ -3717,7 +3720,7 @@
         if (!b) return;
         state.inspectBlockId = blockId;
 
-        var proj = p.projByCode[b.project];
+        var proj = p.projByCode[b.project] || p.localByCode[b.project];
         var effDay = getEffectiveDay(b);
         var isDone = isBlockDone(b);
 
@@ -3730,7 +3733,7 @@
         document.getElementById('bs-title').textContent = b.title;
         document.getElementById('bs-body').innerHTML =
           '<div><strong>완료 기준:</strong> ' + esc(b.doneCriteria || '미기재') + '</div>' +
-          (proj ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">프로젝트: ' + esc(proj.name) + ' (<code>' + esc(proj.repo) + '</code>)</div>' : '');
+          (proj ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">트랙: ' + esc(proj.name) + (proj.repo ? ' (<code>' + esc(proj.repo) + '</code>)' : ' (내부 보조 트랙)') + '</div>' : '');
 
         document.getElementById('bs-move-days').innerHTML = DAYS.map(function (d) {
           return '<button type="button" class="move-day-btn' + (d === effDay ? ' active' : '') + '" data-move-day="' + esc(d) + '">' + d + '</button>';
@@ -3742,11 +3745,14 @@
         if (proj && proj.app && proj.app.url) {
           actHtml += renderAppLink(proj.app, 'btn-secondary', '');
         }
-        if (proj) {
+        if (proj && proj.repo) {
           var targetDoc = p.docs.find(function (d) { return d.repo === proj.repo; });
           if (targetDoc) {
             actHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">트래커</button>';
           }
+        } else if (proj) {
+          var incDoc = p.docs.find(function (d) { return d.id.indexOf('tower:incubator/') === 0 && d.content.indexOf(proj.code) >= 0; });
+          actHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(incDoc ? incDoc.id : 'tower:tracker.md') + '">기획안</button>';
         }
         document.getElementById('bs-actions').innerHTML = actHtml;
         document.getElementById('block-sheet-backdrop').classList.add('open');
