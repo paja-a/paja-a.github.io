@@ -2761,14 +2761,51 @@
         return 'mind';
       }
 
+      function splitProjectTitle(rawCell) {
+        var m = String(rawCell || '').match(/^(.*?)\s*\(`?([^)`]+)`?\)\s*$/);
+        if (m) {
+          var full = cleanCell(m[1]);
+          var shortLabel = cleanCell(m[2]);
+          return { name: full || shortLabel, shortName: shortLabel || full };
+        }
+        var c = cleanCell(rawCell);
+        var words = c.split(/\s+/);
+        var fallbackShort = words.length >= 2 ? words.slice(0, 2).join(' ') : c;
+        return { name: c, shortName: fallbackShort };
+      }
+
+      function projLabel(code, useFull) {
+        var c = cleanCell(code);
+        if (!c || c === 'ALL') return '전체';
+        if (c === 'BUFFER') return '예비 버퍼';
+        if (c === '전체') return '전체 공통';
+        var p = state.parsed;
+        if (p) {
+          var hit = p.projByCode[c] || p.localByCode[c];
+          if (hit) return useFull ? hit.name : hit.shortName;
+        }
+        return c;
+      }
+
+      function replaceProjectCodes(text) {
+        var s = String(text == null ? '' : text);
+        var p = state.parsed;
+        if (!p || !p.allByCode) return s;
+        return s.replace(/\b(?:PRJ|INC)-\d+\b/g, function (match) {
+          return p.allByCode[match] ? p.allByCode[match].shortName : match;
+        });
+      }
+
       function parseRegistry(mdText) {
         var managed = extractMarkedTable(mdText, '<!-- MANAGED_PROJECTS_START -->', '<!-- MANAGED_PROJECTS_END -->')
           .filter(function (r) { return r.length >= 6 && cleanCell(r[0]) && cleanCell(r[0]) !== '-'; })
           .map(function (r) {
             var hasAppCol = r.length >= 8;
+            var names = splitProjectTitle(r[1]);
             return {
               code: cleanCell(r[0]),
-              name: cleanCell(r[1]),
+              name: names.name,
+              shortName: names.shortName,
               repo: cleanCell(r[2]),
               trackPath: cleanCell(r[3]).replace(/^\/|\/$/g, ''),
               skill: cleanCell(r[4]),
@@ -2792,9 +2829,11 @@
         var localTracks = extractMarkedTable(mdText, '<!-- LOCAL_TRACKS_START -->', '<!-- LOCAL_TRACKS_END -->')
           .filter(function (r) { return r.length >= 4 && cleanCell(r[0]) && cleanCell(r[0]) !== '-'; })
           .map(function (r) {
+            var names = splitProjectTitle(r[1]);
             return {
               code: cleanCell(r[0]),
-              name: cleanCell(r[1]),
+              name: names.name,
+              shortName: names.shortName,
               kind: cleanCell(r[2]),
               status: cleanCell(r[3]),
               weeklyLoad: cleanCell(r[4] || ''),
@@ -3024,7 +3063,7 @@
          FULL EDITORIAL MARKDOWN RENDERER (Zero-Overflow Tables)
          ============================================================ */
       function renderInlineMd(text) {
-        var s = esc(text);
+        var s = esc(replaceProjectCodes(text));
         s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
         s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1 ↗</a>');
         s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span>$1</span>');
@@ -3210,7 +3249,7 @@
               repo: proj.repo,
               relPath: relPath,
               title: h1M ? stripMdInline(h1M[1]) : (proj.name + ' · ' + relPath),
-              meta: proj.code + ' · ' + docKey,
+              meta: proj.shortName + ' · ' + docKey,
               content: content
             });
           });
@@ -3228,12 +3267,15 @@
         var master = parseMasterTracker(files['tracker.md'] || '');
         var docs = buildDocsIndex(bundle, registry);
 
-        var projByCode = {};
-        registry.managed.forEach(function (p) { projByCode[p.code] = p; });
+        var projByCode = {}, localByCode = {}, allByCode = {};
+        registry.managed.forEach(function (p) { projByCode[p.code] = p; allByCode[p.code] = p; });
+        registry.localTracks.forEach(function (lt) { localByCode[lt.code] = lt; allByCode[lt.code] = lt; });
 
         state.parsed = {
           registry: registry,
           projByCode: projByCode,
+          localByCode: localByCode,
+          allByCode: allByCode,
           weekly: weekly,
           master: master,
           docs: docs
@@ -3349,12 +3391,12 @@
           '</div>' +
           '<span class="num-tab">' + (handPct >= 75 ? '손목 피로 편중 주의' : '에너지 균형 양호') + '</span>';
 
-        // Dynamic project filter chips
+        // Dynamic project filter chips (human-friendly Korean labels)
         var filterCodes = ['ALL'];
         p.registry.managed.forEach(function (m) { filterCodes.push(m.code); });
         filterCodes.push('BUFFER');
         document.getElementById('weekly-project-filters').innerHTML = filterCodes.map(function (code) {
-          var label = code === 'ALL' ? '전체' : (code === 'BUFFER' ? '예비 버퍼' : code);
+          var label = projLabel(code);
           return '<button type="button" class="filter-chip' + (state.weeklyFilter === code ? ' active' : '') + '" data-wfilter="' + esc(code) + '">' + esc(label) + '</button>';
         }).join('');
 
@@ -3382,11 +3424,12 @@
             var isDone = isBlockDone(b);
             var isMoved = !!(state.blockState.movedDay && state.blockState.movedDay[b.id] && state.blockState.movedDay[b.id] !== b.day);
             var statusTag = (b.status && b.status !== '대기' && !b.mdDone) ? '<span class="block-moved-dot">' + esc(b.status) + '</span>' : (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '');
+            var humanBadge = b.project === 'BUFFER' ? '예비 버퍼' : projLabel(b.project);
             return '<div class="block-card' + (isDone ? ' is-done' : '') + '" data-kind="' + esc(b.kind) + '" data-open-block="' + esc(b.id) + '" role="button" tabindex="0">' +
               '<div class="block-top">' +
                 '<div class="block-tags">' +
                   '<span class="block-slot">' + esc(b.slot) + '</span>' +
-                  '<span class="block-code">' + esc(b.project === 'BUFFER' ? '버퍼' : b.project) + '</span>' +
+                  '<span class="block-code">' + esc(humanBadge) + '</span>' +
                 '</div>' +
                 '<button type="button" class="block-check" data-toggle-done="' + esc(b.id) + '" aria-label="완료 표시">' + (isDone ? '✓' : '') + '</button>' +
               '</div>' +
@@ -3413,8 +3456,8 @@
         document.getElementById('must-list').innerHTML = w.must.length ? w.must.map(function (m) {
           return '<div class="prio-card">' +
             '<span class="prio-num num-tab">0' + esc(m.rank) + '</span>' +
-            '<div class="prio-title">' + esc(m.goal) + '</div>' +
-            '<span class="prio-status meta-chip accent num-tab">' + esc(m.project) + ' · ' + esc(m.hours) + '</span>' +
+            '<div class="prio-title">' + esc(replaceProjectCodes(m.goal)) + '</div>' +
+            '<span class="prio-status meta-chip accent num-tab">' + esc(projLabel(m.project)) + ' · ' + esc(m.hours) + '</span>' +
             '<div class="prio-details">' +
               '<span>' + esc(m.labor) + '</span>' +
               '<span>·</span>' +
@@ -3426,8 +3469,8 @@
         document.getElementById('should-list').innerHTML = w.should.length ? w.should.map(function (s) {
           return '<div class="prio-card">' +
             '<span class="prio-num">후순위</span>' +
-            '<div class="prio-title">' + esc(s.goal) + '</div>' +
-            '<span class="prio-status meta-chip num-tab">' + esc(s.project) + ' · ' + esc(s.hours) + '</span>' +
+            '<div class="prio-title">' + esc(replaceProjectCodes(s.goal)) + '</div>' +
+            '<span class="prio-status meta-chip num-tab">' + esc(projLabel(s.project)) + ' · ' + esc(s.hours) + '</span>' +
             '<div class="prio-details"><span>' + esc(s.room) + '</span></div>' +
           '</div>';
         }).join('') : '<div class="day-empty">후순위 항목 없음</div>';
@@ -3435,15 +3478,15 @@
         document.getElementById('hold-list').innerHTML = w.hold.length ? w.hold.map(function (h) {
           return '<div class="hold-item">' +
             '<div class="hold-item-head">' +
-              '<span class="hold-title">' + esc(h.item) + '</span>' +
-              '<span class="meta-chip">' + esc(h.project) + '</span>' +
+              '<span class="hold-title">' + esc(replaceProjectCodes(h.item)) + '</span>' +
+              '<span class="meta-chip">' + esc(projLabel(h.project)) + '</span>' +
             '</div>' +
-            '<div class="hold-reason">' + esc(h.reason) + (h.review ? ' · 재검토: ' + esc(h.review) : '') + '</div>' +
+            '<div class="hold-reason">' + esc(replaceProjectCodes(h.reason)) + (h.review ? ' · 재검토: ' + esc(h.review) : '') + '</div>' +
           '</div>';
         }).join('') : '<div class="day-empty">이번 주 보류 항목 없음</div>';
 
         document.getElementById('dispatch-body').innerHTML = w.dispatch.length ? w.dispatch.map(function (d) {
-          return '<p style="margin:8px 0;"><strong>' + esc(d.order) + '. ' + esc(d.room) + '</strong><br />' + esc(d.task) + '</p>';
+          return '<p style="margin:8px 0;"><strong>' + esc(d.order) + '. ' + esc(d.room) + '</strong><br />' + esc(replaceProjectCodes(d.task)) + '</p>';
         }).join('') : '<p style="margin:8px 0;">실무 지시서가 아직 없습니다.</p>';
       }
 
@@ -3501,7 +3544,7 @@
 
           return '<article class="project-card">' +
             '<div class="proj-head">' +
-              '<span class="proj-code num-tab">' + esc(proj.code) + '</span>' +
+              '<span class="proj-code">' + esc(proj.shortName) + '</span>' +
               '<h3 class="proj-title">' + esc(proj.name) + '</h3>' +
               '<span class="proj-status meta-chip ' + statusClass + '">' + esc(statusText) + '</span>' +
               '<div class="proj-meta">' +
@@ -3511,14 +3554,14 @@
                 (liveInfo.commitDate ? '<span>· 최근 ' + esc(liveInfo.commitDate) + '</span>' : '') +
               '</div>' +
             '</div>' +
-            '<ul class="proj-wip-list">' + wipBullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' +
+            '<ul class="proj-wip-list">' + wipBullets.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') + '</ul>' +
             '<div class="proj-actions">' + actionsHtml + '</div>' +
           '</article>';
         }).join('');
 
         // Expansion slot card for upcoming major projects
         cardsHtml += '<div class="expansion-card">' +
-          '<div class="eyebrow" style="margin-bottom:0;">Upcoming Slot · PRJ-0' + (managed.length + 1) + '</div>' +
+          '<div class="eyebrow" style="margin-bottom:0;">Upcoming Slot</div>' +
           '<div style="font-size:16px;font-weight:700;color:var(--ink);">신규 주요 프로젝트 확장 대기</div>' +
           '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-muted);">총괄 채팅방에서 새 프로젝트를 등록해 <code>registry.md</code>에 한 줄만 추가하면, 이 허브에 카드·트래커·전용 웹앱 런처가 자동으로 생성됩니다.</p>' +
           '<div style="margin-top:4px;"><button type="button" class="btn-secondary" data-open-doc="tower:registry.md">레지스트리 규격 확인</button></div>' +
@@ -3533,10 +3576,10 @@
           localSec.style.display = 'block';
           document.getElementById('local-tracks-list').innerHTML = locals.map(function (lt) {
             return '<div class="milestone-entry">' +
-              '<span class="ms-id">' + esc(lt.code) + '</span>' +
+              '<span class="ms-id">' + esc(lt.shortName) + '</span>' +
               '<div class="ms-title">' + esc(lt.name) + '</div>' +
               '<span class="ms-status meta-chip">' + esc(lt.status) + '</span>' +
-              '<div class="ms-details"><span>' + esc(lt.kind) + ' · 주간 부하 ' + esc(lt.weeklyLoad) + '</span><span>' + esc(lt.note) + '</span></div>' +
+              '<div class="ms-details"><span>' + esc(lt.kind) + ' · 주간 부하 ' + esc(lt.weeklyLoad) + '</span><span>' + esc(replaceProjectCodes(lt.note)) + '</span></div>' +
             '</div>';
           }).join('');
         } else {
@@ -3548,7 +3591,7 @@
           '<p style="margin:10px 0 8px;">아래 저장소는 뷰어 껍데기 또는 컨트롤 타워 본진으로 분류되어 실무 스캔 중복에서 제외됩니다.</p>' +
           '<ul style="margin:0;padding-left:18px;">' +
             p.registry.ignored.map(function (ig) {
-              return '<li style="margin-bottom:4px;"><code>' + esc(ig.repo) + '</code> — ' + esc(ig.kind) + ' (' + esc(ig.note) + ')</li>';
+              return '<li style="margin-bottom:4px;"><code>' + esc(ig.repo) + '</code> — ' + esc(ig.kind) + ' (' + esc(replaceProjectCodes(ig.note)) + ')</li>';
             }).join('') +
           '</ul>';
       }
@@ -3563,9 +3606,9 @@
 
         var codes = ['ALL'];
         p.registry.managed.forEach(function (m) { codes.push(m.code); });
-        codes.push('전체');
+        p.registry.localTracks.forEach(function (lt) { codes.push(lt.code); });
         document.getElementById('roadmap-filters').innerHTML = codes.map(function (c) {
-          var label = c === 'ALL' ? '전체 보기' : (c === '전체' ? '포트폴리오 공통' : c);
+          var label = c === 'ALL' ? '전체 보기' : projLabel(c);
           return '<button type="button" class="filter-chip' + (state.roadmapFilter === c ? ' active' : '') + '" data-rfilter="' + esc(c) + '">' + esc(label) + '</button>';
         }).join('');
 
@@ -3574,15 +3617,16 @@
         });
         document.getElementById('milestone-count-meta').textContent = filtered.length + '건';
 
-        document.getElementById('milestone-list').innerHTML = filtered.length ? filtered.map(function (m) {
+        document.getElementById('milestone-list').innerHTML = filtered.length ? filtered.map(function (m, idx) {
           var chipCls = m.status.indexOf('진행') >= 0 || m.status.indexOf('본제작') >= 0 ? 'accent' : (m.status.indexOf('확정') >= 0 ? 'ok' : '');
+          var numStr = String(idx + 1).padStart(2, '0');
           return '<article class="milestone-entry">' +
-            '<span class="ms-id num-tab">' + esc(m.id) + '</span>' +
-            '<div class="ms-title">' + esc(m.goal) + '</div>' +
+            '<span class="ms-id num-tab">' + esc(numStr) + '</span>' +
+            '<div class="ms-title">' + esc(replaceProjectCodes(m.goal)) + '</div>' +
             '<span class="ms-status meta-chip ' + chipCls + '">' + esc(m.status) + '</span>' +
             '<div class="ms-details">' +
-              '<span><strong>대상:</strong> ' + esc(m.project) + ' · <strong>목표 시기:</strong> ' + esc(m.target) + '</span>' +
-              '<span><strong>선행 조건:</strong> ' + esc(m.prereq) + '</span>' +
+              '<span><strong>프로젝트:</strong> ' + esc(projLabel(m.project)) + ' · <strong>목표 시기:</strong> ' + esc(replaceProjectCodes(m.target)) + '</span>' +
+              '<span><strong>선행 조건:</strong> ' + esc(replaceProjectCodes(m.prereq)) + '</span>' +
             '</div>' +
           '</article>';
         }).join('') : '<div class="day-empty">해당 조건의 마일스톤이 없습니다.</div>';
@@ -3680,7 +3724,7 @@
         document.getElementById('bs-chips').innerHTML =
           '<span class="meta-chip ' + (b.kind === 'hand' ? 'hand' : (b.kind === 'buffer' ? 'ok' : 'mind')) + '">' + esc(b.kindLabel) + '</span>' +
           '<span class="meta-chip num-tab">' + esc(effDay) + '요일 · ' + esc(b.slot) + ' · ' + b.hours.toFixed(1) + ' h</span>' +
-          (proj ? '<span class="meta-chip">' + esc(proj.code) + '</span>' : '') +
+          (proj ? '<span class="meta-chip">' + esc(proj.shortName) + '</span>' : '') +
           (b.mdDone ? '<span class="meta-chip ok">총괄방 완료 확정</span>' : '');
 
         document.getElementById('bs-title').textContent = b.title;
