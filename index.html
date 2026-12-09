@@ -620,6 +620,186 @@
       border-left: 4px solid #000000;
     }
 
+    /* Week Switcher Bar (Past / Current / Future) */
+    .week-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 9px 13px;
+      margin-bottom: 12px;
+    }
+    body[data-theme="eink"] .week-nav-bar {
+      border: 1.25px solid #000000;
+    }
+    .week-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .week-step-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--rule-strong);
+      background: var(--elevated);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .week-step-btn:hover:not(:disabled) { background: var(--interact-hover); }
+    .week-step-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+    body[data-theme="eink"] .week-step-btn {
+      border: 1px solid #000000;
+      background: #FFFFFF;
+    }
+    .week-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--tint);
+      padding: 3px;
+      border-radius: var(--r-md);
+      flex-wrap: wrap;
+    }
+    .week-tab-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: calc(var(--r-md) - 2px);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      text-align: center;
+    }
+    .week-tab-btn.active {
+      background: var(--elevated);
+      color: var(--ink);
+      box-shadow: var(--shadow-1);
+    }
+    body[data-theme="night"] .week-tab-btn.active {
+      background: #332F2B;
+      border: 1px solid rgba(247, 245, 240, 0.15);
+    }
+    body[data-theme="eink"] .week-tabs {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+    }
+    body[data-theme="eink"] .week-tab-btn.active {
+      background: #000000;
+      color: #FFFFFF;
+    }
+    @media (max-width: 720px) {
+      .wk-range { display: none; }
+      .week-nav-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+      .week-tabs {
+        width: 100%;
+        display: flex;
+      }
+      .week-tab-btn {
+        flex: 1;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+    }
+
+    /* Integrated Life / Work / Appointment Schedule Ribbon */
+    .schedule-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sched-anchor-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      font-size: 12.5px;
+      line-height: 1.4;
+      letter-spacing: 0.0194em;
+      color: var(--ink-body);
+    }
+    .sched-anchor-chip strong {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .sched-anchor-chip.event {
+      border-left: 3px solid var(--warn);
+    }
+    .sched-anchor-chip.work {
+      border-left: 3px solid var(--accent);
+    }
+    .sched-anchor-chip.free {
+      border-left: 3px solid var(--ok);
+    }
+    body[data-theme="eink"] .sched-anchor-chip {
+      border: 1px solid #000000;
+      border-left-width: 3px;
+      background: #FFFFFF;
+    }
+
+    /* Shared Visual Progress Bars (1-Bit E-Ink Safe) */
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--r-full);
+      background: var(--tint);
+      overflow: hidden;
+      display: flex;
+    }
+    .prog-track.thin { height: 5px; }
+    .prog-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+    .prog-fill.ok { background: var(--ok); }
+    .prog-fill.hand { background: var(--labor-hand); }
+    .prog-fill.warn { background: var(--warn); }
+    .prog-fill.soft {
+      background: var(--accent);
+      opacity: 0.36;
+    }
+
+    body[data-theme="eink"] .prog-track {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+    }
+    body[data-theme="eink"] .prog-fill,
+    body[data-theme="eink"] .prog-fill.ok,
+    body[data-theme="eink"] .prog-fill.hand,
+    body[data-theme="eink"] .prog-fill.warn {
+      background: #000000;
+      opacity: 1;
+    }
+    body[data-theme="eink"] .prog-fill.soft {
+      opacity: 1;
+      background: repeating-linear-gradient(-45deg, #000000 0px, #000000 2px, #FFFFFF 2px, #FFFFFF 5px);
+      border-left: 1px solid #000000;
+    }
+
+    /* 3-Gauge Visual Strip */
     .capacity-strip {
       background: var(--surface);
       border: 1px solid var(--card-border);
@@ -631,43 +811,55 @@
       border: 1.25px solid #000000;
     }
 
-    .cap-kpis {
+    .gauge-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--rule);
     }
 
-    .kpi-cell {
+    .gauge-card {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .gauge-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .kpi-label {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.0252em;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
       color: var(--ink-muted);
     }
 
     .kpi-value {
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.014em;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.016em;
       color: var(--ink);
     }
 
     .kpi-sub {
       font-size: 12px;
       letter-spacing: 0.0252em;
-      color: var(--ink-faint);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .balance-row {
-      margin-top: 13px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -772,6 +964,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      position: relative;
+    }
+    .day-pill.is-today {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
     }
     .day-pill.active {
       background: var(--ink);
@@ -781,6 +979,9 @@
     body[data-theme="eink"] .day-pill {
       border: 1px solid #666666;
       color: #000000;
+    }
+    body[data-theme="eink"] .day-pill.is-today {
+      border: 2px solid #000000;
     }
     body[data-theme="eink"] .day-pill.active {
       background: #000000;
@@ -803,17 +1004,44 @@
       min-width: 0;
     }
 
-    .day-col-head {
+    .day-col-head-wrap {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 8px 4px;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 6px 8px;
       border-top: 2px solid var(--rule-strong);
       border-bottom: 1px solid var(--rule);
+      background: transparent;
     }
 
-    .day-col.is-weekend .day-col-head {
+    .day-col.is-weekend .day-col-head-wrap {
       border-top-color: var(--accent);
+    }
+
+    .day-col.is-today .day-col-head-wrap {
+      border-top: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 0 var(--r-sm) var(--r-sm);
+    }
+    body[data-theme="eink"] .day-col.is-today .day-col-head-wrap {
+      border-top: 3px solid #000000;
+      background: #FFFFFF;
+      border-left: 1px solid #000000;
+      border-right: 1px solid #000000;
+    }
+
+    .day-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .day-title-grp {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      min-width: 0;
     }
 
     .day-name {
@@ -823,17 +1051,80 @@
       color: var(--ink);
     }
 
+    .day-date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .today-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      line-height: 1.3;
+    }
+    body[data-theme="eink"] .today-badge {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
     .day-hours {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.0252em;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
+
+    .day-sched-pill {
+      font-size: 11.5px;
+      line-height: 1.38;
+      padding: 4px 7px;
+      border-radius: var(--r-sm);
+      background: var(--tint);
+      color: var(--ink-body);
+      border-left: 2.5px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .day-sched-pill.work {
+      background: var(--tint);
+      border-left-color: var(--ink-muted);
+    }
+    .day-sched-pill.event {
+      background: var(--warn-soft);
+      border-left-color: var(--warn);
+      color: var(--ink);
+    }
+    .day-sched-pill.free {
+      background: var(--ok-soft);
+      border-left-color: var(--ok);
+    }
+    .day-sched-top {
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--ink);
+    }
+    .day-sched-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    body[data-theme="eink"] .day-sched-pill {
+      background: #FFFFFF;
+      border: 1px solid #666666;
+      border-left: 3px solid #000000;
+      color: #000000;
+    }
+    body[data-theme="eink"] .day-sched-sub { color: #1F1F1F; }
 
     .day-empty {
       border: 1px dashed var(--rule-strong);
       border-radius: var(--r-md);
-      padding: 16px 10px;
+      padding: 14px 10px;
       text-align: center;
       font-size: 12px;
       letter-spacing: 0.0252em;
@@ -845,10 +1136,10 @@
       border: 1px solid var(--card-border);
       border-left: 3px solid var(--accent);
       border-radius: var(--r-md);
-      padding: 11px 11px 12px;
+      padding: 10px 11px 11px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       box-shadow: none;
       text-align: left;
       width: 100%;
@@ -869,7 +1160,7 @@
     }
 
     .block-card.is-done {
-      opacity: 0.58;
+      opacity: 0.60;
     }
     .block-card.is-done .block-title {
       text-decoration: line-through;
@@ -962,7 +1253,7 @@
     .block-title {
       font-size: 13.5px;
       font-weight: 700;
-      line-height: 1.42;
+      line-height: 1.4;
       letter-spacing: -0.002em;
       color: var(--ink);
     }
@@ -990,8 +1281,8 @@
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 20px;
-      margin-top: 28px;
-      padding-top: 22px;
+      margin-top: 26px;
+      padding-top: 20px;
       border-top: 1.5px solid var(--rule-strong);
     }
 
@@ -1005,13 +1296,13 @@
       background: var(--surface);
       border: 1px solid var(--card-border);
       border-radius: var(--r-lg);
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
       grid-template-areas:
         "num title status"
         ". details details";
-      gap: 6px 12px;
+      gap: 7px 12px;
       align-items: baseline;
     }
     body[data-theme="eink"] .prio-card {
@@ -1027,9 +1318,9 @@
     }
     .prio-title {
       grid-area: title;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1.42;
+      line-height: 1.4;
       letter-spacing: -0.005em;
       color: var(--ink);
     }
@@ -1039,12 +1330,18 @@
     }
     .prio-details {
       grid-area: details;
-      font-size: 13px;
+      font-size: 12.5px;
       letter-spacing: 0.0194em;
       color: var(--ink-muted);
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .prio-meta-line {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -1052,35 +1349,35 @@
       background: var(--bg);
       border: 1px solid var(--rule-strong);
       border-radius: var(--r-lg);
-      padding: 16px;
+      padding: 13px 15px;
     }
     body[data-theme="eink"] .hold-panel {
       border: 1.25px dashed #000000;
     }
 
     .hold-item {
-      padding: 10px 0;
+      padding: 8px 0;
       border-bottom: 1px solid var(--rule);
     }
     .hold-item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .hold-item:first-child { padding-top: 2px; }
+    .hold-item:first-child { padding-top: 0; }
 
     .hold-item-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 4px;
     }
     .hold-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--ink-body);
     }
     .hold-reason {
-      font-size: 12.5px;
-      line-height: 1.55;
+      font-size: 12px;
+      line-height: 1.5;
       color: var(--ink-muted);
+      margin-top: 2px;
     }
 
     /* ============================================================
@@ -1093,17 +1390,41 @@
       margin-bottom: 22px;
     }
 
-    .bottleneck-item {
+    .alert-fold {
       background: var(--surface);
       border: 1px solid var(--card-border);
       border-left: 3px solid var(--warn);
       border-radius: var(--r-md);
-      padding: 12px 15px;
+    }
+    .alert-fold summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
       font-size: 13.5px;
-      line-height: 1.6;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .alert-fold summary::-webkit-details-marker { display: none; }
+    .alert-fold summary::after {
+      content: '상세 +';
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .alert-fold[open] summary::after { content: '접기 −'; }
+    .alert-fold-body {
+      padding: 0 14px 11px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      line-height: 1.58;
       color: var(--ink-body);
     }
-    body[data-theme="eink"] .bottleneck-item {
+    body[data-theme="eink"] .alert-fold {
       border: 1.25px solid #000000;
       border-left: 4px solid #000000;
     }
@@ -1118,10 +1439,10 @@
       background: var(--surface);
       border: 1px solid var(--card-border);
       border-radius: var(--r-lg);
-      padding: 18px 20px;
+      padding: 17px 19px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       box-shadow: none;
     }
     body[data-theme="eink"] .project-card {
@@ -1134,7 +1455,7 @@
       grid-template-areas:
         "num title status"
         ". details details";
-      gap: 5px 10px;
+      gap: 4px 10px;
       align-items: center;
     }
 
@@ -1142,7 +1463,7 @@
       grid-area: num;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       padding: 3px 8px;
       border-radius: var(--r-sm);
       background: var(--accent-soft);
@@ -1179,23 +1500,52 @@
       color: var(--ink-muted);
     }
 
+    .proj-meter-box {
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    body[data-theme="eink"] .proj-meter-box {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+    }
+    .proj-meter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .proj-meter-label {
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+    .proj-meter-pct {
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
     .proj-wip-list {
       margin: 0;
-      padding: 12px 0;
+      padding: 4px 0 8px;
       list-style: none;
-      border-top: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       flex: 1;
     }
 
     .proj-wip-list li {
       position: relative;
-      padding-left: 14px;
-      font-size: 13.5px;
-      line-height: 1.52;
+      padding-left: 13px;
+      font-size: 13px;
+      line-height: 1.48;
       color: var(--ink-body);
     }
 
@@ -1203,12 +1553,33 @@
       content: '';
       position: absolute;
       left: 0;
-      top: 0.72em;
-      width: 6px;
+      top: 0.7em;
+      width: 5px;
       height: 1px;
       background: var(--ink-faint);
     }
     body[data-theme="eink"] .proj-wip-list li::before { background: #000000; }
+
+    .more-wip {
+      margin-top: 2px;
+    }
+    .more-wip summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 2px 0;
+    }
+    .more-wip summary::-webkit-details-marker { display: none; }
+    .more-wip ul {
+      margin: 6px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
 
     .proj-actions {
       display: flex;
@@ -1272,8 +1643,61 @@
     }
 
     /* ============================================================
-       VIEW 3: MASTER ROADMAP & INCUBATOR
+       VIEW 3: MASTER ROADMAP & 2027 QUARTERLY TIMELINE
        ============================================================ */
+    .quarter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .quarter-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 13px 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+    }
+    .quarter-card:hover { background: var(--elevated); }
+    .quarter-card.active {
+      border-color: var(--accent);
+      border-top: 3px solid var(--accent);
+      background: var(--elevated);
+    }
+    body[data-theme="eink"] .quarter-card {
+      border: 1.25px solid #000000;
+    }
+    body[data-theme="eink"] .quarter-card.active {
+      border: 2.5px solid #000000;
+    }
+    .q-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .q-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .q-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .q-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+
     .milestone-list {
       display: flex;
       flex-direction: column;
@@ -1284,13 +1708,13 @@
       background: var(--surface);
       border: 1px solid var(--card-border);
       border-radius: var(--r-lg);
-      padding: 15px 18px;
+      padding: 14px 17px;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
       grid-template-areas:
         "num title status"
         ". details details";
-      gap: 6px 14px;
+      gap: 7px 14px;
       align-items: baseline;
     }
     body[data-theme="eink"] .milestone-entry {
@@ -1306,7 +1730,7 @@
     }
     .ms-title {
       grid-area: title;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       line-height: 1.4;
       letter-spacing: -0.005em;
@@ -1318,12 +1742,12 @@
     }
     .ms-details {
       grid-area: details;
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.55;
       color: var(--ink-muted);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .incubator-grid {
@@ -1900,6 +2324,9 @@
       .priority-grid {
         grid-template-columns: 1fr;
       }
+      .quarter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 960px) {
@@ -1951,8 +2378,9 @@
           "title title"
           "details details";
       }
-      .cap-kpis {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .gauge-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
       }
     }
 
@@ -2014,12 +2442,15 @@
     @media (max-width: 640px) {
       .folio-header {
         padding-bottom: 12px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
         gap: 10px;
       }
       .capacity-strip {
         padding: 14px 15px;
         margin-bottom: 14px;
+      }
+      .quarter-grid {
+        grid-template-columns: 1fr;
       }
       .sheet-backdrop {
         align-items: flex-end;
@@ -2035,7 +2466,7 @@
         flex-direction: column;
         align-items: flex-start;
         padding: 10px 13px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
     }
   </style>
@@ -2125,8 +2556,8 @@
     <div class="folio-shell">
       <header class="folio-header">
         <div>
-          <div class="eyebrow">Weekly Block Planner</div>
-          <h1 class="folio-h1">주간 블럭표</h1>
+          <div class="eyebrow">Weekly Schedule &amp; Block Planner</div>
+          <h1 class="folio-h1">주간 일정 · 블럭표</h1>
           <p class="folio-sub" id="weekly-period-sub">데이터를 불러오는 중...</p>
         </div>
         <div class="header-meta-right">
@@ -2135,11 +2566,17 @@
         </div>
       </header>
 
+      <!-- Past / Current / Future Week Switcher -->
+      <div class="week-nav-bar" id="week-nav-bar" aria-label="주차 전환"></div>
+
+      <!-- Fixed Work, Trip & Appointment Schedule Ribbon -->
+      <div class="schedule-ribbon" id="schedule-ribbon" aria-label="주간 출근 및 고정 일정 요약"></div>
+
       <div id="weekly-draft-banner" class="draft-banner" style="display:none;"></div>
 
-      <!-- Capacity & Labor Balance Strip -->
-      <section class="capacity-strip" aria-label="주간 가용 시간 및 노동 균형">
-        <div class="cap-kpis" id="capacity-kpis"></div>
+      <!-- 3-Bar Visual Gauge Strip -->
+      <section class="capacity-strip" aria-label="주간 달성률 및 손목 부하 게이지">
+        <div class="gauge-grid" id="capacity-kpis"></div>
         <div class="balance-row">
           <div class="balance-bar" id="balance-bar"></div>
           <div class="balance-legend" id="balance-legend"></div>
@@ -2149,7 +2586,9 @@
       <!-- Filters -->
       <div class="filter-bar">
         <div class="chip-row" id="weekly-project-filters"></div>
-        <span class="section-meta" id="weekly-hint">블럭을 누르면 요일 이동 · 완료 체크 · 전용 웹앱 실행</span>
+        <div class="chip-row">
+          <button type="button" class="filter-chip" id="toggle-work-blocks-btn">출근 블럭 숨기기</button>
+        </div>
       </div>
 
       <!-- Mobile Day Switcher -->
@@ -2162,7 +2601,7 @@
       <section class="priority-grid">
         <div>
           <div class="section-head" style="margin-top:0;">
-            <h2 class="section-h2">이번 주 핵심 집중 (Must · Should)</h2>
+            <h2 class="section-h2" id="must-section-title">핵심 집중 목표 (Must Do)</h2>
             <span class="section-meta" id="must-count-meta">0건</span>
           </div>
           <div class="prio-list" id="must-list"></div>
@@ -2174,13 +2613,13 @@
 
         <div>
           <div class="section-head" style="margin-top:0;">
-            <h2 class="section-h2">이번 주 의도적 보류 (Hold)</h2>
+            <h2 class="section-h2">이번 주 안 해도 되는 일 (Hold)</h2>
             <span class="section-meta">압박 해제 구역</span>
           </div>
           <div class="hold-panel" id="hold-list"></div>
 
           <details class="folio-note" style="margin-top:14px;">
-            <summary>실무 채팅방 실행 지시서 (Room Dispatch)</summary>
+            <summary>실무 채팅방 실행 순서 (Room Dispatch)</summary>
             <div class="folio-note-body" id="dispatch-body"></div>
           </details>
         </div>
@@ -2195,13 +2634,13 @@
         <div>
           <div class="eyebrow">Portfolio Command &amp; App Launcher</div>
           <h1 class="folio-h1">프로젝트 허브</h1>
-          <p class="folio-sub" id="portfolio-sub">등록된 전체 실무 저장소의 최신 상태와 전용 웹앱을 한곳에서 관제합니다.</p>
+          <p class="folio-sub" id="portfolio-sub">전체 프로젝트의 진행 게이지와 전용 웹앱을 한눈에 확인합니다.</p>
         </div>
         <div class="header-meta-right" id="portfolio-header-chips"></div>
       </header>
 
       <div class="section-head" style="margin-top:0;">
-        <h2 class="section-h2">교차 병목 &amp; 운영 경보</h2>
+        <h2 class="section-h2">교차 병목 &amp; 운영 요약</h2>
         <span class="section-meta" id="bottleneck-count-meta">실시간 점검</span>
       </div>
       <div class="bottleneck-list" id="bottleneck-list"></div>
@@ -2214,7 +2653,7 @@
 
       <div id="local-tracks-section" style="display:none;">
         <div class="section-head">
-          <h2 class="section-h2">저장소 미개설 · 내부 트랙</h2>
+          <h2 class="section-h2">보조 · 구상 트랙</h2>
           <span class="section-meta">단기 · 초기 기획</span>
         </div>
         <div class="milestone-list" id="local-tracks-list"></div>
@@ -2233,13 +2672,16 @@
       <header class="folio-header">
         <div>
           <div class="eyebrow">Master Roadmap &amp; Incubator</div>
-          <h1 class="folio-h1">마스터 로드맵 · 인큐베이터</h1>
-          <p class="folio-sub">전 프로젝트 분기별 핵심 마일스톤(2027 Q1~Q4)과 신규 트랙 타당성 검증 기록입니다.</p>
+          <h1 class="folio-h1">2027 로드맵 · 인큐베이터</h1>
+          <p class="folio-sub">분기별 해금 흐름(Q1~Q4)과 마일스톤 달성도를 시각적으로 확인합니다.</p>
         </div>
         <div class="folio-actions">
           <button type="button" class="btn-primary" data-open-doc="tower:annual-plan-2027.md">2027 연간 플랜 전문</button>
         </div>
       </header>
+
+      <!-- Visual 4-Quarter Timeline -->
+      <section class="quarter-grid" id="quarter-timeline" aria-label="2027 분기별 타임라인"></section>
 
       <div class="filter-bar">
         <div class="chip-row" id="roadmap-filters"></div>
@@ -2610,9 +3052,12 @@
         prefs: { theme: 'paper', font: 'sans', size: 16.5, lh: '1.86' },
         blockState: { done: {}, movedDay: {} },
         activeTab: 'weekly',
+        activeWeekKey: 'weekly-plan.md',
+        hideFixedWork: false,
         weeklyFilter: 'ALL',
         selectedDay: 'ALL',
         roadmapFilter: 'ALL',
+        roadmapQuarter: 'ALL',
         docSearch: '',
         activeDocId: '',
         inspectBlockId: '',
@@ -2671,6 +3116,13 @@
         el.classList.add('show');
         clearTimeout(showToast._t);
         showToast._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function getTodayMmDd() {
+        var now = new Date();
+        var mm = String(now.getMonth() + 1).padStart(2, '0');
+        var dd = String(now.getDate()).padStart(2, '0');
+        return mm + '/' + dd;
       }
 
       /* ============================================================
@@ -2764,6 +3216,43 @@
         return 'mind';
       }
 
+      function normalizeScheduleKind(rawType) {
+        var t = String(rawType || '');
+        if (/(출근|근무|본업|알바)/.test(t)) return 'work';
+        if (/(여행|약속|면접|외출|일정|행사|병원)/.test(t)) return 'event';
+        return 'free';
+      }
+
+      function inferProgressFromText(statusText, detailText) {
+        var s = String(statusText || '').trim();
+        var full = (s + ' ' + String(detailText || '')).trim();
+        var fracM = s.match(/(\d+)\s*\/\s*(\d+)/) || full.match(/(\d+)\s*\/\s*(\d+)\s*(?:완료|접수|편|건)/);
+        if (fracM) {
+          var num = parseInt(fracM[1], 10);
+          var den = Math.max(1, parseInt(fracM[2], 10));
+          var fpct = Math.min(100, Math.round((num / den) * 100));
+          return { pct: fpct, label: num + '/' + den + ' (' + fpct + '%)', tone: fpct >= 100 ? 'ok' : 'accent' };
+        }
+        var pctM = s.match(/(\d+(?:\.\d+)?)\s*%/) || full.match(/(\d+(?:\.\d+)?)\s*%/);
+        if (pctM) {
+          var pval = Math.min(100, Math.round(parseFloat(pctM[1])));
+          return { pct: pval, label: pval + '%', tone: pval >= 100 ? 'ok' : 'accent' };
+        }
+        if (/(1차\s*압축\s*완료|교정\s*완료)/.test(s)) {
+          return { pct: 50, label: '50% (1차 완료)', tone: 'ok' };
+        }
+        if (/(완료|달성|확정|✅)/.test(s) && !/(대기|예정|미완료)/.test(s)) {
+          return { pct: 100, label: '완료 (100%)', tone: 'ok' };
+        }
+        if (/(본제작|진행\s*중|진행|가동|회복\s*중)/.test(s)) {
+          return { pct: 45, label: s || '진행 중', tone: 'accent' };
+        }
+        if (/(초고|시필|준비)/.test(s)) {
+          return { pct: 25, label: s || '준비 중', tone: 'accent' };
+        }
+        return { pct: 0, label: s || '대기', tone: 'soft' };
+      }
+
       function splitProjectTitle(rawCell) {
         var m = String(rawCell || '').match(/^(.*?)\s*\(`?([^)`]+)`?\)\s*$/);
         if (m) {
@@ -2847,11 +3336,56 @@
         return { managed: managed, ignored: ignored, localTracks: localTracks };
       }
 
-      function parseWeeklyPlan(mdText) {
+      function computeDatesFromPeriod(periodStr) {
+        var map = {};
+        var yearM = String(periodStr || '').match(/(20\d{2})/);
+        var startM = String(periodStr || '').match(/(\d{1,2})\/(\d{1,2})/);
+        if (!startM) return map;
+        var yr = yearM ? parseInt(yearM[1], 10) : new Date().getFullYear();
+        var mo = parseInt(startM[1], 10) - 1;
+        var da = parseInt(startM[2], 10);
+        var base = new Date(yr, mo, da);
+        DAYS.forEach(function (d, idx) {
+          var cur = new Date(base.getFullYear(), base.getMonth(), base.getDate() + idx);
+          var mm = String(cur.getMonth() + 1).padStart(2, '0');
+          var dd = String(cur.getDate()).padStart(2, '0');
+          map[d] = mm + '/' + dd;
+        });
+        return map;
+      }
+
+      function parseWeeklyPlan(mdText, fileKey, weekKind) {
         var periodMatch = mdText.match(/대상 주차\*\*:\s*`?([^`\n]+)`?/);
+        var periodStr = periodMatch ? periodMatch[1].trim() : (fileKey || '주차 미지정');
+        var codeM = periodStr.match(/(20\d{2}-W\d{2})/i) || String(fileKey || '').match(/(20\d{2}-W\d{2})/i);
+        var shortWeekM = periodStr.match(/(W\d{2})/i) || String(fileKey || '').match(/(W\d{2})/i);
+        var rangeM = periodStr.match(/(\d{1,2}\/\d{1,2})[^~]*~\s*(\d{1,2}\/\d{1,2})/);
+        var weekCode = shortWeekM ? shortWeekM[1].toUpperCase() : '주간';
+        var fullCode = codeM ? codeM[1].toUpperCase() : weekCode;
+        var rangeText = rangeM ? (rangeM[1] + '~' + rangeM[2]) : '';
+
         var capMatch = mdText.match(/(?:이번 주 총 가용 시간|개인 가용 시간[^:]*)\*\*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
         var effMatch = mdText.match(/실효 배정 상한[^:]*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
-        var isDraft = mdText.indexOf('예시 초안') >= 0 || mdText.indexOf('예시 배치') >= 0;
+        var isDraft = mdText.indexOf('예시 초안') >= 0 || mdText.indexOf('예시 배치') >= 0 || weekKind === 'future';
+
+        var autoDates = computeDatesFromPeriod(periodStr);
+        var rawSchedule = extractMarkedTable(mdText, '<!-- WEEKLY_SCHEDULE_START -->', '<!-- WEEKLY_SCHEDULE_END -->');
+        var scheduleMap = {};
+        rawSchedule.forEach(function (r) {
+          if (r.length >= 5 && cleanCell(r[0])) {
+            var dy = cleanCell(r[0]);
+            var tp = cleanCell(r[2]);
+            scheduleMap[dy] = {
+              day: dy,
+              date: cleanCell(r[1]) || autoDates[dy] || '',
+              type: tp,
+              kind: normalizeScheduleKind(tp),
+              timeRange: cleanCell(r[3]),
+              summary: stripMdInline(r[4]),
+              note: stripMdInline(r[5] || '')
+            };
+          }
+        });
 
         var rawBlocks = extractMarkedTable(mdText, '<!-- WEEKLY_BLOCKS_START -->', '<!-- WEEKLY_BLOCKS_END -->');
         var blocks = rawBlocks
@@ -2875,6 +3409,23 @@
               mdDone: mdDone
             };
           });
+
+        // Fill fallback schedule entries for days without explicit WEEKLY_SCHEDULE_START
+        DAYS.forEach(function (dy) {
+          if (!scheduleMap[dy]) {
+            var workBlk = blocks.find(function (b) { return b.day === dy && b.kind === 'work'; });
+            var isWknd = dy === '토' || dy === '일';
+            scheduleMap[dy] = {
+              day: dy,
+              date: autoDates[dy] || '',
+              type: workBlk ? '출근' : (isWknd ? '주말' : '휴무'),
+              kind: workBlk ? 'work' : 'free',
+              timeRange: workBlk ? '10:00~16:30' : (isWknd ? '자유' : '종일 프리'),
+              summary: workBlk ? '고정 출근' : (isWknd ? '주말 자유일' : '평일 프리'),
+              note: ''
+            };
+          }
+        });
 
         var tables = parseMarkdownTables(mdText);
         var must = [], should = [], hold = [], dispatch = [];
@@ -2917,13 +3468,14 @@
                 });
               }
             });
-          } else if (t.heading.indexOf('실행 지시서') >= 0 || t.heading.indexOf('Room Dispatch') >= 0) {
+          } else if (t.heading.indexOf('실행 지시서') >= 0 || t.heading.indexOf('실행 순서') >= 0 || t.heading.indexOf('Room Dispatch') >= 0) {
             t.rows.forEach(function (r) {
               if (r.length >= 3 && cleanCell(r[0]) && cleanCell(r[0]) !== '-') {
+                var hasFour = r.length >= 4;
                 dispatch.push({
                   order: cleanCell(r[0]),
-                  room: stripMdInline(r[1]),
-                  task: stripMdInline(r[2])
+                  room: stripMdInline(hasFour ? (r[1] + ' · ' + r[2]) : r[1]),
+                  task: stripMdInline(hasFour ? r[3] : r[2])
                 });
               }
             });
@@ -2933,10 +3485,16 @@
         var totalCap = capMatch ? parseFloat(capMatch[1]) : 0;
         var effCap = effMatch ? parseFloat(effMatch[1]) : (totalCap ? +(totalCap * 0.8).toFixed(1) : 0);
         return {
-          period: periodMatch ? periodMatch[1].trim() : '주차 미지정',
+          key: fileKey || 'weekly-plan.md',
+          weekKind: weekKind || 'current',
+          weekCode: weekCode,
+          fullCode: fullCode,
+          rangeText: rangeText,
+          period: periodStr,
           totalHours: totalCap,
           effectiveCap: effCap,
           isDraft: isDraft,
+          scheduleMap: scheduleMap,
           blocks: blocks,
           must: must,
           should: should,
@@ -2976,7 +3534,6 @@
           }
         });
 
-        // Parse Bottleneck Watch numbered section
         var bottlenecks = [];
         var bSec = mdText.split(/##\s+.*교차 병목/);
         if (bSec.length > 1) {
@@ -2997,7 +3554,7 @@
 
       function extractRepoLiveWip(proj, reposMap) {
         var repoObj = reposMap && reposMap[proj.repo];
-        if (!repoObj || !repoObj.files) return { items: [], live: false, commitDate: '', bufferAlert: null, wipCount: 0 };
+        if (!repoObj || !repoObj.files) return { items: [], live: false, commitDate: '', bufferAlert: null, wipCount: 0, rawText: '' };
 
         var commitDate = '';
         if (repoObj.commit && repoObj.commit.date) {
@@ -3006,7 +3563,7 @@
 
         if (proj.trackPath.endsWith('.md')) {
           var raw = repoObj.files[proj.trackPath];
-          if (!raw) return { items: [], live: false, commitDate: commitDate, bufferAlert: null, wipCount: 0 };
+          if (!raw) return { items: [], live: false, commitDate: commitDate, bufferAlert: null, wipCount: 0, rawText: '' };
           var items = [];
           var bufferAlert = null;
           var wipCount = 0;
@@ -3015,7 +3572,7 @@
           if (bufM) {
             var c = parseInt(bufM[1], 10), m = parseInt(bufM[2], 10);
             bufferAlert = { current: c, max: m };
-            items.push('인스타 초고 미작성 버퍼 ' + c + ' / ' + m + '편');
+            items.push('인스타 미작성 버퍼 ' + c + ' / ' + m + '편');
           }
 
           var tables = parseMarkdownTables(raw);
@@ -3039,16 +3596,15 @@
           });
           if (!items.length) {
             raw.split(/\r?\n/).forEach(function (ln) {
-              var mChk = ln.trim().match(/^[-*]\s+\[([ xX])\]\s+(.+)/);
+              var mChk = ln.trim().match(/^[-*]\s+\[([ xX✅⏳])\]\s+(.+)/);
               if (mChk) {
-                var done = mChk[1].toLowerCase() === 'x';
+                var done = mChk[1].toLowerCase() === 'x' || mChk[1] === '✅';
                 items.push((done ? '완료 · ' : '대기 · ') + stripMdInline(mChk[2]));
               }
             });
           }
-          return { items: items.slice(0, 6), live: true, commitDate: commitDate, bufferAlert: bufferAlert, wipCount: wipCount };
+          return { items: items.slice(0, 8), live: true, commitDate: commitDate, bufferAlert: bufferAlert, wipCount: wipCount, rawText: raw };
         } else {
-          // Directory track (e.g. insta-posts)
           var prefix = proj.trackPath + '/';
           var keys = Object.keys(repoObj.files).filter(function (k) { return k.indexOf(prefix) === 0; }).sort().reverse();
           var dirItems = keys.slice(0, 5).map(function (k) {
@@ -3058,8 +3614,88 @@
             var title = titleM ? stripMdInline(titleM[1]).replace(/^\[[^\]]+\]\s*/, '') : k.replace(prefix, '');
             return title + (stM ? ' — ' + stM[1].trim() : '');
           });
-          return { items: dirItems, live: keys.length > 0, commitDate: commitDate, bufferAlert: null, wipCount: keys.length };
+          var joinedRaw = keys.map(function (k) { return repoObj.files[k] || ''; }).join('\n');
+          return { items: dirItems, live: keys.length > 0, commitDate: commitDate, bufferAlert: null, wipCount: keys.length, rawText: joinedRaw };
         }
+      }
+
+      function computeProjectProgress(proj, liveInfo, summary) {
+        var raw = liveInfo.rawText || '';
+        var stText = (summary && summary.status) || '';
+        var wipText = (summary && summary.wipHtml) ? stripMdInline(summary.wipHtml) : '';
+
+        // 1. Part-time / Monthly article batch (e.g., JAN-01..JAN-08 마무리확인)
+        if (proj.code === 'PRJ-04' && raw) {
+          var janRows = raw.split(/\r?\n/).filter(function (l) { return /^\|\s*`?(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)-\d+/i.test(l.trim()); });
+          if (janRows.length) {
+            var doneJan = janRows.filter(function (l) { return /(마무리확인|완료|발행)/.test(l); }).length;
+            var pct4 = Math.round((doneJan / janRows.length) * 100);
+            return { pct: pct4, label: '정기 연재 원고 달성률', right: doneJan + ' / ' + janRows.length + '편 완료 (' + pct4 + '%)', tone: pct4 >= 100 ? 'ok' : 'accent' };
+          }
+        }
+
+        // 2. Career hunt applications (e.g. 2/3 접수 완료)
+        if (proj.code === 'PRJ-06') {
+          var inf6 = inferProgressFromText(stText, wipText);
+          if (inf6.pct > 0) {
+            return { pct: inf6.pct, label: '확정 공고 입사지원', right: stText + ' (' + inf6.pct + '%)', tone: inf6.pct >= 100 ? 'ok' : 'accent' };
+          }
+        }
+
+        // 3. Culture Archive (e-book % & buffer)
+        if (proj.code === 'PRJ-01') {
+          var pctM1 = (stText + ' ' + wipText).match(/(\d+)\s*%/);
+          var bookPct = pctM1 ? Math.min(100, parseInt(pctM1[1], 10)) : 0;
+          var bufTxt = liveInfo.bufferAlert ? (' · 버퍼 ' + liveInfo.bufferAlert.current + '/' + liveInfo.bufferAlert.max) : '';
+          return { pct: bookPct, label: '《프랑켄슈타인》 독서 진도' + bufTxt, right: bookPct + '% 진행 중', tone: 'accent' };
+        }
+
+        // 4. Handwriting Critique Insta (#01 4-step pipeline: 기획 -> 초고 -> 필사 -> 업로드)
+        if (proj.code === 'PRJ-02') {
+          var stM2 = raw.match(/진행 상태\*\*:\s*`?([^`\n]+)`?/);
+          var postSt = ((stM2 ? stM2[1] : '') + ' ' + stText).trim();
+          var step2 = 1, stepLbl = '1/4단계 · 기획 확정';
+          if (/(업로드\s*완료|발행\s*완료)/.test(postSt)) { step2 = 4; stepLbl = '4/4단계 · 업로드 완료'; }
+          else if (/(필사\s*완료|촬영\s*완료)/.test(postSt)) { step2 = 3; stepLbl = '3/4단계 · 필사 완료'; }
+          else if (/(초고\s*확정|퇴고\s*확정|본문\s*확정)/.test(postSt)) { step2 = 2; stepLbl = '2/4단계 · 초고 확정'; }
+          var pct2 = step2 * 25;
+          return { pct: pct2, label: '#01 포스트 제작 공정', right: stepLbl + ' (' + pct2 + '%)', tone: pct2 >= 100 ? 'ok' : 'hand' };
+        }
+
+        // 5. Pori 10cm Studio (P-001..P-005 pattern & sample maturity)
+        if (proj.code === 'PRJ-03' && raw) {
+          var pRows = raw.split(/\r?\n/).filter(function (l) { return /^\|\s*`?P-\d{3}`?\s*\|/.test(l.trim()); });
+          if (pRows.length) {
+            var score = 0;
+            pRows.forEach(function (l) {
+              if (/(④|⑤|원가|출시|본판\s*완성)/.test(l)) score += 1;
+              else if (/(③|v1\.0|v0\.5|보정\s*완료|본제작)/.test(l)) score += 0.65;
+              else score += 0.3;
+            });
+            var pct3 = Math.min(100, Math.round((score / pRows.length) * 100));
+            return { pct: pct3, label: '도안 · 샘플 라인업 (' + pRows.length + '종)', right: '공정 진척도 ' + pct3 + '%', tone: 'hand' };
+          }
+        }
+
+        // 6. README checklist projects (e.g. PRJ-05 cursive-archive)
+        if (raw) {
+          var chkAll = raw.match(/^[-*]\s+\[(?:[ xX]|✅\s*완료|⏳\s*대기)\]/gm);
+          if (chkAll && chkAll.length) {
+            var chkDone = chkAll.filter(function (c) { return /[xX✅]/.test(c); }).length;
+            var pctC = Math.round((chkDone / chkAll.length) * 100);
+            return { pct: pctC, label: '런칭 준비 체크리스트', right: chkDone + ' / ' + chkAll.length + '단계 (' + pctC + '%)', tone: pctC >= 100 ? 'ok' : 'accent' };
+          }
+        }
+
+        // 7. Housing hunt 4-stage roadmap
+        if (proj.code === 'PRJ-07') {
+          var pct7 = /(계약\s*체결|입주)/.test(stText) ? 100 : (/(임장)/.test(stText) ? 75 : (/(압축\s*완료|교정\s*완료)/.test(stText) ? 50 : 25));
+          var stg7 = Math.round(pct7 / 25);
+          return { pct: pct7, label: '2027.05 입주 준비 단계', right: stg7 + '/4단계 · 단지 압축 (' + pct7 + '%)', tone: 'ok' };
+        }
+
+        var generic = inferProgressFromText(stText, wipText);
+        return { pct: generic.pct, label: '진행 상태', right: generic.label, tone: generic.tone };
       }
 
       /* ============================================================
@@ -3086,7 +3722,6 @@
 
           if (!trimmed || /^<!--.*-->$/.test(trimmed)) { i++; continue; }
 
-          // Fenced code block
           if (trimmed.startsWith('```')) {
             var codeLines = [];
             i++;
@@ -3099,24 +3734,21 @@
             continue;
           }
 
-          // Horizontal rule
           if (/^---+$/.test(trimmed)) {
             out.push('<hr />');
             i++;
             continue;
           }
 
-          // Headings
           var hm = trimmed.match(/^(#{1,4})\s+(.+)/);
           if (hm) {
             var lvl = hm[1].length;
-            if (lvl === 1) { i++; continue; } // H1 rendered in article-head
+            if (lvl === 1) { i++; continue; }
             out.push('<h' + lvl + '>' + renderInlineMd(hm[2]) + '</h' + lvl + '>');
             i++;
             continue;
           }
 
-          // Blockquote / GitHub Alert
           if (trimmed.startsWith('>')) {
             var bqLines = [];
             while (i < lines.length && lines[i].trim().startsWith('>')) {
@@ -3130,7 +3762,6 @@
             continue;
           }
 
-          // Markdown Table (with data-label for mobile 0-overflow stack)
           if (trimmed.startsWith('|') && trimmed.endsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
             var headers = trimmed.slice(1, -1).split('|').map(function (c) { return stripMdInline(c); });
             i += 2;
@@ -3158,7 +3789,6 @@
             continue;
           }
 
-          // Unordered / Ordered Lists (supports 2-level nesting)
           if (/^(\s*)([-*]|\d+\.)\s+/.test(line)) {
             var isOrdered = /^\s*\d+\.\s+/.test(line);
             var listTag = isOrdered ? 'ol' : 'ul';
@@ -3180,7 +3810,6 @@
             continue;
           }
 
-          // Paragraph
           var pLines = [];
           while (
             i < lines.length &&
@@ -3197,7 +3826,7 @@
       }
 
       /* ============================================================
-         HYDRATE BUNDLE INTO STRUCTURED MODEL
+         HYDRATE BUNDLE INTO STRUCTURED MODEL (WITH MULTI-WEEK TIMELINE)
          ============================================================ */
       function buildDocsIndex(bundle, registry) {
         var docs = [];
@@ -3205,7 +3834,7 @@
 
         var towerOrder = ['weekly-plan.md', 'annual-plan-2027.md', 'tracker.md', 'registry.md', 'gemini-web-prompts.md'];
         var towerLabels = {
-          'weekly-plan.md': '주간 블럭 & 실행 보드',
+          'weekly-plan.md': '이번 주 일정 & 블럭 보드',
           'annual-plan-2027.md': '2027 연간 마스터 플랜',
           'tracker.md': '포트폴리오 마스터 현황판',
           'registry.md': '저장소 통합 레지스트리',
@@ -3227,9 +3856,12 @@
         Object.keys(files).sort().forEach(function (k) {
           if (towerOrder.indexOf(k) >= 0) return;
           var h1M = files[k].match(/^#\s+(.+)/m);
+          var grp = k.indexOf('incubator/') === 0
+            ? '인큐베이터 기획안'
+            : (k.indexOf('upcoming/') === 0 ? '예정 주간 보드' : '지난 주간 아카이브');
           docs.push({
             id: 'tower:' + k,
-            group: k.indexOf('incubator/') === 0 ? '인큐베이터 기획안' : '주간 아카이브',
+            group: grp,
             title: h1M ? stripMdInline(h1M[1]) : k,
             meta: 'paja-a/control-tower · ' + k,
             content: files[k]
@@ -3263,12 +3895,38 @@
         return docs;
       }
 
+      function buildWeeksTimeline(files) {
+        var list = [];
+        var archiveKeys = Object.keys(files).filter(function (k) { return k.indexOf('archive/weekly/') === 0 && /\.md$/.test(k); }).sort();
+        archiveKeys.forEach(function (k) {
+          list.push(parseWeeklyPlan(files[k], k, 'past'));
+        });
+
+        if (files['weekly-plan.md']) {
+          list.push(parseWeeklyPlan(files['weekly-plan.md'], 'weekly-plan.md', 'current'));
+        }
+
+        var upcomingKeys = Object.keys(files).filter(function (k) { return k.indexOf('upcoming/weekly/') === 0 && /\.md$/.test(k); }).sort();
+        upcomingKeys.forEach(function (k) {
+          list.push(parseWeeklyPlan(files[k], k, 'future'));
+        });
+
+        return list;
+      }
+
       function hydrate(bundle) {
         state.bundle = bundle;
         state.blockState = loadJSON(LS_STATE, { done: {}, movedDay: {} });
         var files = bundle.files || {};
         var registry = parseRegistry(files['registry.md'] || '');
-        var weekly = parseWeeklyPlan(files['weekly-plan.md'] || '');
+        var weeks = buildWeeksTimeline(files);
+        var weekByKey = {};
+        weeks.forEach(function (w) { weekByKey[w.key] = w; });
+        var currentWeek = weekByKey['weekly-plan.md'] || weeks[0] || parseWeeklyPlan('', 'weekly-plan.md', 'current');
+        if (!weekByKey[state.activeWeekKey]) {
+          state.activeWeekKey = currentWeek.key;
+        }
+
         var master = parseMasterTracker(files['tracker.md'] || '');
         var docs = buildDocsIndex(bundle, registry);
 
@@ -3281,7 +3939,9 @@
           projByCode: projByCode,
           localByCode: localByCode,
           allByCode: allByCode,
-          weekly: weekly,
+          weeks: weeks,
+          weekByKey: weekByKey,
+          weekly: currentWeek,
           master: master,
           docs: docs
         };
@@ -3291,6 +3951,12 @@
         document.getElementById('lock-view').style.display = 'none';
         renderSyncIndicator();
         renderAll();
+      }
+
+      function getActiveWeek() {
+        var p = state.parsed;
+        if (!p) return null;
+        return p.weekByKey[state.activeWeekKey] || p.weekly;
       }
 
       function renderSyncIndicator() {
@@ -3304,7 +3970,7 @@
       }
 
       /* ============================================================
-         RENDER VIEW 1: WEEKLY BLOCK BOARD
+         RENDER VIEW 1: WEEKLY SCHEDULE & VISUAL BLOCK BOARD
          ============================================================ */
       function getEffectiveDay(block) {
         return (state.blockState.movedDay && state.blockState.movedDay[block.id]) || block.day;
@@ -3316,64 +3982,203 @@
         return !!(state.blockState.done && state.blockState.done[block.id]);
       }
 
+      function renderScheduleRibbon(w) {
+        var sm = w.scheduleMap || {};
+        var workDays = [];
+        var workTime = '';
+        var events = [];
+        var freeDays = [];
+
+        DAYS.forEach(function (d) {
+          var s = sm[d];
+          if (!s) return;
+          if (s.kind === 'work') {
+            workDays.push(d);
+            if (!workTime && s.timeRange) workTime = s.timeRange;
+          } else if (s.kind === 'event') {
+            events.push(d + '(' + (s.timeRange || s.type) + ') ' + s.summary);
+          } else if (d !== '토' && d !== '일') {
+            freeDays.push(d);
+          }
+        });
+
+        var chips = [];
+        if (workDays.length) {
+          chips.push(
+            '<div class="sched-anchor-chip work">' +
+              '<strong>출근</strong>' +
+              '<span class="num-tab">' + esc(workDays.join('·')) + ' (' + workDays.length + '일) · ' + esc(workTime || '주간') + ' · 17:10 귀가</span>' +
+            '</div>'
+          );
+        }
+        if (events.length) {
+          var evShort = events.length >= 2
+            ? (sm['금'] && sm['금'].kind === 'event' && sm['일'] && sm['일'].kind === 'event'
+                ? '금 저녁 ~ 일 오후 · 독서 중심 주말 여행'
+                : events.slice(0, 2).join(' / '))
+            : events[0];
+          chips.push(
+            '<div class="sched-anchor-chip event">' +
+              '<strong>일정 · 약속</strong>' +
+              '<span>' + esc(evShort) + '</span>' +
+            '</div>'
+          );
+        } else {
+          chips.push(
+            '<div class="sched-anchor-chip free">' +
+              '<strong>일정 · 약속</strong>' +
+              '<span>등록된 외출 약속 없음</span>' +
+            '</div>'
+          );
+        }
+        if (freeDays.length) {
+          chips.push(
+            '<div class="sched-anchor-chip free">' +
+              '<strong>평일 프리</strong>' +
+              '<span>' + esc(freeDays.join('·')) + '요일</span>' +
+            '</div>'
+          );
+        }
+
+        var rib = document.getElementById('schedule-ribbon');
+        rib.innerHTML = chips.join('');
+      }
+
       function renderWeekly() {
         var p = state.parsed;
         if (!p) return;
-        var w = p.weekly;
+        var w = getActiveWeek();
+        if (!w) return;
         var blocks = w.blocks;
+        var weeks = p.weeks || [w];
+        var curIdx = weeks.findIndex(function (x) { return x.key === w.key; });
+        if (curIdx < 0) curIdx = 0;
 
         document.getElementById('weekly-period-sub').textContent = w.period;
 
+        // 1. Render Past / Current / Future Week Switcher Bar
+        var prevKey = curIdx > 0 ? weeks[curIdx - 1].key : '';
+        var nextKey = curIdx < weeks.length - 1 ? weeks[curIdx + 1].key : '';
+        var modeChip = w.weekKind === 'past'
+          ? '<span class="meta-chip">지난 완료 기록</span>'
+          : (w.weekKind === 'future'
+              ? '<span class="meta-chip warn">다음 주 가배치 예고</span>'
+              : '<span class="meta-chip accent">이번 주 진행 중</span>');
+
+        var tabsHtml = weeks.map(function (wk) {
+          var suffix = wk.weekKind === 'past' ? ' 지난주' : (wk.weekKind === 'future' ? ' 다음 주' : ' 이번 주');
+          var rangeHtml = wk.rangeText ? '<span class="wk-range"> (' + esc(wk.rangeText) + ')</span>' : '';
+          return '<button type="button" class="week-tab-btn num-tab' + (wk.key === w.key ? ' active' : '') + '" data-select-week="' + esc(wk.key) + '">' + esc(wk.weekCode + suffix) + rangeHtml + '</button>';
+        }).join('');
+
+        document.getElementById('week-nav-bar').innerHTML =
+          '<div class="week-nav-controls">' +
+            '<button type="button" class="week-step-btn" data-select-week="' + esc(prevKey) + '"' + (!prevKey ? ' disabled' : '') + '>◀</button>' +
+            '<div class="week-tabs">' + tabsHtml + '</div>' +
+            '<button type="button" class="week-step-btn" data-select-week="' + esc(nextKey) + '"' + (!nextKey ? ' disabled' : '') + '>▶</button>' +
+          '</div>' +
+          '<div class="chip-row">' +
+            modeChip +
+            (w.weekKind !== 'current' && p.weekByKey['weekly-plan.md']
+              ? '<button type="button" class="week-step-btn" data-select-week="weekly-plan.md">이번 주로 복귀</button>'
+              : '') +
+          '</div>';
+
+        // 2. Render Integrated Life / Work / Trip Schedule Ribbon
+        renderScheduleRibbon(w);
+
         var draftBanner = document.getElementById('weekly-draft-banner');
-        if (w.isDraft) {
+        if (w.weekKind === 'future') {
           draftBanner.style.display = 'flex';
           draftBanner.innerHTML =
-            '<span><strong>미리보기 예시 배치</strong> — 총괄 채팅방에서 이번 주 실제 가용 시간과 신규 프로젝트를 확정하면 즉시 실데이터로 갱신됩니다.</span>' +
-            '<span class="meta-chip accent">안전계수 0.8 적용</span>';
+            '<span><strong>다음 주 가배치 예고판</strong> — 일요일 저녁 정산 때 컨디션과 약속을 반영해 최종 확정됩니다. (출근일 저녁 글쓰기 0건 적용)</span>' +
+            '<span class="meta-chip warn">유동 가안</span>';
+        } else if (w.weekKind === 'past') {
+          draftBanner.style.display = 'flex';
+          draftBanner.innerHTML =
+            '<span><strong>지난 주간 아카이브</strong> — 실제 완수해 각 저장소에 반영된 지난 블럭 기록입니다.</span>' +
+            '<span class="meta-chip ok">보존 완료</span>';
         } else {
           draftBanner.style.display = 'none';
         }
 
-        // Compute dynamic hours from actual blocks (excluding 고정근무 from personal leisure capacity)
-        var handH = 0, mindH = 0, bufH = 0, fixedWorkH = 0, doneCount = 0, workCount = 0;
+        // 3. Compute 3 Visual Gauges (Progress %, Personal Capacity, Wrist Safety)
+        var handH = 0, mindH = 0, bufH = 0, fixedWorkH = 0;
+        var doneCount = 0, workCount = 0, personalDoneCount = 0, personalCount = 0;
+        var donePersonalH = 0;
         blocks.forEach(function (b) {
-          if (b.kind === 'hand') { handH += b.hours; workCount++; }
-          else if (b.kind === 'mind') { mindH += b.hours; workCount++; }
-          else if (b.kind === 'work') { fixedWorkH += b.hours; workCount++; }
-          else { bufH += b.hours; }
-          if (isBlockDone(b) && b.kind !== 'buffer') doneCount++;
+          var d = isBlockDone(b);
+          if (b.kind === 'hand') {
+            handH += b.hours; workCount++; personalCount++;
+            if (d) { doneCount++; personalDoneCount++; donePersonalH += b.hours; }
+          } else if (b.kind === 'mind') {
+            mindH += b.hours; workCount++; personalCount++;
+            if (d) { doneCount++; personalDoneCount++; donePersonalH += b.hours; }
+          } else if (b.kind === 'work') {
+            fixedWorkH += b.hours; workCount++;
+            if (d) doneCount++;
+          } else {
+            bufH += b.hours;
+            if (d) donePersonalH += 0;
+          }
         });
+
         var plannedWorkH = +(handH + mindH).toFixed(1);
         var totalCap = w.totalHours || +(plannedWorkH + bufH).toFixed(1);
         var effCap = w.effectiveCap || +(totalCap * 0.8).toFixed(1);
         var loadPct = effCap > 0 ? Math.round((plannedWorkH / effCap) * 100) : 0;
         var isOver = effCap > 0 && plannedWorkH > effCap;
 
-        document.getElementById('weekly-done-chip').textContent = '완료 ' + doneCount + ' / ' + workCount + ' 블럭';
+        var donePct = workCount > 0 ? Math.round((doneCount / workCount) * 100) : 0;
+        var personalDonePct = personalCount > 0 ? Math.round((personalDoneCount / personalCount) * 100) : 0;
+
+        var doneCapFill = effCap > 0 ? Math.min(100, Math.round((donePersonalH / effCap) * 100)) : 0;
+        var remCapFill = effCap > 0 ? Math.max(0, Math.min(100 - doneCapFill, Math.round(((plannedWorkH - donePersonalH) / effCap) * 100))) : 0;
+
+        var workSum = Math.max(plannedWorkH, 0.1);
+        var handPct = plannedWorkH > 0 ? Math.round((handH / workSum) * 100) : 0;
+        var mindPct = plannedWorkH > 0 ? Math.round((mindH / workSum) * 100) : 0;
+        var wristCapH = +(Math.max(effCap * 0.70, 6.0)).toFixed(1);
+        var wristBarPct = Math.min(100, Math.round((handH / Math.max(wristCapH, 0.1)) * 100));
+
+        document.getElementById('weekly-done-chip').textContent = '진행률 ' + donePct + '% (' + doneCount + '/' + workCount + ')';
 
         var hasMoved = Object.keys(state.blockState.movedDay || {}).length > 0;
         document.getElementById('reset-local-blocks-btn').style.display = hasMoved ? 'inline-flex' : 'none';
 
+        var workToggleBtn = document.getElementById('toggle-work-blocks-btn');
+        if (workToggleBtn) {
+          workToggleBtn.textContent = state.hideFixedWork ? '출근 블럭 표시' : '출근 블럭 숨기기';
+          workToggleBtn.classList.toggle('active', state.hideFixedWork);
+        }
+
         document.getElementById('capacity-kpis').innerHTML =
-          '<div class="kpi-cell">' +
-            '<span class="kpi-label">개인 가용 시간</span>' +
-            '<span class="kpi-value num-tab">' + totalCap.toFixed(1) + ' h</span>' +
-            '<span class="kpi-sub">' + (fixedWorkH > 0 ? '출근 ' + fixedWorkH.toFixed(1) + 'h 별도' : '평일 · 주말 합산') + '</span>' +
+          '<div class="gauge-card">' +
+            '<div class="gauge-head">' +
+              '<span class="kpi-label">블럭 완료 달성률</span>' +
+              '<span class="kpi-value num-tab">' + donePct + '%</span>' +
+            '</div>' +
+            '<div class="prog-track"><div class="prog-fill ok" style="width:' + donePct + '%"></div></div>' +
+            '<div class="kpi-sub num-tab"><span>전체 ' + doneCount + ' / ' + workCount + ' 완료</span><span>개인 ' + personalDoneCount + '/' + personalCount + ' (' + personalDonePct + '%)</span></div>' +
           '</div>' +
-          '<div class="kpi-cell">' +
-            '<span class="kpi-label">실효 상한 (×0.8)</span>' +
-            '<span class="kpi-value num-tab">' + effCap.toFixed(1) + ' h</span>' +
-            '<span class="kpi-sub">과부하 방지 상한선</span>' +
+          '<div class="gauge-card">' +
+            '<div class="gauge-head">' +
+              '<span class="kpi-label">개인 시간 배정 (×0.8 상한)</span>' +
+              '<span class="kpi-value num-tab" style="color:' + (isOver ? 'var(--warn)' : 'var(--ink)') + ';">' + plannedWorkH.toFixed(1) + ' / ' + effCap.toFixed(1) + 'h</span>' +
+            '</div>' +
+            '<div class="prog-track">' +
+              '<div class="prog-fill" style="width:' + doneCapFill + '%"></div>' +
+              '<div class="prog-fill soft" style="width:' + remCapFill + '%"></div>' +
+            '</div>' +
+            '<div class="kpi-sub num-tab"><span>상한 대비 ' + loadPct + '% ' + (isOver ? '· 초과' : '· 적정') + '</span><span>버퍼 ' + bufH.toFixed(1) + 'h 별도</span></div>' +
           '</div>' +
-          '<div class="kpi-cell">' +
-            '<span class="kpi-label">계획 배정 합계</span>' +
-            '<span class="kpi-value num-tab" style="color:' + (isOver ? 'var(--warn)' : 'var(--ink)') + ';">' + plannedWorkH.toFixed(1) + ' h</span>' +
-            '<span class="kpi-sub num-tab">상한 대비 ' + loadPct + '% ' + (isOver ? '· 초과' : '· 적정') + '</span>' +
-          '</div>' +
-          '<div class="kpi-cell">' +
-            '<span class="kpi-label">예비 버퍼 (20%)</span>' +
-            '<span class="kpi-value num-tab">' + bufH.toFixed(1) + ' h</span>' +
-            '<span class="kpi-sub">이월 · 휴식 보호 칸</span>' +
+          '<div class="gauge-card">' +
+            '<div class="gauge-head">' +
+              '<span class="kpi-label">손목 부하 게이지 (75% 미만)</span>' +
+              '<span class="kpi-value num-tab">' + handH.toFixed(1) + ' h (' + handPct + '%)</span>' +
+            '</div>' +
+            '<div class="prog-track"><div class="prog-fill ' + (handPct >= 75 ? 'warn' : 'hand') + '" style="width:' + Math.min(100, Math.max(handPct, wristBarPct)) + '%"></div></div>' +
+            '<div class="kpi-sub num-tab"><span>뜨개 · 필사 합산</span><span>' + (handPct >= 75 ? '손목 과부하 주의' : '손목 비중 안정') + '</span></div>' +
           '</div>';
 
         var barTotal = Math.max(totalCap, plannedWorkH + bufH, 0.1);
@@ -3385,53 +4190,78 @@
           '<div class="bal-seg-mind" style="width:' + mindW + '%"></div>' +
           '<div class="bal-seg-buf" style="width:' + bufW + '%"></div>';
 
-        var workSum = Math.max(plannedWorkH, 0.1);
-        var handPct = Math.round((handH / workSum) * 100);
-        var mindPct = Math.round((mindH / workSum) * 100);
         document.getElementById('balance-legend').innerHTML =
           '<div class="legend-items">' +
             '<span class="legend-item"><span class="legend-swatch hand"></span>손노동 <strong class="num-tab">' + handH.toFixed(1) + 'h (' + handPct + '%)</strong></span>' +
             '<span class="legend-item"><span class="legend-swatch mind"></span>사유·집필 <strong class="num-tab">' + mindH.toFixed(1) + 'h (' + mindPct + '%)</strong></span>' +
             '<span class="legend-item"><span class="legend-swatch buf"></span>예비 버퍼 <strong class="num-tab">' + bufH.toFixed(1) + 'h</strong></span>' +
           '</div>' +
-          '<span class="num-tab">' + (handPct >= 75 ? '손목 피로 편중 주의' : '에너지 균형 양호') + '</span>';
+          '<span class="num-tab">' + (fixedWorkH > 0 ? '고정 출근 ' + fixedWorkH.toFixed(1) + 'h 별도 분리' : '전일 개인 일정') + '</span>';
 
-        // Dynamic project filter chips (human-friendly Korean labels)
+        // Dynamic project filter chips
         var filterCodes = ['ALL'];
-        p.registry.managed.forEach(function (m) { filterCodes.push(m.code); });
+        p.registry.managed.forEach(function (m) {
+          if (blocks.some(function (b) { return b.project === m.code; })) filterCodes.push(m.code);
+        });
         p.registry.localTracks.forEach(function (lt) {
           if (blocks.some(function (b) { return b.project === lt.code; })) filterCodes.push(lt.code);
         });
-        filterCodes.push('BUFFER');
+        if (blocks.some(function (b) { return b.project === 'BUFFER'; })) filterCodes.push('BUFFER');
+        if (filterCodes.indexOf(state.weeklyFilter) < 0) state.weeklyFilter = 'ALL';
+
         document.getElementById('weekly-project-filters').innerHTML = filterCodes.map(function (code) {
           var label = projLabel(code);
           return '<button type="button" class="filter-chip' + (state.weeklyFilter === code ? ' active' : '') + '" data-wfilter="' + esc(code) + '">' + esc(label) + '</button>';
         }).join('');
 
-        // Mobile Day Switcher
+        var todayMmDd = getTodayMmDd();
+        var smap = w.scheduleMap || {};
+
+        // Mobile Day Switcher (highlights Today)
         var dayOpts = ['ALL'].concat(DAYS);
         document.getElementById('day-switcher').innerHTML = dayOpts.map(function (d) {
-          return '<button type="button" class="day-pill' + (state.selectedDay === d ? ' active' : '') + '" data-select-day="' + esc(d) + '">' + (d === 'ALL' ? '전체' : d) + '</button>';
+          var isT = d !== 'ALL' && w.weekKind === 'current' && smap[d] && smap[d].date === todayMmDd;
+          var cls = 'day-pill' + (state.selectedDay === d ? ' active' : '') + (isT ? ' is-today' : '');
+          var txt = d === 'ALL' ? '전체' : (isT ? d + '·오늘' : d);
+          return '<button type="button" class="' + cls + '" data-select-day="' + esc(d) + '">' + esc(txt) + '</button>';
         }).join('');
 
-        // 7-Day Grid
+        // 7-Day Grid with Date + Schedule Anchor + Mini Progress Bar
         var gridHtml = DAYS.map(function (day) {
-          var dayBlocks = blocks.filter(function (b) {
-            if (getEffectiveDay(b) !== day) return false;
+          var sched = smap[day] || { date: '', type: '', kind: 'free', timeRange: '', summary: '' };
+          var isToday = w.weekKind === 'current' && sched.date === todayMmDd;
+
+          var allDayBlocks = blocks.filter(function (b) { return getEffectiveDay(b) === day; });
+          var dayDoneCnt = allDayBlocks.filter(function (b) { return isBlockDone(b); }).length;
+          var dayPct = allDayBlocks.length > 0 ? Math.round((dayDoneCnt / allDayBlocks.length) * 100) : 0;
+
+          var dayBlocks = allDayBlocks.filter(function (b) {
+            if (state.hideFixedWork && b.kind === 'work') return false;
             if (state.weeklyFilter !== 'ALL' && b.project !== state.weeklyFilter) return false;
             return true;
           }).sort(function (a, b) {
             return (SLOT_ORDER[a.slot] || 9) - (SLOT_ORDER[b.slot] || 9);
           });
 
-          var dayHours = dayBlocks.reduce(function (acc, b) { return acc + b.hours; }, 0);
+          var personalDayH = dayBlocks.filter(function (b) { return b.kind !== 'work'; }).reduce(function (acc, b) { return acc + b.hours; }, 0);
           var isWeekend = day === '토' || day === '일';
           var hiddenCls = (state.selectedDay !== 'ALL' && state.selectedDay !== day) ? ' hidden-day' : '';
+
+          var schedHtml = '';
+          if (sched.type || sched.summary) {
+            var topLine = (sched.type ? sched.type : '') + (sched.timeRange ? ' · ' + sched.timeRange : '');
+            schedHtml = '<div class="day-sched-pill ' + esc(sched.kind) + '">' +
+              '<span class="day-sched-top num-tab">' + esc(topLine) + '</span>' +
+              (sched.summary ? '<span class="day-sched-sub">' + esc(sched.summary) + '</span>' : '') +
+            '</div>';
+          }
 
           var cardsHtml = dayBlocks.length ? dayBlocks.map(function (b) {
             var isDone = isBlockDone(b);
             var isMoved = !!(state.blockState.movedDay && state.blockState.movedDay[b.id] && state.blockState.movedDay[b.id] !== b.day);
-            var statusTag = (b.status && b.status !== '대기' && !b.mdDone) ? '<span class="block-moved-dot">' + esc(b.status) + '</span>' : (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '');
+            var statusTag = (b.status && b.status !== '대기' && b.status !== '예정' && !b.mdDone)
+              ? '<span class="block-moved-dot">' + esc(b.status) + '</span>'
+              : (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '');
             var humanBadge = b.project === 'BUFFER' ? '예비 버퍼' : projLabel(b.project);
             return '<div class="block-card' + (isDone ? ' is-done' : '') + '" data-kind="' + esc(b.kind) + '" data-open-block="' + esc(b.id) + '" role="button" tabindex="0">' +
               '<div class="block-top">' +
@@ -3447,39 +4277,51 @@
                 statusTag +
               '</div>' +
             '</div>';
-          }).join('') : '<div class="day-empty">배정 없음</div>';
+          }).join('') : '<div class="day-empty">' + (state.hideFixedWork && allDayBlocks.length ? '출근 외 개인 블럭 없음' : '배정 없음') + '</div>';
 
-          return '<div class="day-col' + (isWeekend ? ' is-weekend' : '') + hiddenCls + '">' +
-            '<div class="day-col-head">' +
-              '<span class="day-name">' + day + '요일</span>' +
-              '<span class="day-hours num-tab">' + (dayHours > 0 ? dayHours.toFixed(1) + ' h' : '—') + '</span>' +
+          return '<div class="day-col' + (isWeekend ? ' is-weekend' : '') + (isToday ? ' is-today' : '') + hiddenCls + '">' +
+            '<div class="day-col-head-wrap">' +
+              '<div class="day-col-head">' +
+                '<span class="day-title-grp">' +
+                  '<span class="day-name">' + day + '</span>' +
+                  (sched.date ? '<span class="day-date num-tab">' + esc(sched.date) + '</span>' : '') +
+                  (isToday ? '<span class="today-badge">오늘</span>' : '') +
+                '</span>' +
+                '<span class="day-hours num-tab">' + (personalDayH > 0 ? '개인 ' + personalDayH.toFixed(1) + 'h' : (allDayBlocks.length ? dayDoneCnt + '/' + allDayBlocks.length : '—')) + '</span>' +
+              '</div>' +
+              '<div class="prog-track thin"><div class="prog-fill ok" style="width:' + dayPct + '%"></div></div>' +
+              schedHtml +
             '</div>' +
             cardsHtml +
           '</div>';
         }).join('');
         document.getElementById('week-grid').innerHTML = gridHtml;
 
-        // Must / Should / Hold / Dispatch
+        // Must / Should / Hold with Visual Progress Bars
         document.getElementById('must-count-meta').textContent = w.must.length + '건';
         document.getElementById('must-list').innerHTML = w.must.length ? w.must.map(function (m) {
+          var prog = inferProgressFromText(m.status, m.goal);
           return '<div class="prio-card">' +
             '<span class="prio-num num-tab">0' + esc(m.rank) + '</span>' +
             '<div class="prio-title">' + esc(replaceProjectCodes(m.goal)) + '</div>' +
-            '<span class="prio-status meta-chip accent num-tab">' + esc(projLabel(m.project)) + ' · ' + esc(m.hours) + '</span>' +
+            '<span class="prio-status meta-chip ' + (prog.pct >= 100 ? 'ok' : 'accent') + ' num-tab">' + esc(projLabel(m.project)) + ' · ' + esc(m.hours) + '</span>' +
             '<div class="prio-details">' +
-              '<span>' + esc(m.labor) + '</span>' +
-              '<span>·</span>' +
-              '<span>' + esc(m.room) + '</span>' +
+              '<div class="prog-track thin"><div class="prog-fill ' + (prog.pct >= 100 ? 'ok' : '') + '" style="width:' + prog.pct + '%"></div></div>' +
+              '<div class="prio-meta-line">' +
+                '<span>' + esc(m.labor) + ' · ' + esc(m.room) + '</span>' +
+                '<strong class="num-tab">' + esc(m.status || prog.label) + '</strong>' +
+              '</div>' +
             '</div>' +
           '</div>';
-        }).join('') : '<div class="day-empty">배정된 Must Do 항목이 없습니다.</div>';
+        }).join('') : '<div class="day-empty">배정된 핵심 목표가 없습니다.</div>';
 
         document.getElementById('should-list').innerHTML = w.should.length ? w.should.map(function (s) {
+          var progS = inferProgressFromText(s.status, s.goal);
           return '<div class="prio-card">' +
-            '<span class="prio-num">후순위</span>' +
+            '<span class="prio-num">여유</span>' +
             '<div class="prio-title">' + esc(replaceProjectCodes(s.goal)) + '</div>' +
-            '<span class="prio-status meta-chip num-tab">' + esc(projLabel(s.project)) + ' · ' + esc(s.hours) + '</span>' +
-            '<div class="prio-details"><span>' + esc(s.room) + '</span></div>' +
+            '<span class="prio-status meta-chip ' + (progS.pct >= 100 ? 'ok' : '') + ' num-tab">' + esc(projLabel(s.project)) + ' · ' + esc(s.hours) + '</span>' +
+            '<div class="prio-details"><div class="prio-meta-line"><span>' + esc(s.room) + '</span><span>' + esc(s.status || '') + '</span></div></div>' +
           '</div>';
         }).join('') : '<div class="day-empty">후순위 항목 없음</div>';
 
@@ -3487,19 +4329,19 @@
           return '<div class="hold-item">' +
             '<div class="hold-item-head">' +
               '<span class="hold-title">' + esc(replaceProjectCodes(h.item)) + '</span>' +
-              '<span class="meta-chip">' + esc(projLabel(h.project)) + '</span>' +
+              '<span class="meta-chip">' + esc(projLabel(h.project)) + (h.review ? ' · ' + esc(h.review) : '') + '</span>' +
             '</div>' +
-            '<div class="hold-reason">' + esc(replaceProjectCodes(h.reason)) + (h.review ? ' · 재검토: ' + esc(h.review) : '') + '</div>' +
+            '<div class="hold-reason">' + esc(replaceProjectCodes(h.reason)) + '</div>' +
           '</div>';
         }).join('') : '<div class="day-empty">이번 주 보류 항목 없음</div>';
 
         document.getElementById('dispatch-body').innerHTML = w.dispatch.length ? w.dispatch.map(function (d) {
           return '<p style="margin:8px 0;"><strong>' + esc(d.order) + '. ' + esc(d.room) + '</strong><br />' + esc(replaceProjectCodes(d.task)) + '</p>';
-        }).join('') : '<p style="margin:8px 0;">실무 지시서가 아직 없습니다.</p>';
+        }).join('') : '<p style="margin:8px 0;">실무 지시서가 없습니다.</p>';
       }
 
       /* ============================================================
-         RENDER VIEW 2: PORTFOLIO HUB & APP LAUNCHER
+         RENDER VIEW 2: PORTFOLIO HUB & VISUAL PROGRESS CARDS
          ============================================================ */
       function renderPortfolio() {
         var p = state.parsed;
@@ -3512,30 +4354,36 @@
           '<span class="meta-chip accent num-tab">관리 프로젝트 ' + managed.length + '개</span>' +
           (genDate ? '<span class="meta-chip num-tab">동기화 ' + esc(genDate) + '</span>' : '');
 
-        // Bottlenecks
+        // Collapsible 1-line Bottleneck Alerts (no wall of text!)
         var alerts = p.master.bottlenecks.slice();
-        document.getElementById('bottleneck-count-meta').textContent = alerts.length + '건 주의';
+        document.getElementById('bottleneck-count-meta').textContent = alerts.length + '건 · 눌러서 상세 보기';
         document.getElementById('bottleneck-list').innerHTML = alerts.length ? alerts.map(function (al) {
-          var headHtml = '<div style="font-weight:700;color:var(--ink);margin-bottom:5px;">' + renderInlineMd(al.head) + '</div>';
           var subsHtml = al.subs.map(function (s) {
-            return '<div style="margin-top:3px;font-size:13px;color:var(--ink-body);">' + renderInlineMd(s) + '</div>';
+            return '<div style="margin-top:6px;">' + renderInlineMd(s) + '</div>';
           }).join('');
-          return '<div class="bottleneck-item">' + headHtml + subsHtml + '</div>';
+          return '<details class="alert-fold">' +
+            '<summary><span>' + renderInlineMd(al.head) + '</span></summary>' +
+            (subsHtml ? '<div class="alert-fold-body">' + subsHtml + '</div>' : '') +
+          '</details>';
         }).join('') : '<div class="day-empty">현재 교차 병목 경보 없음</div>';
 
-        // Managed Project Cards + Expansion Slot
-        document.getElementById('managed-count-meta').textContent = managed.length + '개 등록 · 확장 가능';
+        // Managed Project Cards with Visual Progress Meters & Max-3 Crisp Items
+        document.getElementById('managed-count-meta').textContent = managed.length + '개 운영 중';
         var cardsHtml = managed.map(function (proj) {
           var liveInfo = extractRepoLiveWip(proj, reposMap);
           var summary = p.master.summaryMap[proj.code] || {};
           var statusText = summary.status || (liveInfo.live ? '정상 연동' : '요약 참조');
           var statusClass = statusText.indexOf('주의') >= 0 || statusText.indexOf('대기') >= 0 ? 'warn' : 'ok';
 
+          var meter = computeProjectProgress(proj, liveInfo, summary);
+
           var wipBullets = liveInfo.items.length
             ? liveInfo.items
             : (summary.wipHtml ? summary.wipHtml.split(/<br\s*\/?>/i).map(function (s) { return stripMdInline(s).replace(/^[•·-]\s*/, ''); }) : ['연결된 진행 항목 없음']);
 
-          // Find matching reader doc ID
+          var visibleWip = wipBullets.slice(0, 3);
+          var hiddenWip = wipBullets.slice(3);
+
           var targetDoc = p.docs.find(function (d) {
             return d.repo === proj.repo && (d.relPath === proj.trackPath || (d.relPath && d.relPath.indexOf(proj.trackPath + '/') === 0));
           });
@@ -3545,10 +4393,16 @@
             actionsHtml += renderAppLink(proj.app, 'btn-primary', ' 열기');
           }
           if (targetDoc) {
-            actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">트래커 정독</button>';
+            actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">상세 트래커</button>';
           } else {
             actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="tower:tracker.md">요약 보기</button>';
           }
+
+          var moreHtml = hiddenWip.length
+            ? '<details class="more-wip"><summary>+ 나머지 ' + hiddenWip.length + '개 항목 보기</summary><ul>' +
+                hiddenWip.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') +
+              '</ul></details>'
+            : '';
 
           return '<article class="project-card">' +
             '<div class="proj-head">' +
@@ -3557,44 +4411,55 @@
               '<span class="proj-status meta-chip ' + statusClass + '">' + esc(statusText) + '</span>' +
               '<div class="proj-meta">' +
                 '<span>' + esc(proj.laborType) + '</span>' +
-                '<span>·</span>' +
-                '<code>' + esc(proj.repo) + '</code>' +
-                (liveInfo.commitDate ? '<span>· 최근 ' + esc(liveInfo.commitDate) + '</span>' : '') +
+                (liveInfo.commitDate ? '<span class="num-tab">· 최근 갱신 ' + esc(liveInfo.commitDate) + '</span>' : '') +
               '</div>' +
             '</div>' +
-            '<ul class="proj-wip-list">' + wipBullets.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') + '</ul>' +
+            '<div class="proj-meter-box">' +
+              '<div class="proj-meter-head">' +
+                '<span class="proj-meter-label">' + esc(meter.label) + '</span>' +
+                '<span class="proj-meter-pct num-tab">' + esc(meter.right) + '</span>' +
+              '</div>' +
+              '<div class="prog-track"><div class="prog-fill ' + esc(meter.tone) + '" style="width:' + meter.pct + '%"></div></div>' +
+            '</div>' +
+            '<ul class="proj-wip-list">' +
+              visibleWip.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') +
+              (moreHtml ? '<li style="padding-left:0;">' + moreHtml + '</li>' : '') +
+            '</ul>' +
             '<div class="proj-actions">' + actionsHtml + '</div>' +
           '</article>';
         }).join('');
 
-        // Expansion slot card for upcoming major projects
         cardsHtml += '<div class="expansion-card">' +
           '<div class="eyebrow" style="margin-bottom:0;">Upcoming Slot</div>' +
-          '<div style="font-size:16px;font-weight:700;color:var(--ink);">신규 주요 프로젝트 확장 대기</div>' +
-          '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-muted);">총괄 채팅방에서 새 프로젝트를 등록해 <code>registry.md</code>에 한 줄만 추가하면, 이 허브에 카드·트래커·전용 웹앱 런처가 자동으로 생성됩니다.</p>' +
-          '<div style="margin-top:4px;"><button type="button" class="btn-secondary" data-open-doc="tower:registry.md">레지스트리 규격 확인</button></div>' +
+          '<div style="font-size:16px;font-weight:700;color:var(--ink);">신규 프로젝트 자동 편입 슬롯</div>' +
+          '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-muted);">총괄 채팅방에서 새 프로젝트를 추가하면 진행 바·트래커·전용 웹앱 런처가 자동 생성됩니다.</p>' +
+          '<div style="margin-top:4px;"><button type="button" class="btn-secondary" data-open-doc="tower:registry.md">레지스트리 보기</button></div>' +
         '</div>';
 
         document.getElementById('project-grid').innerHTML = cardsHtml;
 
-        // Local tracks
+        // Local tracks with visual bar
         var locals = p.registry.localTracks;
         var localSec = document.getElementById('local-tracks-section');
         if (locals.length) {
           localSec.style.display = 'block';
           document.getElementById('local-tracks-list').innerHTML = locals.map(function (lt) {
+            var ltPct = lt.status.indexOf('가동') >= 0 ? 60 : (lt.status.indexOf('완료') >= 0 || lt.status.indexOf('준수') >= 0 ? 100 : 10);
+            var ltTone = ltPct >= 100 ? 'ok' : (ltPct >= 50 ? 'accent' : 'soft');
             return '<div class="milestone-entry">' +
               '<span class="ms-id">' + esc(lt.shortName) + '</span>' +
               '<div class="ms-title">' + esc(lt.name) + '</div>' +
               '<span class="ms-status meta-chip">' + esc(lt.status) + '</span>' +
-              '<div class="ms-details"><span>' + esc(lt.kind) + ' · 주간 부하 ' + esc(lt.weeklyLoad) + '</span><span>' + esc(replaceProjectCodes(lt.note)) + '</span></div>' +
+              '<div class="ms-details">' +
+                '<div class="prog-track thin"><div class="prog-fill ' + ltTone + '" style="width:' + ltPct + '%"></div></div>' +
+                '<span>' + esc(lt.kind) + ' · 주간 부하 ' + esc(lt.weeklyLoad) + '</span>' +
+              '</div>' +
             '</div>';
           }).join('');
         } else {
           localSec.style.display = 'none';
         }
 
-        // Auxiliary repos note
         document.getElementById('aux-repos-body').innerHTML =
           '<p style="margin:10px 0 8px;">아래 저장소는 뷰어 껍데기 또는 컨트롤 타워 본진으로 분류되어 실무 스캔 중복에서 제외됩니다.</p>' +
           '<ul style="margin:0;padding-left:18px;">' +
@@ -3605,36 +4470,70 @@
       }
 
       /* ============================================================
-         RENDER VIEW 3: MASTER ROADMAP & INCUBATOR
+         RENDER VIEW 3: 2027 4-QUARTER TIMELINE & MASTER ROADMAP
          ============================================================ */
+      var QUARTERS_2027 = [
+        { key: 'Q1', tag: '2026.12 ~ 2027 Q1', title: '생계 전환 · 도안 0→1', desc: '신규 입사(알바 종료) · 3월 집 계약 · 포리 PDF 도안 3~4종 오픈', match: /(2026-12|Q1)/i },
+        { key: 'Q2', tag: '2027 Q2 (4~6월)', title: '5월 부부 독립 이사', desc: '4~5월 공식 창작 감속기 · 5월 입주 · 6월 새 작업방·영문 필적학', match: /Q2/i },
+        { key: 'Q3', tag: '2027 Q3 (7~9월)', title: '도안 증설 · 출판 검증', desc: '도안 누적 5~8종 · 손글씨 원고 30편+ · 9월 겸업·주소지 확인', match: /Q3/i },
+        { key: 'Q4', tag: '2027 Q4 (10~12월)', title: '출판사 신고 · 가제본', desc: '출판사 신고·사업자·ISBN · 1호 파일럿 출간물 가제본 완성', match: /Q4/i }
+      ];
+
       function renderRoadmap() {
         var p = state.parsed;
         if (!p) return;
         var ms = p.master.milestones;
 
+        // Render 4-Quarter Visual Timeline Cards
+        document.getElementById('quarter-timeline').innerHTML = QUARTERS_2027.map(function (q) {
+          var qItems = ms.filter(function (m) { return q.match.test(m.target); });
+          var qAvg = qItems.length
+            ? Math.round(qItems.reduce(function (acc, m) { return acc + inferProgressFromText(m.status, m.goal).pct; }, 0) / qItems.length)
+            : 0;
+          var isAct = state.roadmapQuarter === q.key;
+          return '<button type="button" class="quarter-card' + (isAct ? ' active' : '') + '" data-qfilter="' + esc(q.key) + '">' +
+            '<div class="q-top">' +
+              '<span class="q-tag num-tab">' + esc(q.tag) + '</span>' +
+              '<span class="meta-chip num-tab">' + qItems.length + '건 · ' + qAvg + '%</span>' +
+            '</div>' +
+            '<div class="q-title">' + esc(q.title) + '</div>' +
+            '<div class="prog-track thin"><div class="prog-fill ' + (qAvg >= 80 ? 'ok' : '') + '" style="width:' + qAvg + '%"></div></div>' +
+            '<div class="q-desc">' + esc(q.desc) + '</div>' +
+          '</button>';
+        }).join('');
+
         var codes = ['ALL'];
         p.registry.managed.forEach(function (m) { codes.push(m.code); });
         p.registry.localTracks.forEach(function (lt) { codes.push(lt.code); });
-        document.getElementById('roadmap-filters').innerHTML = codes.map(function (c) {
-          var label = c === 'ALL' ? '전체 보기' : projLabel(c);
-          return '<button type="button" class="filter-chip' + (state.roadmapFilter === c ? ' active' : '') + '" data-rfilter="' + esc(c) + '">' + esc(label) + '</button>';
-        }).join('');
+        document.getElementById('roadmap-filters').innerHTML =
+          (state.roadmapQuarter !== 'ALL'
+            ? '<button type="button" class="filter-chip active" data-qfilter="ALL">' + esc(state.roadmapQuarter) + ' 필터 해제 ×</button>'
+            : '') +
+          codes.map(function (c) {
+            var label = c === 'ALL' ? '전체 프로젝트' : projLabel(c);
+            return '<button type="button" class="filter-chip' + (state.roadmapFilter === c ? ' active' : '') + '" data-rfilter="' + esc(c) + '">' + esc(label) + '</button>';
+          }).join('');
 
+        var qObj = QUARTERS_2027.find(function (q) { return q.key === state.roadmapQuarter; });
         var filtered = ms.filter(function (m) {
-          return state.roadmapFilter === 'ALL' || m.project === state.roadmapFilter;
+          if (state.roadmapFilter !== 'ALL' && m.project !== state.roadmapFilter) return false;
+          if (qObj && !qObj.match.test(m.target)) return false;
+          return true;
         });
         document.getElementById('milestone-count-meta').textContent = filtered.length + '건';
 
         document.getElementById('milestone-list').innerHTML = filtered.length ? filtered.map(function (m, idx) {
-          var chipCls = m.status.indexOf('진행') >= 0 || m.status.indexOf('본제작') >= 0 ? 'accent' : (m.status.indexOf('확정') >= 0 ? 'ok' : '');
+          var prog = inferProgressFromText(m.status, m.goal);
+          var chipCls = prog.pct >= 100 ? 'ok' : (prog.pct > 0 ? 'accent' : '');
           var numStr = String(idx + 1).padStart(2, '0');
           return '<article class="milestone-entry">' +
             '<span class="ms-id num-tab">' + esc(numStr) + '</span>' +
             '<div class="ms-title">' + esc(replaceProjectCodes(m.goal)) + '</div>' +
-            '<span class="ms-status meta-chip ' + chipCls + '">' + esc(m.status) + '</span>' +
+            '<span class="ms-status meta-chip ' + chipCls + ' num-tab">' + esc(m.status) + '</span>' +
             '<div class="ms-details">' +
-              '<span><strong>프로젝트:</strong> ' + esc(projLabel(m.project)) + ' · <strong>목표 시기:</strong> ' + esc(replaceProjectCodes(m.target)) + '</span>' +
-              '<span><strong>선행 조건:</strong> ' + esc(replaceProjectCodes(m.prereq)) + '</span>' +
+              '<div class="prog-track thin"><div class="prog-fill ' + (prog.pct >= 100 ? 'ok' : '') + '" style="width:' + prog.pct + '%"></div></div>' +
+              '<span><strong>' + esc(projLabel(m.project)) + '</strong> · 목표 시기: ' + esc(replaceProjectCodes(m.target)) + '</span>' +
+              '<span>선행 조건: ' + esc(replaceProjectCodes(m.prereq)) + '</span>' +
             '</div>' +
           '</article>';
         }).join('') : '<div class="day-empty">해당 조건의 마일스톤이 없습니다.</div>';
@@ -3721,23 +4620,26 @@
       function openBlockSheet(blockId) {
         var p = state.parsed;
         if (!p) return;
-        var b = p.weekly.blocks.find(function (x) { return x.id === blockId; });
+        var activeWk = getActiveWeek();
+        var b = activeWk && activeWk.blocks.find(function (x) { return x.id === blockId; });
         if (!b) return;
         state.inspectBlockId = blockId;
 
         var proj = p.projByCode[b.project] || p.localByCode[b.project];
         var effDay = getEffectiveDay(b);
         var isDone = isBlockDone(b);
+        var daySched = (activeWk.scheduleMap && activeWk.scheduleMap[effDay]) || null;
 
         document.getElementById('bs-chips').innerHTML =
           '<span class="meta-chip ' + (b.kind === 'hand' ? 'hand' : (b.kind === 'buffer' ? 'ok' : 'mind')) + '">' + esc(b.kindLabel) + '</span>' +
-          '<span class="meta-chip num-tab">' + esc(effDay) + '요일 · ' + esc(b.slot) + ' · ' + b.hours.toFixed(1) + ' h</span>' +
+          '<span class="meta-chip num-tab">' + esc(effDay) + (daySched && daySched.date ? ' ' + esc(daySched.date) : '') + ' · ' + esc(b.slot) + ' · ' + b.hours.toFixed(1) + ' h</span>' +
           (proj ? '<span class="meta-chip">' + esc(proj.shortName) + '</span>' : '') +
           (b.mdDone ? '<span class="meta-chip ok">총괄방 완료 확정</span>' : '');
 
         document.getElementById('bs-title').textContent = b.title;
         document.getElementById('bs-body').innerHTML =
           '<div><strong>완료 기준:</strong> ' + esc(b.doneCriteria || '미기재') + '</div>' +
+          (daySched && daySched.summary ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">요일 일정: ' + esc(daySched.type) + (daySched.timeRange ? ' (' + esc(daySched.timeRange) + ')' : '') + ' — ' + esc(daySched.summary) + '</div>' : '') +
           (proj ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">트랙: ' + esc(proj.name) + (proj.repo ? ' (<code>' + esc(proj.repo) + '</code>)' : ' (내부 보조 트랙)') + '</div>' : '');
 
         document.getElementById('bs-move-days').innerHTML = DAYS.map(function (d) {
@@ -3852,14 +4754,14 @@
           rawHeaders['Authorization'] = 'Bearer ' + pat.trim();
         }
 
-        // 1. Fetch control-tower repo tree
+        // 1. Fetch control-tower repo tree (including archive/weekly and upcoming/weekly)
         var treeUrl = 'https://api.github.com/repos/' + TOWER_OWNER + '/' + TOWER_REPO + '/git/trees/' + TOWER_BRANCH + '?recursive=1';
         var treeResp = await ghFetchJson(treeUrl, jsonHeaders);
         if (!treeResp.ok) throw new Error('control-tower 응답 오류 (' + treeResp.status + ')');
 
         var towerTargets = (treeResp.data.tree || []).filter(function (it) {
           return it.type === 'blob' && /\.md$/.test(it.path) &&
-            /^(registry\.md|tracker\.md|weekly-plan\.md|gemini-web-prompts\.md|annual-plan-[^/]+\.md|incubator\/|archive\/weekly\/)/.test(it.path);
+            /^(registry\.md|tracker\.md|weekly-plan\.md|gemini-web-prompts\.md|annual-plan-[^/]+\.md|incubator\/|archive\/weekly\/|upcoming\/weekly\/)/.test(it.path);
         });
 
         var towerFiles = {};
@@ -3948,7 +4850,6 @@
         var pat = hashToken || getPat();
         if (hashToken) showToast('다른 기기 마스터 토큰 저장 완료 · 동기화 중...');
 
-        // Step 1: Cached live bundle (+ background live refresh if PAT present)
         var cached = loadJSON(LS_CACHE, null);
         if (cached && cached.files && Object.keys(cached.files).length > 0) {
           hydrate(cached);
@@ -3958,7 +4859,6 @@
           return;
         }
 
-        // Step 2: Static ./archive-data.json
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
           try {
             var res = await fetch('./archive-data.json', { cache: 'no-store' });
@@ -3969,7 +4869,6 @@
           } catch (e) {}
         }
 
-        // Step 3: Embedded gzip+base64 snapshot (local preview / QA only)
         var snapEl = document.getElementById('snapshot-b64');
         if (snapEl && snapEl.textContent && snapEl.textContent.trim().length > 10) {
           try {
@@ -3980,7 +4879,6 @@
           }
         }
 
-        // Step 4: Live PAT or Lock screen
         if (pat) {
           try {
             hydrate(await fetchMultiRepoFromGitHub(pat));
@@ -3999,20 +4897,36 @@
       document.addEventListener('click', function (ev) {
         var target = ev.target;
 
-        // Close Aa popover when clicking outside
         var aaPop = document.getElementById('aa-popover');
         if (aaPop.classList.contains('open') && !aaPop.contains(target) && !target.closest('#open-aa-btn') && !target.closest('#mobile-aa-btn')) {
           aaPop.classList.remove('open');
         }
 
-        // Tab Navigation
         var navBtn = target.closest('[data-nav]');
         if (navBtn) {
           switchTab(navBtn.getAttribute('data-nav'), false);
           return;
         }
 
-        // Toggle Block Done directly on card
+        // Week Switcher (Past / Current / Future)
+        var wkBtn = target.closest('[data-select-week]');
+        if (wkBtn) {
+          var wkKey = wkBtn.getAttribute('data-select-week');
+          if (wkKey && state.parsed && state.parsed.weekByKey[wkKey]) {
+            state.activeWeekKey = wkKey;
+            state.weeklyFilter = 'ALL';
+            renderWeekly();
+          }
+          return;
+        }
+
+        // Toggle hiding fixed daytime work blocks
+        if (target.closest('#toggle-work-blocks-btn')) {
+          state.hideFixedWork = !state.hideFixedWork;
+          renderWeekly();
+          return;
+        }
+
         var doneBtn = target.closest('[data-toggle-done]');
         if (doneBtn) {
           ev.stopPropagation();
@@ -4024,14 +4938,12 @@
           return;
         }
 
-        // Open Block Inspector
         var card = target.closest('[data-open-block]');
         if (card) {
           openBlockSheet(card.getAttribute('data-open-block'));
           return;
         }
 
-        // Weekly project filter
         var wf = target.closest('[data-wfilter]');
         if (wf) {
           state.weeklyFilter = wf.getAttribute('data-wfilter');
@@ -4039,7 +4951,6 @@
           return;
         }
 
-        // Mobile Day switcher
         var ds = target.closest('[data-select-day]');
         if (ds) {
           state.selectedDay = ds.getAttribute('data-select-day');
@@ -4047,7 +4958,15 @@
           return;
         }
 
-        // Roadmap filter
+        // Quarter timeline filter on Roadmap
+        var qf = target.closest('[data-qfilter]');
+        if (qf) {
+          var qVal = qf.getAttribute('data-qfilter');
+          state.roadmapQuarter = (state.roadmapQuarter === qVal) ? 'ALL' : qVal;
+          renderRoadmap();
+          return;
+        }
+
         var rf = target.closest('[data-rfilter]');
         if (rf) {
           state.roadmapFilter = rf.getAttribute('data-rfilter');
@@ -4055,7 +4974,6 @@
           return;
         }
 
-        // Open Doc from Portfolio / Roadmap / Sheet
         var od = target.closest('[data-open-doc]');
         if (od) {
           closeBlockSheet();
@@ -4067,7 +4985,6 @@
           return;
         }
 
-        // Select Doc inside Doc Rail / Pager
         var sd = target.closest('[data-select-doc]');
         if (sd) {
           state.activeDocId = sd.getAttribute('data-select-doc');
@@ -4077,7 +4994,6 @@
           return;
         }
 
-        // Move day inside Block Inspector
         var mdBtn = target.closest('[data-move-day]');
         if (mdBtn && state.inspectBlockId) {
           var newDay = mdBtn.getAttribute('data-move-day');
@@ -4089,7 +5005,6 @@
           return;
         }
 
-        // Toggle done inside Block Inspector
         if (target.closest('#bs-toggle-done-btn') && state.inspectBlockId) {
           var id = state.inspectBlockId;
           state.blockState.done[id] = !state.blockState.done[id];
