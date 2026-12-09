@@ -3203,12 +3203,13 @@
         var docs = [];
         var files = bundle.files || {};
 
-        var towerOrder = ['weekly-plan.md', 'annual-plan-2027.md', 'tracker.md', 'registry.md'];
+        var towerOrder = ['weekly-plan.md', 'annual-plan-2027.md', 'tracker.md', 'registry.md', 'gemini-web-prompts.md'];
         var towerLabels = {
           'weekly-plan.md': '주간 블럭 & 실행 보드',
           'annual-plan-2027.md': '2027 연간 마스터 플랜',
           'tracker.md': '포트폴리오 마스터 현황판',
-          'registry.md': '저장소 통합 레지스트리'
+          'registry.md': '저장소 통합 레지스트리',
+          'gemini-web-prompts.md': '제미나이 공홈 연동 지침서'
         };
 
         towerOrder.forEach(function (k) {
@@ -3858,7 +3859,7 @@
 
         var towerTargets = (treeResp.data.tree || []).filter(function (it) {
           return it.type === 'blob' && /\.md$/.test(it.path) &&
-            /^(registry\.md|tracker\.md|weekly-plan\.md|annual-plan-[^/]+\.md|incubator\/|archive\/weekly\/)/.test(it.path);
+            /^(registry\.md|tracker\.md|weekly-plan\.md|gemini-web-prompts\.md|annual-plan-[^/]+\.md|incubator\/|archive\/weekly\/)/.test(it.path);
         });
 
         var towerFiles = {};
