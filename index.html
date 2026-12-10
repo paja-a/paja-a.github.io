@@ -608,16 +608,14 @@
       border-radius: var(--r-md);
       background: var(--accent-soft);
       border: 1px solid var(--card-border);
-      border-left: 3px solid var(--accent);
       font-size: 13px;
       letter-spacing: 0.0194em;
       color: var(--ink-body);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     body[data-theme="eink"] .draft-banner {
       background: #FFFFFF;
       border: 1.25px solid #000000;
-      border-left: 4px solid #000000;
     }
 
     /* Week Switcher Bar (Past / Current / Future) */
@@ -701,37 +699,20 @@
       background: #000000;
       color: #FFFFFF;
     }
-    @media (max-width: 720px) {
-      .wk-range { display: none; }
-      .week-nav-controls {
-        width: 100%;
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-      }
-      .week-tabs {
-        width: 100%;
-        display: flex;
-      }
-      .week-tab-btn {
-        flex: 1;
-        padding: 0 6px;
-        font-size: 12px;
-      }
-    }
 
-    /* Integrated Life / Work / Appointment Schedule Ribbon */
+    /* Integrated Life / Work / Appointment Schedule Ribbon (Flush 3-Column Grid) */
     .schedule-ribbon {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
       margin-bottom: 14px;
     }
     .sched-anchor-chip {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
+      gap: 8px;
+      padding: 9px 12px;
       border-radius: var(--r-md);
       background: var(--surface);
       border: 1px solid var(--card-border);
@@ -739,25 +720,44 @@
       line-height: 1.4;
       letter-spacing: 0.0194em;
       color: var(--ink-body);
+      min-width: 0;
     }
-    .sched-anchor-chip strong {
+    .sched-tag {
+      font-size: 11px;
       font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--r-sm);
+      background: var(--tint);
       color: var(--ink);
       white-space: nowrap;
+      flex-shrink: 0;
     }
-    .sched-anchor-chip.event {
-      border-left: 3px solid var(--warn);
+    .sched-anchor-chip.work .sched-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    .sched-anchor-chip.work {
-      border-left: 3px solid var(--accent);
+    .sched-anchor-chip.event .sched-tag {
+      background: var(--warn-soft);
+      color: var(--warn);
     }
-    .sched-anchor-chip.free {
-      border-left: 3px solid var(--ok);
+    .sched-anchor-chip.free .sched-tag {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .sched-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     body[data-theme="eink"] .sched-anchor-chip {
-      border: 1px solid #000000;
-      border-left-width: 3px;
+      border: 1.25px solid #000000;
       background: #FFFFFF;
+    }
+    body[data-theme="eink"] .sched-tag {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      border: 1px solid #000000;
     }
 
     /* Shared Visual Progress Bars (1-Bit E-Ink Safe) */
@@ -769,7 +769,7 @@
       overflow: hidden;
       display: flex;
     }
-    .prog-track.thin { height: 5px; }
+    .prog-track.thin { height: 4px; }
     .prog-fill {
       height: 100%;
       background: var(--accent);
@@ -989,12 +989,12 @@
       border-color: #000000;
     }
 
-    /* 7-Day Block Grid */
+    /* 7-Day Flush Timetable Grid (Equal Column & Row Baselines) */
     .week-grid {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 10px;
-      align-items: start;
+      gap: 8px;
+      align-items: stretch;
     }
 
     .day-col {
@@ -1002,32 +1002,34 @@
       flex-direction: column;
       gap: 8px;
       min-width: 0;
+      background: rgba(255, 255, 255, 0.36);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 10px 8px;
+    }
+    body[data-theme="night"] .day-col {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    body[data-theme="eink"] .day-col {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+
+    .day-col.is-today {
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    body[data-theme="eink"] .day-col.is-today {
+      border: 2px solid #000000;
+      background: #FFFFFF;
     }
 
     .day-col-head-wrap {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 8px 6px 8px;
-      border-top: 2px solid var(--rule-strong);
+      padding: 0 0 8px;
       border-bottom: 1px solid var(--rule);
-      background: transparent;
-    }
-
-    .day-col.is-weekend .day-col-head-wrap {
-      border-top-color: var(--accent);
-    }
-
-    .day-col.is-today .day-col-head-wrap {
-      border-top: 3px solid var(--accent);
-      background: var(--accent-soft);
-      border-radius: 0 0 var(--r-sm) var(--r-sm);
-    }
-    body[data-theme="eink"] .day-col.is-today .day-col-head-wrap {
-      border-top: 3px solid #000000;
-      background: #FFFFFF;
-      border-left: 1px solid #000000;
-      border-right: 1px solid #000000;
     }
 
     .day-col-head {
@@ -1035,12 +1037,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
+      height: 22px;
+      white-space: nowrap;
     }
 
     .day-title-grp {
       display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
+      align-items: center;
+      gap: 4px;
       min-width: 0;
     }
 
@@ -1050,6 +1054,9 @@
       letter-spacing: 0.0145em;
       color: var(--ink);
     }
+    .day-col.is-weekend .day-name {
+      color: var(--accent);
+    }
 
     .day-date {
       font-size: 11.5px;
@@ -1058,7 +1065,7 @@
     }
 
     .today-badge {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 4px;
@@ -1072,52 +1079,70 @@
     }
 
     .day-hours {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.0252em;
+      letter-spacing: 0.02em;
       color: var(--ink-muted);
       white-space: nowrap;
     }
 
+    /* Uniform-Height 4-Sided Schedule Surface Box (No left bracket) */
     .day-sched-pill {
+      height: 48px;
       font-size: 11.5px;
-      line-height: 1.38;
-      padding: 4px 7px;
+      line-height: 1.35;
+      padding: 5px 8px;
       border-radius: var(--r-sm);
       background: var(--tint);
+      border: 1px solid var(--rule);
       color: var(--ink-body);
-      border-left: 2.5px solid var(--rule-strong);
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
     }
     .day-sched-pill.work {
       background: var(--tint);
-      border-left-color: var(--ink-muted);
+      border-color: var(--rule);
     }
     .day-sched-pill.event {
       background: var(--warn-soft);
-      border-left-color: var(--warn);
+      border-color: rgba(139, 90, 30, 0.22);
       color: var(--ink);
+    }
+    body[data-theme="night"] .day-sched-pill.event {
+      border-color: rgba(215, 166, 103, 0.28);
     }
     .day-sched-pill.free {
       background: var(--ok-soft);
-      border-left-color: var(--ok);
+      border-color: rgba(40, 91, 65, 0.18);
+    }
+    body[data-theme="night"] .day-sched-pill.free {
+      border-color: rgba(122, 177, 147, 0.24);
     }
     .day-sched-top {
       font-weight: 700;
       font-size: 11px;
       color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .day-sched-sub {
       font-size: 11px;
       color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     body[data-theme="eink"] .day-sched-pill {
       background: #FFFFFF;
-      border: 1px solid #666666;
-      border-left: 3px solid #000000;
+      border: 1px solid #000000;
       color: #000000;
+    }
+    body[data-theme="eink"] .day-sched-pill.event {
+      border: 1.5px solid #000000;
     }
     body[data-theme="eink"] .day-sched-sub { color: #1F1F1F; }
 
@@ -1129,38 +1154,41 @@
       font-size: 12px;
       letter-spacing: 0.0252em;
       color: var(--ink-faint);
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
+    /* Uniform-Height 4-Sided Line & Surface Block Card (No left bracket) */
     .block-card {
       background: var(--surface);
       border: 1px solid var(--card-border);
-      border-left: 3px solid var(--accent);
       border-radius: var(--r-md);
-      padding: 10px 11px 11px;
+      padding: 9px 10px;
+      height: 108px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 4px;
       box-shadow: none;
       text-align: left;
       width: 100%;
       position: relative;
       cursor: pointer;
     }
-    .block-card:hover { background: var(--elevated); }
-    .block-card[data-kind="hand"] { border-left-color: var(--labor-hand); }
-    .block-card[data-kind="mind"] { border-left-color: var(--labor-mind); }
+    .block-card:hover { background: var(--elevated); border-color: var(--rule-strong); }
     .block-card[data-kind="work"] {
-      background: var(--bg);
-      border-left-color: var(--rule-strong);
+      background: var(--tint);
+      border-color: var(--rule);
     }
     .block-card[data-kind="buffer"] {
       background: transparent;
-      border: 1.25px dashed var(--rule-strong);
-      border-left: 3px dashed var(--ok);
+      border: 1px dashed var(--rule-strong);
     }
 
     .block-card.is-done {
-      opacity: 0.60;
+      opacity: 0.58;
     }
     .block-card.is-done .block-title {
       text-decoration: line-through;
@@ -1168,12 +1196,10 @@
 
     body[data-theme="eink"] .block-card {
       border: 1.25px solid #000000;
-      border-left: 4px solid #000000;
       background: #FFFFFF;
     }
     body[data-theme="eink"] .block-card[data-kind="buffer"] {
       border: 1.25px dashed #000000;
-      border-left: 3px dashed #000000;
     }
     body[data-theme="eink"] .block-card.is-done {
       opacity: 1;
@@ -1184,36 +1210,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
+      height: 20px;
+      flex-shrink: 0;
     }
 
     .block-tags {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       min-width: 0;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow: hidden;
     }
 
     .block-slot {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.0311em;
+      letter-spacing: 0.02em;
       color: var(--ink-faint);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .block-code {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.0311em;
+      letter-spacing: 0.02em;
       padding: 1px 6px;
       border-radius: 4px;
       background: var(--tint);
       color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .block-card[data-kind="hand"] .block-code { background: var(--labor-hand-soft); color: var(--labor-hand); }
     .block-card[data-kind="mind"] .block-code { background: var(--labor-mind-soft); color: var(--labor-mind); }
-    .block-card[data-kind="work"] .block-code { background: var(--tint); color: var(--ink-muted); }
+    .block-card[data-kind="work"] .block-code { background: var(--elevated); color: var(--ink-muted); border: 1px solid var(--rule); }
     .block-card[data-kind="buffer"] .block-code { background: var(--ok-soft); color: var(--ok); }
 
     body[data-theme="eink"] .block-code {
@@ -1223,8 +1257,8 @@
     }
 
     .block-check {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: var(--r-full);
       border: 1.5px solid var(--rule-strong);
       background: var(--elevated);
@@ -1232,7 +1266,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: transparent;
     }
@@ -1251,29 +1285,82 @@
     }
 
     .block-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.38;
       letter-spacing: -0.002em;
       color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .block-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
+      height: 20px;
       padding-top: 4px;
       border-top: 1px solid var(--rule);
-      font-size: 11.5px;
-      letter-spacing: 0.0252em;
+      font-size: 11px;
+      letter-spacing: 0.02em;
       color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .block-moved-dot {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 720px) {
+      .wk-range { display: none; }
+      .week-nav-controls {
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+      .week-tabs {
+        width: 100%;
+        display: flex;
+      }
+      .week-tab-btn {
+        flex: 1;
+        padding: 0 6px;
+        font-size: 12px;
+      }
+      .schedule-ribbon {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+      .sched-text {
+        white-space: normal;
+      }
+      .day-sched-pill {
+        height: auto;
+        min-height: 46px;
+      }
+      .day-sched-sub {
+        white-space: normal;
+      }
+      .block-card {
+        height: auto;
+        min-height: 92px;
+      }
+      .day-empty {
+        height: auto;
+        min-height: 72px;
+      }
+      .block-title {
+        -webkit-line-clamp: 3;
+      }
     }
 
     /* Must / Hold 2-column split */
@@ -1393,7 +1480,6 @@
     .alert-fold {
       background: var(--surface);
       border: 1px solid var(--card-border);
-      border-left: 3px solid var(--warn);
       border-radius: var(--r-md);
     }
     .alert-fold summary {
@@ -1426,7 +1512,6 @@
     }
     body[data-theme="eink"] .alert-fold {
       border: 1.25px solid #000000;
-      border-left: 4px solid #000000;
     }
 
     .project-grid {
@@ -1649,6 +1734,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
+      align-items: stretch;
       margin-bottom: 18px;
     }
     .quarter-card {
@@ -1664,15 +1750,14 @@
     }
     .quarter-card:hover { background: var(--elevated); }
     .quarter-card.active {
-      border-color: var(--accent);
-      border-top: 3px solid var(--accent);
-      background: var(--elevated);
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
     }
     body[data-theme="eink"] .quarter-card {
       border: 1.25px solid #000000;
     }
     body[data-theme="eink"] .quarter-card.active {
-      border: 2.5px solid #000000;
+      border: 2px solid #000000;
     }
     .q-top {
       display: flex;
@@ -1836,9 +1921,8 @@
     }
     .work-entry:hover { background: var(--elevated); }
     .work-entry.selected {
-      background: var(--elevated);
-      border-color: var(--accent);
-      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
     }
     body[data-theme="eink"] .work-entry {
       border: 1.25px solid #000000;
@@ -1966,15 +2050,14 @@
       margin: 16px 0;
       padding: 12px 16px;
       background: var(--bg);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 var(--r-md) var(--r-md) 0;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-md);
       font-size: 0.94em;
       color: var(--ink-body);
     }
     body[data-theme="eink"] .prose blockquote {
       background: #FFFFFF;
-      border: 1px solid #000000;
-      border-left: 4px solid #000000;
+      border: 1.25px solid #000000;
     }
     .prose code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -3119,10 +3202,18 @@
       }
 
       function getTodayMmDd() {
+        try {
+          var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit' });
+          var parts = fmt.formatToParts(new Date());
+          var mm = '', dd = '';
+          parts.forEach(function (p) {
+            if (p.type === 'month') mm = p.value;
+            if (p.type === 'day') dd = p.value;
+          });
+          if (mm && dd) return mm + '/' + dd;
+        } catch (e) {}
         var now = new Date();
-        var mm = String(now.getMonth() + 1).padStart(2, '0');
-        var dd = String(now.getDate()).padStart(2, '0');
-        return mm + '/' + dd;
+        return String(now.getMonth() + 1).padStart(2, '0') + '/' + String(now.getDate()).padStart(2, '0');
       }
 
       /* ============================================================
@@ -3226,6 +3317,12 @@
       function inferProgressFromText(statusText, detailText) {
         var s = String(statusText || '').trim();
         var full = (s + ' ' + String(detailText || '')).trim();
+        if (/면접\s*확정/.test(s)) {
+          return { pct: 75, label: s, tone: 'ok' };
+        }
+        if (/(?:\d{1,2}:\d{2}|일정)\s*확정/.test(s)) {
+          return { pct: 35, label: s, tone: 'accent' };
+        }
         var fracM = s.match(/(\d+)\s*\/\s*(\d+)/) || full.match(/(\d+)\s*\/\s*(\d+)\s*(?:완료|접수|편|건)/);
         if (fracM) {
           var num = parseInt(fracM[1], 10);
@@ -3366,7 +3463,7 @@
 
         var capMatch = mdText.match(/(?:이번 주 총 가용 시간|개인 가용 시간[^:]*)\*\*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
         var effMatch = mdText.match(/실효 배정 상한[^:]*:\s*`?(\d+(?:\.\d+)?)\s*h`?/i);
-        var isDraft = mdText.indexOf('예시 초안') >= 0 || mdText.indexOf('예시 배치') >= 0 || weekKind === 'future';
+        var isDraft = /(예시\s*초안|예시\s*배치|가배치\s*초안|유동\s*가안)/.test(mdText);
 
         var autoDates = computeDatesFromPeriod(periodStr);
         var rawSchedule = extractMarkedTable(mdText, '<!-- WEEKLY_SCHEDULE_START -->', '<!-- WEEKLY_SCHEDULE_END -->');
@@ -3634,8 +3731,11 @@
           }
         }
 
-        // 2. Career hunt applications (e.g. 2/3 접수 완료)
+        // 2. Career hunt applications & interview stage
         if (proj.code === 'PRJ-06') {
+          if (/면접\s*확정/.test(stText + ' ' + wipText)) {
+            return { pct: 75, label: '서류 통과 · 실전 면접 단계', right: stText + ' (75%)', tone: 'ok' };
+          }
           var inf6 = inferProgressFromText(stText, wipText);
           if (inf6.pct > 0) {
             return { pct: inf6.pct, label: '확정 공고 입사지원', right: stText + ' (' + inf6.pct + '%)', tone: inf6.pct >= 100 ? 'ok' : 'accent' };
@@ -3987,7 +4087,6 @@
         var workDays = [];
         var workTime = '';
         var events = [];
-        var freeDays = [];
 
         DAYS.forEach(function (d) {
           var s = sm[d];
@@ -3997,21 +4096,37 @@
             if (!workTime && s.timeRange) workTime = s.timeRange;
           } else if (s.kind === 'event') {
             events.push(d + '(' + (s.timeRange || s.type) + ') ' + s.summary);
-          } else if (d !== '토' && d !== '일') {
-            freeDays.push(d);
           }
         });
+
+        if (!workDays.length && w.blocks && w.blocks.length) {
+          DAYS.forEach(function (d) {
+            if (w.blocks.some(function (b) { return b.day === d && b.kind === 'work'; })) {
+              workDays.push(d);
+            }
+          });
+        }
 
         var chips = [];
         if (workDays.length) {
           chips.push(
             '<div class="sched-anchor-chip work">' +
-              '<strong>출근</strong>' +
-              '<span class="num-tab">' + esc(workDays.join('·')) + ' (' + workDays.length + '일) · ' + esc(workTime || '주간') + ' · 17:10 귀가</span>' +
+              '<span class="sched-tag">출근</span>' +
+              '<span class="sched-text num-tab">' + esc(workDays.join('·')) + ' (' + workDays.length + '일) · ' + esc(workTime || '10:00~16:30') + ' · 17:10 귀가</span>' +
+            '</div>'
+          );
+        } else {
+          chips.push(
+            '<div class="sched-anchor-chip free">' +
+              '<span class="sched-tag">출근</span>' +
+              '<span class="sched-text">주간 고정 출근 없음</span>' +
             '</div>'
           );
         }
+
         if (events.length) {
+          var hasInterview = events.some(function (e) { return e.indexOf('면접') >= 0; });
+          var evTag = hasInterview ? '면접 · 일정' : '일정 · 약속';
           var evShort = events.length >= 2
             ? (sm['금'] && sm['금'].kind === 'event' && sm['일'] && sm['일'].kind === 'event'
                 ? '금 저녁 ~ 일 오후 · 독서 중심 주말 여행'
@@ -4019,26 +4134,36 @@
             : events[0];
           chips.push(
             '<div class="sched-anchor-chip event">' +
-              '<strong>일정 · 약속</strong>' +
-              '<span>' + esc(evShort) + '</span>' +
+              '<span class="sched-tag">' + esc(evTag) + '</span>' +
+              '<span class="sched-text num-tab">' + esc(evShort) + '</span>' +
             '</div>'
           );
         } else {
           chips.push(
             '<div class="sched-anchor-chip free">' +
-              '<strong>일정 · 약속</strong>' +
-              '<span>등록된 외출 약속 없음</span>' +
+              '<span class="sched-tag">일정 · 약속</span>' +
+              '<span class="sched-text">등록된 외출 약속 없음</span>' +
             '</div>'
           );
         }
-        if (freeDays.length) {
-          chips.push(
-            '<div class="sched-anchor-chip free">' +
-              '<strong>평일 프리</strong>' +
-              '<span>' + esc(freeDays.join('·')) + '요일</span>' +
-            '</div>'
-          );
+
+        var nonWorkWeekdays = ['월', '화', '수', '목', '금'].filter(function (d) { return workDays.indexOf(d) < 0; });
+        var freeLabel = '';
+        if (nonWorkWeekdays.length === 1 && sm[nonWorkWeekdays[0]] && sm[nonWorkWeekdays[0]].kind === 'event') {
+          freeLabel = nonWorkWeekdays[0] + '요일 알바 휴무 (오후 프리)';
+        } else if (nonWorkWeekdays.length > 0 && nonWorkWeekdays.length < 5) {
+          freeLabel = nonWorkWeekdays.join('·') + '요일 (알바 휴무)';
+        } else if (nonWorkWeekdays.length === 5) {
+          freeLabel = '평일 자율 배정';
+        } else {
+          freeLabel = '토·일 주말 집중';
         }
+        chips.push(
+          '<div class="sched-anchor-chip free">' +
+            '<span class="sched-tag">평일 프리</span>' +
+            '<span class="sched-text num-tab">' + esc(freeLabel) + '</span>' +
+          '</div>'
+        );
 
         var rib = document.getElementById('schedule-ribbon');
         rib.innerHTML = chips.join('');
@@ -4062,7 +4187,7 @@
         var modeChip = w.weekKind === 'past'
           ? '<span class="meta-chip">지난 완료 기록</span>'
           : (w.weekKind === 'future'
-              ? '<span class="meta-chip warn">다음 주 가배치 예고</span>'
+              ? (w.isDraft ? '<span class="meta-chip warn">다음 주 가배치 예고</span>' : '<span class="meta-chip ok">다음 주 일정 확정</span>')
               : '<span class="meta-chip accent">이번 주 진행 중</span>');
 
         var tabsHtml = weeks.map(function (wk) {
@@ -4090,9 +4215,11 @@
         var draftBanner = document.getElementById('weekly-draft-banner');
         if (w.weekKind === 'future') {
           draftBanner.style.display = 'flex';
-          draftBanner.innerHTML =
-            '<span><strong>다음 주 가배치 예고판</strong> — 일요일 저녁 정산 때 컨디션과 약속을 반영해 최종 확정됩니다. (출근일 저녁 글쓰기 0건 적용)</span>' +
-            '<span class="meta-chip warn">유동 가안</span>';
+          draftBanner.innerHTML = w.isDraft
+            ? ('<span><strong>다음 주 가배치 예고판</strong> — 일요일 저녁 정산 때 컨디션과 약속을 반영해 최종 확정됩니다.</span>' +
+               '<span class="meta-chip warn">유동 가안</span>')
+            : ('<span><strong>다음 주 예정 보드</strong> — 확정된 출근 요일 및 면접·외출 일정이 반영된 차주 실행 계획입니다.</span>' +
+               '<span class="meta-chip ok">일정 반영됨</span>');
         } else if (w.weekKind === 'past') {
           draftBanner.style.display = 'flex';
           draftBanner.innerHTML =
@@ -4226,7 +4353,10 @@
           return '<button type="button" class="' + cls + '" data-select-day="' + esc(d) + '">' + esc(txt) + '</button>';
         }).join('');
 
-        // 7-Day Grid with Date + Schedule Anchor + Mini Progress Bar
+        // 7-Day Grid with Date + Schedule Anchor + Mini Progress Bar (Flush Horizontal Rows)
+        var hasAnySched = DAYS.some(function (d) { return smap[d] && (smap[d].type || smap[d].summary); });
+        var SHORT_KIND = { hand: '손노동', mind: '사유', work: '출근', buffer: '버퍼' };
+
         var gridHtml = DAYS.map(function (day) {
           var sched = smap[day] || { date: '', type: '', kind: 'free', timeRange: '', summary: '' };
           var isToday = w.weekKind === 'current' && sched.date === todayMmDd;
@@ -4248,21 +4378,24 @@
           var hiddenCls = (state.selectedDay !== 'ALL' && state.selectedDay !== day) ? ' hidden-day' : '';
 
           var schedHtml = '';
-          if (sched.type || sched.summary) {
-            var topLine = (sched.type ? sched.type : '') + (sched.timeRange ? ' · ' + sched.timeRange : '');
-            schedHtml = '<div class="day-sched-pill ' + esc(sched.kind) + '">' +
+          if (hasAnySched) {
+            var topLine = (sched.type ? sched.type : '자율 일정') + (sched.timeRange ? ' · ' + sched.timeRange : '');
+            var subLine = sched.summary || '별도 고정 일정 없음';
+            schedHtml = '<div class="day-sched-pill ' + esc(sched.kind || 'free') + '">' +
               '<span class="day-sched-top num-tab">' + esc(topLine) + '</span>' +
-              (sched.summary ? '<span class="day-sched-sub">' + esc(sched.summary) + '</span>' : '') +
+              '<span class="day-sched-sub">' + esc(subLine) + '</span>' +
             '</div>';
           }
 
           var cardsHtml = dayBlocks.length ? dayBlocks.map(function (b) {
             var isDone = isBlockDone(b);
             var isMoved = !!(state.blockState.movedDay && state.blockState.movedDay[b.id] && state.blockState.movedDay[b.id] !== b.day);
-            var statusTag = (b.status && b.status !== '대기' && b.status !== '예정' && !b.mdDone)
-              ? '<span class="block-moved-dot">' + esc(b.status) + '</span>'
+            var stRaw = String(b.status || '').replace(/^\d{1,2}\/\d{1,2}\s+/, '');
+            var statusTag = (stRaw && stRaw !== '대기' && stRaw !== '예정' && !b.mdDone)
+              ? '<span class="block-moved-dot num-tab">' + esc(stRaw) + '</span>'
               : (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '');
             var humanBadge = b.project === 'BUFFER' ? '예비 버퍼' : projLabel(b.project);
+            var shortK = SHORT_KIND[b.kind] || b.kindLabel;
             return '<div class="block-card' + (isDone ? ' is-done' : '') + '" data-kind="' + esc(b.kind) + '" data-open-block="' + esc(b.id) + '" role="button" tabindex="0">' +
               '<div class="block-top">' +
                 '<div class="block-tags">' +
@@ -4273,11 +4406,11 @@
               '</div>' +
               '<div class="block-title">' + esc(b.title) + '</div>' +
               '<div class="block-foot">' +
-                '<span class="num-tab">' + b.hours.toFixed(1) + ' h · ' + esc(b.kindLabel) + '</span>' +
+                '<span class="num-tab">' + b.hours.toFixed(1) + 'h · ' + esc(shortK) + '</span>' +
                 statusTag +
               '</div>' +
             '</div>';
-          }).join('') : '<div class="day-empty">' + (state.hideFixedWork && allDayBlocks.length ? '출근 외 개인 블럭 없음' : '배정 없음') + '</div>';
+          }).join('') : '<div class="day-empty">' + (state.hideFixedWork && allDayBlocks.length ? '개인 블럭 없음' : '배정 없음') + '</div>';
 
           return '<div class="day-col' + (isWeekend ? ' is-weekend' : '') + (isToday ? ' is-today' : '') + hiddenCls + '">' +
             '<div class="day-col-head-wrap">' +
@@ -4287,7 +4420,7 @@
                   (sched.date ? '<span class="day-date num-tab">' + esc(sched.date) + '</span>' : '') +
                   (isToday ? '<span class="today-badge">오늘</span>' : '') +
                 '</span>' +
-                '<span class="day-hours num-tab">' + (personalDayH > 0 ? '개인 ' + personalDayH.toFixed(1) + 'h' : (allDayBlocks.length ? dayDoneCnt + '/' + allDayBlocks.length : '—')) + '</span>' +
+                '<span class="day-hours num-tab">' + (personalDayH > 0 ? personalDayH.toFixed(1) + 'h' : (allDayBlocks.length ? dayDoneCnt + '/' + allDayBlocks.length : '—')) + '</span>' +
               '</div>' +
               '<div class="prog-track thin"><div class="prog-fill ok" style="width:' + dayPct + '%"></div></div>' +
               schedHtml +
