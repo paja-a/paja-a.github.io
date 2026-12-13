@@ -3777,9 +3777,23 @@
           return { pct: pct2, label: '#01 포스트 제작 공정', right: stepLbl + ' (' + pct2 + '%)', tone: pct2 >= 100 ? 'ok' : 'hand' };
         }
 
-        // 5. Pori 10cm Studio (P-001..P-005 pattern & sample maturity)
+        // 5. Pori 10cm / Siltori Studio (1st Drop Must 8-piece meter -> fallback P-001..P-005 maturity)
         if (proj.code === 'PRJ-03' && raw) {
-          var pRows = raw.split(/\r?\n/).filter(function (l) { return /^\|\s*`?P-\d{3}`?\s*\|/.test(l.trim()); });
+          var dropM = raw.match(/1차\s*(?:드랍|오픈)[^\n]*?(\d+)\s*\/\s*(\d+)\s*벌\s*완료/);
+          if (dropM) {
+            var dDone = parseInt(dropM[1], 10);
+            var dTot = Math.max(1, parseInt(dropM[2], 10));
+            var dPct = Math.min(100, Math.round((dDone / dTot) * 100));
+            var remM = raw.match(/잔여\s*약\s*(\d+(?:\.\d+)?)\s*h/);
+            var remTxt = remM ? (' · 잔여 ~' + remM[1] + 'h') : '';
+            return {
+              pct: dPct,
+              label: '1차 드랍 Must ' + dTot + '벌 (@siltoristudio)',
+              right: dDone + ' / ' + dTot + '벌 (' + dPct + '%' + remTxt + ')',
+              tone: dPct >= 100 ? 'ok' : 'hand'
+            };
+          }
+          var pRows = raw.split(/\r?\n/).filter(function (l) { return /^\|\s*(?:\*\*)?`?P-\d{3}`?(?:\*\*)?\s*\|/.test(l.trim()); });
           if (pRows.length) {
             var score = 0;
             pRows.forEach(function (l) {
@@ -4205,8 +4219,14 @@
               ? (w.isDraft ? '<span class="meta-chip warn">다음 주 가배치 예고</span>' : '<span class="meta-chip ok">다음 주 일정 확정</span>')
               : '<span class="meta-chip accent">이번 주 진행 중</span>');
 
-        var tabsHtml = weeks.map(function (wk) {
-          var suffix = wk.weekKind === 'past' ? ' 지난주' : (wk.weekKind === 'future' ? ' 다음 주' : ' 이번 주');
+        var liveIdx = weeks.findIndex(function (x) { return x.weekKind === 'current'; });
+        if (liveIdx < 0) liveIdx = curIdx;
+        var winStart = Math.max(0, Math.min(curIdx - 1, Math.max(0, weeks.length - 3)));
+        var visibleWeeks = weeks.slice(winStart, winStart + 3);
+
+        var tabsHtml = visibleWeeks.map(function (wk) {
+          var wIdx = weeks.indexOf(wk);
+          var suffix = wIdx === liveIdx ? ' 이번 주' : (wIdx === liveIdx - 1 ? ' 지난주' : (wIdx === liveIdx + 1 ? ' 다음 주' : ''));
           var rangeHtml = wk.rangeText ? '<span class="wk-range"> (' + esc(wk.rangeText) + ')</span>' : '';
           return '<button type="button" class="week-tab-btn num-tab' + (wk.key === w.key ? ' active' : '') + '" data-select-week="' + esc(wk.key) + '">' + esc(wk.weekCode + suffix) + rangeHtml + '</button>';
         }).join('');
