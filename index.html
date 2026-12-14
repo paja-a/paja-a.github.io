@@ -4310,8 +4310,9 @@
         var workSum = Math.max(totalPhysicalHandH + mindH, 0.1);
         var handPct = (totalPhysicalHandH + mindH) > 0 ? Math.round((totalPhysicalHandH / workSum) * 100) : 0;
         var mindPct = (totalPhysicalHandH + mindH) > 0 ? Math.round((mindH / workSum) * 100) : 0;
-        var wristCapH = +(Math.max(effCap * 0.70, 6.0)).toFixed(1);
+        var wristCapH = +(Math.min(12.5, Math.max(effCap * 0.52, 7.0))).toFixed(1);
         var wristBarPct = Math.min(100, Math.round((totalPhysicalHandH / Math.max(wristCapH, 0.1)) * 100));
+        var isWristOver = handPct >= 75 || totalPhysicalHandH > 12.5;
 
         document.getElementById('weekly-done-chip').textContent = '원안 달성 ' + donePct + '% (' + doneCount + '/' + workCount + ')';
 
@@ -4350,11 +4351,11 @@
           '</div>' +
           '<div class="gauge-card">' +
             '<div class="gauge-head">' +
-              '<span class="kpi-label">실제 손목 부하 (계획외 포함)</span>' +
+              '<span class="kpi-label">손목 정량 부하 (일 1.5~2h · 주 12.5h)</span>' +
               '<span class="kpi-value num-tab">' + totalPhysicalHandH.toFixed(1) + ' h (' + handPct + '%)</span>' +
             '</div>' +
-            '<div class="prog-track"><div class="prog-fill ' + (handPct >= 75 ? 'warn' : 'hand') + '" style="width:' + Math.min(100, Math.max(handPct, wristBarPct)) + '%"></div></div>' +
-            '<div class="kpi-sub num-tab"><span>' + (unplannedHandH > 0 ? '계획외 +' + unplannedHandH.toFixed(1) + 'h 합산' : '뜨개 · 필사 합산') + '</span><span>' + (handPct >= 75 ? '손목 과부하 주의' : '손목 비중 안정') + '</span></div>' +
+            '<div class="prog-track"><div class="prog-fill ' + (isWristOver ? 'warn' : 'hand') + '" style="width:' + Math.min(100, Math.max(handPct, wristBarPct)) + '%"></div></div>' +
+            '<div class="kpi-sub num-tab"><span>' + (unplannedHandH > 0 ? '계획외 +' + unplannedHandH.toFixed(1) + 'h 합산' : '필사일 뜨개휴식 · 분산') + '</span><span>' + (isWristOver ? '손목 과부하 주의' : '일일 쿼터 안정') + '</span></div>' +
           '</div>';
 
         var barTotal = Math.max(totalCap, totalPhysicalHandH + mindH + bufH, 0.1);
