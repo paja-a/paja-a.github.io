@@ -3618,6 +3618,12 @@
             var isUnplanned = /계획\s*외/.test(st);
             var isDeferred = /(차주\s*이월|미완|포기|불발)/.test(st);
             var mdDone = !isUnplanned && !isDeferred && (st.indexOf('완료') >= 0 || st.indexOf('✅') >= 0);
+            var rawCrit = String(r[7] || '');
+            var actHM = rawCrit.match(/\[실측\s*(\d+(?:\.\d+)?)\s*h(?:\s*(\d+)\s*m)?\]/i);
+            var actMM = !actHM && rawCrit.match(/\[실측\s*(\d+)\s*(?:m|분)\]/i);
+            var mdActualSec = actHM
+              ? Math.round(parseFloat(actHM[1]) * 3600 + (actHM[2] ? parseInt(actHM[2], 10) * 60 : 0))
+              : (actMM ? parseInt(actMM[1], 10) * 60 : 0);
             return {
               id: cleanCell(r[0]),
               day: cleanCell(r[1]),
@@ -3631,7 +3637,8 @@
               status: st,
               isUnplanned: isUnplanned,
               isDeferred: isDeferred,
-              mdDone: mdDone
+              mdDone: mdDone,
+              mdActualSec: mdActualSec
             };
           });
 
@@ -4178,7 +4185,13 @@
 
       function getBlockElapsedSec(blockId) {
         ensureTimerFields();
-        var base = Number(state.blockState.actualSec[blockId] || 0);
+        var hasLocal = Object.prototype.hasOwnProperty.call(state.blockState.actualSec, blockId);
+        var base = hasLocal ? Number(state.blockState.actualSec[blockId] || 0) : 0;
+        if (!hasLocal && state.parsed) {
+          var wk = getActiveWeek();
+          var mb = wk && wk.blocks && wk.blocks.find(function (x) { return x.id === blockId; });
+          if (mb && mb.mdActualSec > 0) base = mb.mdActualSec;
+        }
         var run = state.blockState.running;
         if (run && run.id === blockId && run.startedAt) {
           base += Math.max(0, Math.floor((Date.now() - run.startedAt) / 1000));
