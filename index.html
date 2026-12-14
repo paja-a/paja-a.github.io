@@ -4351,8 +4351,8 @@
           '</div>' +
           '<div class="gauge-card">' +
             '<div class="gauge-head">' +
-              '<span class="kpi-label">손목 정량 부하 (일 1.5~2h · 주 12.5h)</span>' +
-              '<span class="kpi-value num-tab">' + totalPhysicalHandH.toFixed(1) + ' h (' + handPct + '%)</span>' +
+              '<span class="kpi-label">손목 정량 부하 (일 2h · 주 12.5h)</span>' +
+              '<span class="kpi-value num-tab" style="white-space:nowrap;">' + totalPhysicalHandH.toFixed(1) + 'h (' + handPct + '%)</span>' +
             '</div>' +
             '<div class="prog-track"><div class="prog-fill ' + (isWristOver ? 'warn' : 'hand') + '" style="width:' + Math.min(100, Math.max(handPct, wristBarPct)) + '%"></div></div>' +
             '<div class="kpi-sub num-tab"><span>' + (unplannedHandH > 0 ? '계획외 +' + unplannedHandH.toFixed(1) + 'h 합산' : '필사일 뜨개휴식 · 분산') + '</span><span>' + (isWristOver ? '손목 과부하 주의' : '일일 쿼터 안정') + '</span></div>' +
