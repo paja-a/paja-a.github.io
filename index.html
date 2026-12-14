@@ -1331,6 +1331,117 @@
       text-overflow: ellipsis;
     }
 
+    .block-foot-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .block-timer-pill {
+      height: 16px;
+      padding: 0 5px;
+      border-radius: 4px;
+      border: 1px solid var(--rule-strong);
+      background: var(--elevated);
+      color: var(--ink-muted);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 14px;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .block-timer-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .block-timer-pill.has-time {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .block-timer-pill.is-running {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    body[data-theme="eink"] .block-timer-pill {
+      border: 1px solid #000000;
+      background: #FFFFFF;
+      color: #000000;
+    }
+    body[data-theme="eink"] .block-timer-pill.is-running {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    .timer-panel {
+      border: 1px solid var(--card-border);
+      background: var(--elevated);
+      border-radius: var(--r-md);
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    body[data-theme="eink"] .timer-panel {
+      border: 1.25px solid #000000;
+      background: #FFFFFF;
+    }
+    .timer-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .timer-readout {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .timer-mini-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .timer-mini-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+    .timer-min-input {
+      width: 68px;
+      height: 32px;
+      padding: 0 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
     @media (max-width: 720px) {
       .wk-range { display: none; }
       .week-nav-controls {
@@ -2681,6 +2792,7 @@
       <div class="filter-bar">
         <div class="chip-row" id="weekly-project-filters"></div>
         <div class="chip-row">
+          <button type="button" class="filter-chip num-tab" id="copy-actual-times-btn" style="display:none;">실측 기록 복사</button>
           <button type="button" class="filter-chip" id="toggle-work-blocks-btn">출근 블럭 숨기기</button>
         </div>
       </div>
@@ -2845,6 +2957,7 @@
         <button type="button" class="sheet-close" id="bs-close" aria-label="닫기">×</button>
       </div>
       <div id="bs-body" style="font-size:14px;line-height:1.65;color:var(--ink-body);margin-bottom:14px;"></div>
+      <div id="bs-timer-wrap"></div>
       <div class="aa-label">요일 임시 이동 (이 기기에 저장)</div>
       <div class="move-day-grid" id="bs-move-days"></div>
       <div class="proj-actions" id="bs-actions"></div>
@@ -4043,9 +4156,158 @@
         return list;
       }
 
+      /* ============================================================
+         LOCKSCREEN-SAFE BLOCK STOPWATCH & ACTUAL TIME LOGGER
+         ============================================================ */
+      var timerIntervalId = null;
+
+      function ensureTimerFields() {
+        if (!state.blockState || typeof state.blockState !== 'object') {
+          state.blockState = { done: {}, movedDay: {}, actualSec: {}, running: null };
+        }
+        if (!state.blockState.done) state.blockState.done = {};
+        if (!state.blockState.movedDay) state.blockState.movedDay = {};
+        if (!state.blockState.actualSec) state.blockState.actualSec = {};
+        if (!('running' in state.blockState)) state.blockState.running = null;
+      }
+
+      function isTimerRunning(blockId) {
+        ensureTimerFields();
+        return !!(state.blockState.running && state.blockState.running.id === blockId);
+      }
+
+      function getBlockElapsedSec(blockId) {
+        ensureTimerFields();
+        var base = Number(state.blockState.actualSec[blockId] || 0);
+        var run = state.blockState.running;
+        if (run && run.id === blockId && run.startedAt) {
+          base += Math.max(0, Math.floor((Date.now() - run.startedAt) / 1000));
+        }
+        return Math.max(0, Math.floor(base));
+      }
+
+      function formatClockDur(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var hh = Math.floor(s / 3600);
+        var mm = Math.floor((s % 3600) / 60);
+        var ss = s % 60;
+        var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+        return hh > 0 ? (hh + ':' + pad(mm) + ':' + pad(ss)) : (pad(mm) + ':' + pad(ss));
+      }
+
+      function formatCompactDur(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        if (s < 60) return s + 's';
+        var mins = Math.round(s / 60);
+        var hh = Math.floor(mins / 60);
+        var mm = mins % 60;
+        if (hh > 0 && mm > 0) return hh + 'h ' + mm + 'm';
+        if (hh > 0) return hh + 'h';
+        return mm + 'm';
+      }
+
+      function updateLiveTimerDom() {
+        ensureTimerFields();
+        var run = state.blockState.running;
+        if (!run || !run.id) return;
+        var sec = getBlockElapsedSec(run.id);
+        var pillText = '⏸ ' + formatClockDur(sec);
+        document.querySelectorAll('[data-timer-pill="' + run.id + '"]').forEach(function (el) {
+          el.textContent = pillText;
+        });
+        var modalReadout = document.getElementById('bs-timer-readout');
+        if (modalReadout && state.inspectBlockId === run.id) {
+          modalReadout.textContent = formatClockDur(sec);
+        }
+      }
+
+      function syncTimerTicker() {
+        ensureTimerFields();
+        if (timerIntervalId) { clearInterval(timerIntervalId); timerIntervalId = null; }
+        if (state.blockState.running && state.blockState.running.id) {
+          var stepMs = (state.prefs && state.prefs.theme === 'eink') ? 15000 : 1000;
+          timerIntervalId = setInterval(updateLiveTimerDom, stepMs);
+        }
+      }
+
+      function stopRunningTimer() {
+        ensureTimerFields();
+        var run = state.blockState.running;
+        if (!run || !run.id) return null;
+        var total = getBlockElapsedSec(run.id);
+        state.blockState.actualSec[run.id] = total;
+        var stoppedId = run.id;
+        state.blockState.running = null;
+        saveJSON(LS_STATE, state.blockState);
+        syncTimerTicker();
+        return stoppedId;
+      }
+
+      function toggleBlockTimer(blockId) {
+        ensureTimerFields();
+        if (isTimerRunning(blockId)) {
+          stopRunningTimer();
+          renderWeekly();
+          if (state.inspectBlockId === blockId && document.getElementById('block-sheet-backdrop').classList.contains('open')) {
+            openBlockSheet(blockId);
+          }
+          showToast('시간 측정 일시정지 · 저장됨 (' + formatCompactDur(getBlockElapsedSec(blockId)) + ')');
+          return;
+        }
+        var prevId = stopRunningTimer();
+        state.blockState.running = { id: blockId, startedAt: Date.now() };
+        saveJSON(LS_STATE, state.blockState);
+        syncTimerTicker();
+        renderWeekly();
+        if (state.inspectBlockId === blockId && document.getElementById('block-sheet-backdrop').classList.contains('open')) {
+          openBlockSheet(blockId);
+        }
+        showToast(prevId ? '이전 블럭 시간 저장 후 측정 시작' : '시간 측정을 시작합니다 (화면이 꺼져도 유지됨)');
+      }
+
+      function setBlockActualSeconds(blockId, newSec) {
+        ensureTimerFields();
+        var clamped = Math.max(0, Math.min(86400, Math.round(newSec)));
+        if (isTimerRunning(blockId)) {
+          state.blockState.running.startedAt = Date.now();
+        }
+        if (clamped === 0 && !isTimerRunning(blockId)) {
+          delete state.blockState.actualSec[blockId];
+        } else {
+          state.blockState.actualSec[blockId] = clamped;
+        }
+        saveJSON(LS_STATE, state.blockState);
+        renderWeekly();
+        if (state.inspectBlockId === blockId && document.getElementById('block-sheet-backdrop').classList.contains('open')) {
+          openBlockSheet(blockId);
+        }
+      }
+
+      function buildActualTimeReport() {
+        var w = getActiveWeek();
+        if (!w) return '';
+        var lines = [];
+        var sumPlanH = 0, sumActSec = 0, sumHandSec = 0;
+        w.blocks.forEach(function (b) {
+          var sec = getBlockElapsedSec(b.id);
+          if (sec <= 0) return;
+          sumPlanH += b.hours;
+          sumActSec += sec;
+          if (b.kind === 'hand') sumHandSec += sec;
+          var doneMark = isBlockDone(b) ? '완료' : (isTimerRunning(b.id) ? '측정중' : '진행중');
+          lines.push('- ' + b.id + ' (' + getEffectiveDay(b) + ' ' + b.slot + ' · ' + projLabel(b.project) + ') ' + b.title + ': 계획 ' + b.hours.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1') + 'h → 실측 ' + formatCompactDur(sec) + ' [' + doneMark + ']');
+        });
+        if (!lines.length) return '';
+        var actH = (sumActSec / 3600).toFixed(2);
+        var handH = (sumHandSec / 3600).toFixed(2);
+        return '[' + w.fullCode + ' 실측 시간 기록]\n' + lines.join('\n') + '\n합계: 계획 ' + sumPlanH.toFixed(2) + 'h → 실측 ' + actH + 'h (손노동 실측 ' + handH + 'h)';
+      }
+
       function hydrate(bundle) {
         state.bundle = bundle;
-        state.blockState = loadJSON(LS_STATE, { done: {}, movedDay: {} });
+        state.blockState = loadJSON(LS_STATE, { done: {}, movedDay: {}, actualSec: {}, running: null });
+        ensureTimerFields();
+        syncTimerTicker();
         var files = bundle.files || {};
         var registry = parseRegistry(files['registry.md'] || '');
         var weeks = buildWeeksTimeline(files);
@@ -4325,9 +4587,27 @@
           workToggleBtn.classList.toggle('active', state.hideFixedWork);
         }
 
+        var loggedBlocksCnt = 0, loggedHandSec = 0;
+        blocks.forEach(function (b) {
+          var s = getBlockElapsedSec(b.id);
+          if (s > 0) {
+            loggedBlocksCnt++;
+            if (b.kind === 'hand') loggedHandSec += s;
+          }
+        });
+        var copyTimesBtn = document.getElementById('copy-actual-times-btn');
+        if (copyTimesBtn) {
+          copyTimesBtn.style.display = loggedBlocksCnt > 0 ? 'inline-flex' : 'none';
+          copyTimesBtn.textContent = '실측 기록 복사 (' + loggedBlocksCnt + '건)';
+        }
+
         var driftNote = deferredCount > 0
           ? ('차주이월 ' + deferredCount + '건(미완)')
           : ('개인 ' + personalDoneCount + '/' + personalCount + ' (' + personalDonePct + '%)');
+
+        var wristLeftNote = unplannedHandH > 0
+          ? ('계획외 +' + unplannedHandH.toFixed(1) + 'h 합산')
+          : (loggedHandSec > 0 ? ('실측 손노동 ' + formatCompactDur(loggedHandSec) + ' 기록됨') : '필사일 뜨개휴식 · 분산');
 
         document.getElementById('capacity-kpis').innerHTML =
           '<div class="gauge-card">' +
@@ -4355,7 +4635,7 @@
               '<span class="kpi-value num-tab" style="white-space:nowrap;">' + totalPhysicalHandH.toFixed(1) + 'h (' + handPct + '%)</span>' +
             '</div>' +
             '<div class="prog-track"><div class="prog-fill ' + (isWristOver ? 'warn' : 'hand') + '" style="width:' + Math.min(100, Math.max(handPct, wristBarPct)) + '%"></div></div>' +
-            '<div class="kpi-sub num-tab"><span>' + (unplannedHandH > 0 ? '계획외 +' + unplannedHandH.toFixed(1) + 'h 합산' : '필사일 뜨개휴식 · 분산') + '</span><span>' + (isWristOver ? '손목 과부하 주의' : '일일 쿼터 안정') + '</span></div>' +
+            '<div class="kpi-sub num-tab"><span>' + esc(wristLeftNote) + '</span><span>' + (isWristOver ? '손목 과부하 주의' : '일일 쿼터 안정') + '</span></div>' +
           '</div>';
 
         var barTotal = Math.max(totalCap, totalPhysicalHandH + mindH + bufH, 0.1);
@@ -4451,6 +4731,15 @@
             var chkHtml = b.isUnplanned
               ? '<span class="block-slot num-tab">별도</span>'
               : ('<button type="button" class="block-check" data-toggle-done="' + esc(b.id) + '" aria-label="완료 표시">' + (isDone ? '✓' : (b.isDeferred ? '−' : '')) + '</button>');
+            var timerHtml = '';
+            if ((b.kind === 'hand' || b.kind === 'mind') && w.weekKind !== 'past') {
+              var elSec = getBlockElapsedSec(b.id);
+              var runningNow = isTimerRunning(b.id);
+              var tCls = 'block-timer-pill num-tab' + (runningNow ? ' is-running' : (elSec > 0 ? ' has-time' : ''));
+              var tLbl = runningNow ? ('⏸ ' + formatClockDur(elSec)) : (elSec > 0 ? ('▶ ' + formatCompactDur(elSec)) : '▶ 측정');
+              timerHtml = '<button type="button" class="' + tCls + '" data-timer-toggle="' + esc(b.id) + '" data-timer-pill="' + esc(b.id) + '" aria-label="실제 시간 측정">' + esc(tLbl) + '</button>';
+            }
+            var hStr = b.hours.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1');
             return '<div class="block-card' + stateCls + '" data-kind="' + esc(b.kind) + '" data-open-block="' + esc(b.id) + '" role="button" tabindex="0">' +
               '<div class="block-top">' +
                 '<div class="block-tags">' +
@@ -4461,8 +4750,8 @@
               '</div>' +
               '<div class="block-title">' + esc(b.title) + '</div>' +
               '<div class="block-foot">' +
-                '<span class="num-tab">' + b.hours.toFixed(1) + 'h · ' + esc(shortK) + '</span>' +
-                statusTag +
+                '<span class="num-tab">' + hStr + 'h · ' + esc(shortK) + '</span>' +
+                '<span class="block-foot-right">' + statusTag + timerHtml + '</span>' +
               '</div>' +
             '</div>';
           }).join('') : '<div class="day-empty">' + (state.hideFixedWork && allDayBlocks.length ? '개인 블럭 없음' : '배정 없음') + '</div>';
@@ -4830,6 +5119,38 @@
           (daySched && daySched.summary ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">요일 일정: ' + esc(daySched.type) + (daySched.timeRange ? ' (' + esc(daySched.timeRange) + ')' : '') + ' — ' + esc(daySched.summary) + '</div>' : '') +
           (proj ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">트랙: ' + esc(proj.name) + (proj.repo ? ' (<code>' + esc(proj.repo) + '</code>)' : ' (내부 보조 트랙)') + '</div>' : '');
 
+        var timerWrap = document.getElementById('bs-timer-wrap');
+        if (timerWrap) {
+          if ((b.kind === 'hand' || b.kind === 'mind') && activeWk.weekKind !== 'past') {
+            var curSec = getBlockElapsedSec(b.id);
+            var running = isTimerRunning(b.id);
+            var curMin = Math.round(curSec / 60);
+            var planMin = Math.round(b.hours * 60);
+            var ratioTxt = planMin > 0 && curSec > 0 ? ('계획 ' + planMin + '분 중 ' + Math.round((curSec / (b.hours * 3600)) * 100) + '%') : ('계획 ' + planMin + '분 (' + b.hours + 'h)');
+            timerWrap.innerHTML =
+              '<div class="timer-panel">' +
+                '<div class="timer-head">' +
+                  '<span class="aa-label" style="margin:0;">실제 소요 시간 측정 (화면 꺼짐 유지)</span>' +
+                  '<span style="font-size:12px;color:var(--ink-muted);" class="num-tab">' + esc(ratioTxt) + '</span>' +
+                '</div>' +
+                '<div class="timer-head">' +
+                  '<span class="timer-readout num-tab" id="bs-timer-readout">' + esc(formatClockDur(curSec)) + '</span>' +
+                  '<span style="font-size:12.5px;font-weight:700;color:var(--accent);" class="num-tab">' + (curSec > 0 ? esc(formatCompactDur(curSec)) : '기록 전') + '</span>' +
+                '</div>' +
+                '<div class="timer-controls">' +
+                  '<button type="button" class="timer-mini-btn primary" data-timer-toggle="' + esc(b.id) + '">' + (running ? '⏸ 일시정지' : (curSec > 0 ? '▶ 이어서 측정' : '▶ 측정 시작')) + '</button>' +
+                  '<button type="button" class="timer-mini-btn num-tab" data-timer-delta="900">+15분</button>' +
+                  '<button type="button" class="timer-mini-btn num-tab" data-timer-delta="-900">-15분</button>' +
+                  '<input type="number" min="0" max="600" step="5" inputmode="numeric" class="timer-min-input num-tab" id="bs-timer-min-input" value="' + (curMin > 0 ? curMin : '') + '" placeholder="분 입력" aria-label="실측 분 직접 입력" />' +
+                  '<button type="button" class="timer-mini-btn" id="bs-timer-apply-btn">분 저장</button>' +
+                  (curSec > 0 || running ? '<button type="button" class="timer-mini-btn" id="bs-timer-reset-btn">초기화</button>' : '') +
+                '</div>' +
+              '</div>';
+          } else {
+            timerWrap.innerHTML = '';
+          }
+        }
+
         document.getElementById('bs-move-days').innerHTML = DAYS.map(function (d) {
           return '<button type="button" class="move-day-btn' + (d === effDay ? ' active' : '') + '" data-move-day="' + esc(d) + '">' + d + '</button>';
         }).join('');
@@ -5115,10 +5436,59 @@
           return;
         }
 
+        // Copy measured actual-time summary report (for Control Tower or Claude Duet)
+        if (target.closest('#copy-actual-times-btn')) {
+          var rep = buildActualTimeReport();
+          if (!rep) { showToast('아직 기록된 실측 시간이 없습니다'); return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rep).then(function () {
+              showToast('실측 시간 요약을 복사했습니다 (채팅방에 붙여넣기)');
+            }).catch(function () {
+              showToast('클립보드 복사가 차단되었습니다');
+            });
+          }
+          return;
+        }
+
+        var timerToggleBtn = target.closest('[data-timer-toggle]');
+        if (timerToggleBtn) {
+          ev.stopPropagation();
+          toggleBlockTimer(timerToggleBtn.getAttribute('data-timer-toggle'));
+          return;
+        }
+
+        var timerDeltaBtn = target.closest('[data-timer-delta]');
+        if (timerDeltaBtn && state.inspectBlockId) {
+          var delta = Number(timerDeltaBtn.getAttribute('data-timer-delta') || 0);
+          var nextSec = Math.max(0, getBlockElapsedSec(state.inspectBlockId) + delta);
+          setBlockActualSeconds(state.inspectBlockId, nextSec);
+          showToast('실측 시간 조정됨 (' + formatCompactDur(nextSec) + ')');
+          return;
+        }
+
+        if (target.closest('#bs-timer-apply-btn') && state.inspectBlockId) {
+          var inp = document.getElementById('bs-timer-min-input');
+          var mins = inp ? Number(inp.value) : NaN;
+          if (!isFinite(mins) || mins < 0) { showToast('0 이상의 분(숫자)을 입력해 주세요'); return; }
+          setBlockActualSeconds(state.inspectBlockId, Math.round(mins * 60));
+          showToast('실측 ' + Math.round(mins) + '분 저장됨');
+          return;
+        }
+
+        if (target.closest('#bs-timer-reset-btn') && state.inspectBlockId) {
+          if (isTimerRunning(state.inspectBlockId)) stopRunningTimer();
+          setBlockActualSeconds(state.inspectBlockId, 0);
+          showToast('이 블럭의 실측 시간을 초기화했습니다');
+          return;
+        }
+
         var doneBtn = target.closest('[data-toggle-done]');
         if (doneBtn) {
           ev.stopPropagation();
           var bid = doneBtn.getAttribute('data-toggle-done');
+          if (!state.blockState.done[bid] && isTimerRunning(bid)) {
+            stopRunningTimer();
+          }
           state.blockState.done[bid] = !state.blockState.done[bid];
           saveJSON(LS_STATE, state.blockState);
           renderWeekly();
