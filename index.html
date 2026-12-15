@@ -3902,12 +3902,45 @@
           }
         }
 
-        // 3. Culture Archive (e-book % & buffer)
+        // 3. Culture Archive (3-slot completion + active e-book % & draft buffer)
         if (proj.code === 'PRJ-01') {
-          var pctM1 = (stText + ' ' + wipText).match(/(\d+)\s*%/);
-          var bookPct = pctM1 ? Math.min(100, parseInt(pctM1[1], 10)) : 0;
           var bufTxt = liveInfo.bufferAlert ? (' · 버퍼 ' + liveInfo.bufferAlert.current + '/' + liveInfo.bufferAlert.max) : '';
-          return { pct: bookPct, label: '《프랑켄슈타인》 독서 진도' + bufTxt, right: bookPct + '% 진행 중', tone: 'accent' };
+          var slotRows = raw ? raw.split(/\r?\n/).filter(function (l) { return /^\|\s*(?:🎬|📚|📖)/.test(l.trim()); }) : [];
+          var pctM1 = (stText + ' ' + wipText).match(/(\d+)\s*%/);
+          var summaryPct = pctM1 ? Math.min(100, parseInt(pctM1[1], 10)) : 0;
+          if (slotRows.length) {
+            var doneSlots = 0, slotScore = 0, activeNote = '';
+            slotRows.forEach(function (l) {
+              var cells = l.split('|');
+              var stCol = (cells[2] || '') + ' ' + (cells[3] || '');
+              if (/(비어\s*있음|완독|아카이브\s*완료)/.test(stCol)) {
+                doneSlots += 1;
+                slotScore += 1;
+              } else {
+                var rowPctM = l.match(/(\d+)\s*%/);
+                if (rowPctM) {
+                  var rp = Math.min(100, parseInt(rowPctM[1], 10));
+                  slotScore += rp / 100;
+                  activeNote = rp + '%';
+                }
+              }
+            });
+            if (!activeNote && summaryPct > 0 && doneSlots < slotRows.length) {
+              slotScore += summaryPct / 100;
+              activeNote = summaryPct + '%';
+            }
+            var slotPct = Math.min(100, Math.round((slotScore / slotRows.length) * 100));
+            var rightLbl = doneSlots > 0
+              ? (doneSlots + ' / ' + slotRows.length + '슬롯 완결' + (activeNote ? ' · ' + activeNote : '') + ' (' + slotPct + '%)')
+              : (activeNote ? ('진행 ' + activeNote + ' (전체 ' + slotPct + '%)') : ('3슬롯 감상 중 (' + slotPct + '%)'));
+            return {
+              pct: slotPct,
+              label: '3루트 슬롯 진도' + bufTxt,
+              right: rightLbl,
+              tone: doneSlots > 0 ? 'ok' : 'accent'
+            };
+          }
+          return { pct: summaryPct, label: '교양 3루트 진도' + bufTxt, right: summaryPct + '% 진행 중', tone: 'accent' };
         }
 
         // 4. Handwriting Critique Insta (#01 4-step pipeline: 기획 -> 초고 -> 필사 -> 업로드)
