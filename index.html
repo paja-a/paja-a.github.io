@@ -3664,6 +3664,13 @@
         </div>
         <button type="button" class="btn-secondary" id="copy-pair-link-btn" style="width:100%;">연결 링크 복사 (내 기기 전송용)</button>
       </div>
+      <div style="margin-top:12px;padding:12px;background:var(--bg);border:1px solid var(--card-border);border-radius:var(--r-md);">
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">아이폰 홈화면 주간 위젯 (Scriptable)</div>
+        <div style="font-size:12px;line-height:1.55;color:var(--ink-muted);margin-bottom:10px;">
+          무료 앱 <code>Scriptable</code>에 붙여넣으면 오늘~7일 주간 블럭이 홈화면에 자동 표시됩니다. 현재 기기의 마스터 토큰이 클립보드 코드에만 자동 채워집니다.
+        </div>
+        <button type="button" class="btn-secondary" id="copy-ios-widget-btn" style="width:100%;">iOS 위젯 코드 복사 (토큰 자동 포함)</button>
+      </div>
     </div>
   </div>
 
@@ -5736,6 +5743,7 @@
 
         Object.keys(files).sort().forEach(function (k) {
           if (towerOrder.indexOf(k) >= 0) return;
+          if (!/\.md$/i.test(k)) return;
           var h1M = files[k].match(/^#\s+(.+)/m);
           var grp = k.indexOf('incubator/') === 0
             ? '인큐베이터 기획안'
@@ -7309,7 +7317,9 @@
         if (!treeResp.ok) throw new Error('control-tower 응답 오류 (' + treeResp.status + ')');
 
         var towerTargets = (treeResp.data.tree || []).filter(function (it) {
-          return it.type === 'blob' && /\.md$/.test(it.path) &&
+          if (it.type !== 'blob') return false;
+          if (it.path === 'scripts/ios-widget/control-tower-widget.js') return true;
+          return /\.md$/.test(it.path) &&
             /^(registry\.md|tracker\.md|weekly-plan\.md|gemini-web-prompts\.md|annual-plan-[^/]+\.md|incubator\/|archive\/weekly\/|upcoming\/weekly\/)/.test(it.path);
         });
 
@@ -7992,6 +8002,86 @@
         } else {
           showToast('이 기기에서는 QR 스캔을 이용해 주세요');
         }
+      });
+
+      function copyTextToClipboard(text, okMsg, failMsg) {
+        function syncTextareaCopy(val) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = val;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, val.length);
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+          } catch (e) {
+            return false;
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            if (syncTextareaCopy(text)) showToast(okMsg);
+            else showToast(failMsg || '클립보드 복사가 차단되었습니다');
+          });
+          return;
+        }
+        if (syncTextareaCopy(text)) showToast(okMsg);
+        else showToast(failMsg || '클립보드 복사를 지원하지 않는 환경입니다');
+      }
+
+      function buildInjectedWidgetCode(rawJs, pat) {
+        var cleanedPat = String(pat || '').trim();
+        if (!cleanedPat) return rawJs;
+        return String(rawJs).replace(/const\s+DEFAULT_PAT\s*=\s*['"]['"];/, 'const DEFAULT_PAT = ' + JSON.stringify(cleanedPat) + ';');
+      }
+
+      document.getElementById('copy-ios-widget-btn').addEventListener('click', function () {
+        var pat = (document.getElementById('sync-pat-input').value || getPat() || '').trim();
+        var rawJs = state.bundle && state.bundle.files && state.bundle.files['scripts/ios-widget/control-tower-widget.js'];
+        if (rawJs) {
+          var finalJs = buildInjectedWidgetCode(rawJs, pat);
+          copyTextToClipboard(
+            finalJs,
+            pat ? 'iOS 위젯 코드를 복사했습니다 (토큰 포함 · Scriptable에 붙여넣기)' : 'iOS 위젯 코드를 복사했습니다 (Scriptable 실행 후 토큰 입력)',
+            '클립보드 복사가 차단되었습니다'
+          );
+          return;
+        }
+        if (!pat) {
+          showToast('먼저 저장 · 지금 동기화를 눌러 위젯 코드를 불러와 주세요');
+          return;
+        }
+        var btn = document.getElementById('copy-ios-widget-btn');
+        var prevLabel = btn ? btn.textContent : '';
+        if (btn) btn.textContent = '위젯 코드 불러오는 중…';
+        var rawUrl = 'https://api.github.com/repos/' + TOWER_OWNER + '/' + TOWER_REPO + '/contents/scripts/ios-widget/control-tower-widget.js?ref=' + encodeURIComponent(TOWER_BRANCH);
+        ghFetchText(rawUrl, { 'Accept': 'application/vnd.github.raw', 'Authorization': 'Bearer ' + pat }).then(function (fetched) {
+          if (btn) btn.textContent = prevLabel;
+          if (!fetched) {
+            showToast('먼저 저장 · 지금 동기화를 눌러 위젯 코드를 불러와 주세요');
+            return;
+          }
+          if (state.bundle && state.bundle.files) {
+            state.bundle.files['scripts/ios-widget/control-tower-widget.js'] = fetched;
+          }
+          var readyJs = buildInjectedWidgetCode(fetched, pat);
+          copyTextToClipboard(
+            readyJs,
+            'iOS 위젯 코드를 복사했습니다 (토큰 포함 · Scriptable에 붙여넣기)',
+            '위젯 코드를 불러왔습니다 — 버튼을 한 번 더 눌러 복사해 주세요'
+          );
+        }).catch(function () {
+          if (btn) btn.textContent = prevLabel;
+          showToast('먼저 저장 · 지금 동기화를 눌러 위젯 코드를 불러와 주세요');
+        });
       });
 
       document.getElementById('sync-clear-btn').addEventListener('click', function () {
