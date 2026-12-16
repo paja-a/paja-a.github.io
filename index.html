@@ -1996,6 +1996,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
     }
 
     .rail-search {
@@ -2027,10 +2028,12 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .work-entry {
       width: 100%;
+      min-width: 0;
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--card-border);
@@ -2063,6 +2066,7 @@
       font-weight: 700;
       line-height: 1.38;
       letter-spacing: -0.004em;
+      min-width: 0;
     }
     .work-entry-meta {
       font-size: 12px;
@@ -2255,6 +2259,7 @@
       border-top: 1.5px solid var(--rule-strong);
       border-bottom: 1px solid var(--rule-strong);
       background: var(--bg);
+      white-space: nowrap;
     }
     table.ed-table td {
       padding: 9px 10px;
@@ -2285,6 +2290,657 @@
     .pager-dir { font-size: 11px; font-weight: 600; color: var(--ink-faint); }
     .pager-label { font-size: 13.5px; font-weight: 700; color: var(--ink); }
     body[data-theme="eink"] .pager-btn { border: 1.25px solid #000000; background: #FFFFFF; }
+
+    /* Reference Encyclopedia Reader: Sub-filters, Alphabet Keypad, TOC, Specimen Gallery, Citations */
+    .rail-details {
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+    .rail-details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 4px 4px 8px;
+      user-select: none;
+    }
+    .rail-details > summary::-webkit-details-marker { display: none; }
+    .rail-details > summary::after { content: '펼치기 ▾'; font-size: 11px; color: var(--ink-faint); font-weight: 600; }
+    .rail-details[open] > summary::after { content: '접기 ▴'; }
+
+    .alpha-keypad {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin: 4px 0 10px;
+    }
+    .alpha-key {
+      height: 28px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .alpha-key:hover { background: var(--elevated); border-color: var(--rule-strong); }
+    .alpha-key.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    body[data-theme="eink"] .alpha-key {
+      border: 1px solid #000000;
+      background: #FFFFFF;
+      color: #000000;
+    }
+    body[data-theme="eink"] .alpha-key.active {
+      background: #000000;
+      color: #FFFFFF;
+      border-width: 1.5px;
+    }
+
+    .work-entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .work-entry-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-faint);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 46%;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    body[data-theme="eink"] .work-entry.selected .work-entry-sub { color: #FFFFFF; }
+
+    .doc-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .doc-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+    }
+    .doc-back-btn:hover { background: var(--tint-hover); }
+    body[data-theme="eink"] .doc-back-btn { border: 1.25px solid #000000; background: #FFFFFF; color: #000000; }
+
+    .article-sub {
+      margin: -4px 0 11px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.0096em;
+      color: var(--ink-muted);
+    }
+
+    .source-drawer {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .source-drawer > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--r-sm);
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      user-select: none;
+    }
+    .source-drawer > summary::-webkit-details-marker { display: none; }
+    body[data-theme="eink"] .source-drawer > summary { background: #FFFFFF; border: 1px solid #666666; color: #000000; }
+    .source-chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .source-chip {
+      height: 24px;
+      padding: 0 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--ink-body);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .source-chip:hover { border-color: var(--accent); color: var(--accent); }
+    body[data-theme="eink"] .source-chip { background: #FFFFFF; border: 1px solid #000000; color: #000000; }
+
+    .article-toc-card {
+      margin: -6px 0 24px;
+      padding: 13px 15px;
+      border-radius: var(--r-md);
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-sans);
+    }
+    body[data-theme="eink"] .article-toc-card { background: #FFFFFF; border: 1.25px solid #000000; }
+    .toc-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .toc-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .toc-sec-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .toc-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      text-decoration: none;
+      max-width: 100%;
+    }
+    .toc-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .toc-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .toc-chip.sub {
+      height: 25px;
+      font-weight: 500;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    body[data-theme="eink"] .toc-chip { background: #FFFFFF; border: 1px solid #000000; color: #000000; }
+
+    .toc-forms-details {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--rule);
+    }
+    .toc-forms-details > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .toc-forms-details > summary::-webkit-details-marker { display: none; }
+    .toc-forms-details > summary::after { content: '목록 펼치기 ▾'; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+    .toc-forms-details[open] > summary::after { content: '접기 ▴'; }
+    .toc-filter-input {
+      width: 100%;
+      height: 30px;
+      margin-top: 8px;
+      padding: 0 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+    body[data-theme="eink"] .toc-filter-input { border: 1px solid #000000; background: #FFFFFF; }
+
+    .prose h2, .prose h3, .prose h4 { scroll-margin-top: 76px; }
+    .prose.is-ref-doc h3 {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 17.5px;
+    }
+    .prose.is-ref-doc h2 + h3 {
+      margin-top: 14px;
+      padding-top: 4px;
+      border-top: 0;
+    }
+    .prose .summary-lead {
+      margin: 10px 0 22px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      font-size: 0.97em;
+      line-height: 1.82;
+    }
+    body[data-theme="eink"] .prose .summary-lead {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+      border-left: 3.5px solid #000000;
+    }
+    .heading-flash {
+      background: var(--accent-soft);
+      border-radius: 4px;
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    /* Structured Field Pills & Collapsible Multi-Book Interpretations */
+    .field-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 7px;
+      margin-right: 6px;
+      border-radius: 4px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      vertical-align: 1px;
+      background: var(--tint);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+    }
+    .field-pill.interp {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(138, 51, 36, 0.24);
+    }
+    .field-pill.trait {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: rgba(40, 91, 65, 0.24);
+    }
+    body[data-theme="eink"] .field-pill {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.2px solid #000000;
+    }
+
+    .prose .ref-field-list > li.no-bullet { padding-left: 0; }
+    .prose .ref-field-list > li.no-bullet::before { display: none; }
+
+    .interp-more {
+      margin: 6px 0 4px;
+    }
+    .interp-more > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 25px;
+      padding: 0 10px;
+      border-radius: var(--r-full);
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+    .interp-more > summary::-webkit-details-marker { display: none; }
+    .interp-more > summary:hover { color: var(--accent); border-color: var(--accent); }
+    .interp-more[open] > summary { margin-bottom: 6px; }
+    body[data-theme="eink"] .interp-more > summary { background: #FFFFFF; border: 1px solid #000000; color: #000000; }
+
+    .trait-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 8px 0 4px;
+      font-family: var(--font-sans);
+    }
+    .trait-chip {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+    }
+    .trait-chip:hover { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+    body[data-theme="eink"] .trait-chip { background: #FFFFFF; border: 1px solid #000000; color: #000000; }
+
+    /* De-noised Inline Citations & Verification Tags */
+    .cite-tag {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 2px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      line-height: 1.45;
+      letter-spacing: 0.015em;
+      color: var(--ink-muted);
+      background: var(--tint);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0 5px;
+      margin-left: 3px;
+      vertical-align: baseline;
+    }
+    .cite-tag.note { background: transparent; border-style: dashed; }
+    .cite-key-link {
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-decoration-color: var(--rule-strong);
+      text-underline-offset: 2px;
+      padding: 0;
+      background: none;
+      border: 0;
+      font-size: inherit;
+      cursor: pointer;
+    }
+    .cite-key-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .verify-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--bg);
+      border: 1px solid var(--warn);
+      border-radius: 4px;
+      padding: 0 6px;
+      margin-left: 3px;
+    }
+    body[data-theme="eink"] .cite-tag,
+    body[data-theme="eink"] .verify-tag {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #666666;
+    }
+    body[data-theme="eink"] .cite-key-link { color: #000000; }
+
+    .prose a.wiki-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(138, 51, 36, 0.35);
+      text-underline-offset: 3px;
+    }
+    body[data-theme="night"] .prose a.wiki-link {
+      text-decoration-color: rgba(217, 142, 115, 0.45);
+    }
+    body[data-theme="eink"] .prose a.wiki-link {
+      color: #000000;
+      text-decoration-color: #000000;
+    }
+
+    /* Private Handwriting Specimen Gallery (Paper-White Mat Across All 3 Themes) */
+    .specimen-block {
+      margin: 12px 0 16px;
+      font-family: var(--font-sans);
+    }
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .specimen-grid[data-single="1"] {
+      grid-template-columns: minmax(0, 480px);
+    }
+    .specimen-card {
+      margin: 0;
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: none;
+    }
+    body[data-theme="eink"] .specimen-card {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .specimen-stage {
+      width: 100%;
+      min-height: 104px;
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+    }
+    body[data-theme="night"] .specimen-stage {
+      background: #FAF8F4;
+      border-bottom: 1px solid var(--card-border);
+    }
+    body[data-theme="eink"] .specimen-stage {
+      background: #FFFFFF;
+      border-bottom: 1px solid #000000;
+    }
+    .specimen-img {
+      max-width: 100%;
+      max-height: 196px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+    }
+    .specimen-img.is-loaded { display: block; }
+    .specimen-status {
+      font-size: 12px;
+      color: #6E6A63;
+      text-align: center;
+      line-height: 1.45;
+      padding: 6px 8px;
+    }
+    .specimen-stage.has-img .specimen-status { display: none; }
+    .specimen-zoom-badge {
+      position: absolute;
+      right: 7px;
+      bottom: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #57534E;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(92, 86, 76, 0.22);
+      border-radius: 4px;
+      padding: 1px 5px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .specimen-stage.has-img:hover .specimen-zoom-badge { opacity: 1; }
+    .specimen-cap {
+      padding: 9px 11px 10px;
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: var(--ink-body);
+    }
+    .specimen-more {
+      margin-top: 8px;
+    }
+    .specimen-more > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      user-select: none;
+    }
+    .specimen-more > summary::-webkit-details-marker { display: none; }
+    .specimen-more > summary:hover { border-color: var(--accent); color: var(--accent); }
+    .specimen-more[open] > summary { margin-bottom: 10px; }
+    body[data-theme="eink"] .specimen-more > summary { background: #FFFFFF; border: 1.25px solid #000000; color: #000000; }
+
+    /* INDEX.md Reverse Trait Finder Directory */
+    .trait-finder-wrap {
+      margin: 14px 0 22px;
+      font-family: var(--font-sans);
+    }
+    .trait-finder-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      margin-bottom: 12px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    body[data-theme="eink"] .trait-finder-input { border: 1.25px solid #000000; background: #FFFFFF; }
+    .trait-index-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trait-index-card {
+      padding: 11px 13px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      scroll-margin-top: 76px;
+    }
+    body[data-theme="eink"] .trait-index-card { background: #FFFFFF; border: 1.25px solid #000000; }
+    .trait-index-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .trait-index-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .trait-index-cnt {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+    }
+    .trait-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .prose a.trait-link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--ink-body);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .prose a.trait-link-pill:hover { border-color: var(--accent); color: var(--accent); }
+    body[data-theme="eink"] .prose a.trait-link-pill { background: #FFFFFF; border: 1px solid #000000; color: #000000; }
+    .trait-more-inline { display: inline; }
+    .trait-more-inline > summary {
+      list-style: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--rule-strong);
+      background: var(--tint);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .trait-more-inline > summary::-webkit-details-marker { display: none; }
+    .trait-more-inline[open] { display: contents; }
+    .trait-more-inline[open] > summary { display: none; }
+
+    /* Specimen Lightbox Modal */
+    .lightbox-sheet {
+      max-width: 820px;
+    }
+    .lightbox-stage {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-md);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+      max-height: 64vh;
+      overflow: auto;
+    }
+    body[data-theme="night"] .lightbox-stage { background: #FAF8F4; }
+    body[data-theme="eink"] .lightbox-stage { border: 1.25px solid #000000; }
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 58vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
 
     /* ============================================================
        MODAL & MOBILE BOTTOM SHEET
@@ -2673,6 +3329,9 @@
         padding: 10px 13px;
         margin-bottom: 12px;
       }
+      .specimen-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -2916,7 +3575,8 @@
     <div class="reader-workspace">
       <aside class="index-rail" aria-label="문서 목록">
         <input type="search" class="rail-search" id="doc-search-input" placeholder="문서 · 키워드 검색" aria-label="문서 검색" />
-        <div class="chip-row" id="doc-scope-chips" style="margin:0 0 12px;gap:5px;"></div>
+        <div class="chip-row" id="doc-scope-chips" style="margin:0 0 4px;gap:5px;"></div>
+        <div class="chip-row" id="doc-subcat-chips" style="display:none;margin:0 0 8px;gap:5px;"></div>
         <div id="doc-rail-groups"></div>
       </aside>
 
@@ -2928,6 +3588,7 @@
         </div>
         <article class="article-canvas">
           <header class="article-head" id="doc-article-head"></header>
+          <div id="doc-article-toc"></div>
           <div class="prose" id="doc-prose"></div>
           <div class="doc-pager-links" id="doc-pager"></div>
         </article>
@@ -3008,6 +3669,23 @@
     </div>
   </div>
 
+  <!-- HANDWRITING SPECIMEN ZOOM LIGHTBOX -->
+  <div class="sheet-backdrop" id="specimen-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-sheet lightbox-sheet">
+      <div class="sheet-head">
+        <div style="min-width:0;">
+          <div class="eyebrow" id="lb-eyebrow" style="margin-bottom:2px;">필체 예시 도판</div>
+          <h2 class="sheet-title" id="lb-title" style="font-size:16px;">도판 상세</h2>
+        </div>
+        <button type="button" class="sheet-close" id="lb-close" aria-label="닫기">×</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lb-img" alt="" />
+      </div>
+      <div id="lb-caption" style="margin-top:11px;font-size:13.5px;line-height:1.6;color:var(--ink-body);"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Private-Safe: MUST remain strictly empty in public docs/index.html -->
@@ -3050,6 +3728,7 @@
           localStorage.removeItem(LS_PAT);
           localStorage.removeItem(LS_CACHE);
         } catch (e) {}
+        if (typeof clearRefCaches === 'function') clearRefCaches();
       }
 
       function ingestHashPat() {
@@ -3275,8 +3954,13 @@
         roadmapFilter: 'ALL',
         roadmapQuarter: 'ALL',
         docScope: 'ALL',
+        docSubcat: 'ALL',
         docSearch: '',
         activeDocId: '',
+        docHistory: [],
+        expandAllNotes: false,
+        pendingDocHash: '',
+        pendingTraitQuery: '',
         inspectBlockId: '',
         bundle: null,
         parsed: null
@@ -3291,6 +3975,310 @@
 
       function saveJSON(key, val) {
         try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      /* ============================================================
+         INDEXEDDB REFERENCE ARCHIVE CACHE & PRIVATE GITHUB IMAGE LOADER
+         (Prevents 5MB localStorage overflow & loads private PNGs via PAT)
+         ============================================================ */
+      var IDB_REF_DB = 'paja_ref_archives_v1';
+      var IDB_REF_STORE = 'repos';
+      var GH_IMG_CACHE = 'paja-gh-img-v1';
+      var memRefRepos = {};
+      var memImgBlobUrls = {};
+      var imgInflight = {};
+      var imgFetchQueue = [];
+      var imgActiveFetches = 0;
+      var IMG_MAX_CONCURRENCY = 6;
+      var activeImgObserver = null;
+
+      function openRefIdb() {
+        return new Promise(function (resolve) {
+          if (!window.indexedDB) { resolve(null); return; }
+          try {
+            var req = indexedDB.open(IDB_REF_DB, 1);
+            req.onupgradeneeded = function (e) {
+              var db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_REF_STORE)) {
+                db.createObjectStore(IDB_REF_STORE);
+              }
+            };
+            req.onsuccess = function (e) { resolve(e.target.result); };
+            req.onerror = function () { resolve(null); };
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      async function getRefRepoFromIdb(repoName) {
+        if (memRefRepos[repoName]) return memRefRepos[repoName];
+        var db = await openRefIdb();
+        if (!db) return null;
+        return new Promise(function (resolve) {
+          try {
+            var tx = db.transaction(IDB_REF_STORE, 'readonly');
+            var req = tx.objectStore(IDB_REF_STORE).get(repoName);
+            req.onsuccess = function () {
+              if (req.result) memRefRepos[repoName] = req.result;
+              resolve(req.result || null);
+            };
+            req.onerror = function () { resolve(null); };
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      async function getAllRefReposFromIdb() {
+        var db = await openRefIdb();
+        if (!db) return Object.assign({}, memRefRepos);
+        return new Promise(function (resolve) {
+          try {
+            var out = Object.assign({}, memRefRepos);
+            var tx = db.transaction(IDB_REF_STORE, 'readonly');
+            var store = tx.objectStore(IDB_REF_STORE);
+            var req = store.openCursor();
+            req.onsuccess = function (e) {
+              var cursor = e.target.result;
+              if (cursor) {
+                out[cursor.key] = cursor.value;
+                memRefRepos[cursor.key] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve(out);
+              }
+            };
+            req.onerror = function () { resolve(out); };
+          } catch (e) { resolve(Object.assign({}, memRefRepos)); }
+        });
+      }
+
+      async function saveRefRepoToIdb(repoName, rec) {
+        memRefRepos[repoName] = rec;
+        var db = await openRefIdb();
+        if (!db) return;
+        return new Promise(function (resolve) {
+          try {
+            var tx = db.transaction(IDB_REF_STORE, 'readwrite');
+            tx.objectStore(IDB_REF_STORE).put(rec, repoName);
+            tx.oncomplete = function () { resolve(); };
+            tx.onerror = function () { resolve(); };
+          } catch (e) { resolve(); }
+        });
+      }
+
+      function clearRefCaches() {
+        memRefRepos = {};
+        try {
+          if (window.indexedDB) indexedDB.deleteDatabase(IDB_REF_DB);
+        } catch (e) {}
+        try {
+          if (window.caches) caches.delete(GH_IMG_CACHE);
+        } catch (e) {}
+      }
+
+      function saveBundleCache(bundle) {
+        if (!bundle) return;
+        var slimRepos = {};
+        var repos = bundle.repos || {};
+        Object.keys(repos).forEach(function (rk) {
+          var r = repos[rk];
+          if (r && r.isReference) {
+            saveRefRepoToIdb(rk, r);
+            slimRepos[rk] = {
+              repo: r.repo,
+              status: r.status,
+              commit: r.commit,
+              headSha: r.headSha || '',
+              defaultBranch: r.defaultBranch || 'main',
+              isReference: true,
+              files: {}
+            };
+          } else {
+            slimRepos[rk] = r;
+          }
+        });
+        saveJSON(LS_CACHE, {
+          generatedAt: bundle.generatedAt,
+          source: bundle.source,
+          towerRepo: bundle.towerRepo,
+          files: bundle.files,
+          repos: slimRepos
+        });
+      }
+
+      function mimeFromImgPath(p) {
+        var ext = (String(p || '').split('.').pop() || '').toLowerCase();
+        if (ext === 'jpg' || ext === 'jpeg') return 'image/jpeg';
+        if (ext === 'webp') return 'image/webp';
+        if (ext === 'gif') return 'image/gif';
+        if (ext === 'svg') return 'image/svg+xml';
+        return 'image/png';
+      }
+
+      function pumpImgQueue() {
+        while (imgActiveFetches < IMG_MAX_CONCURRENCY && imgFetchQueue.length > 0) {
+          var job = imgFetchQueue.shift();
+          imgActiveFetches++;
+          job().finally(function () {
+            imgActiveFetches--;
+            pumpImgQueue();
+          });
+        }
+      }
+
+      function fetchPrivateImgBlobUrl(repo, ghPath, sha) {
+        var key = 'https://paja-gh-blob.local/' + repo + '/' + (sha || encodeURIComponent(ghPath));
+        if (memImgBlobUrls[key]) return Promise.resolve(memImgBlobUrls[key]);
+        if (imgInflight[key]) return imgInflight[key];
+
+        imgInflight[key] = (async function () {
+          try {
+            if (window.caches) {
+              var c = await caches.open(GH_IMG_CACHE);
+              var hit = await c.match(key);
+              if (hit) {
+                var cachedBlob = await hit.blob();
+                var cachedUrl = URL.createObjectURL(cachedBlob);
+                memImgBlobUrls[key] = cachedUrl;
+                return cachedUrl;
+              }
+            }
+          } catch (e) {}
+
+          var pat = getPat();
+          if (!pat) return '';
+
+          return new Promise(function (resolve) {
+            imgFetchQueue.push(async function () {
+              try {
+                var headers = {
+                  'Accept': 'application/vnd.github+json',
+                  'Authorization': 'Bearer ' + pat
+                };
+                var apiUrl = sha
+                  ? ('https://api.github.com/repos/' + repo + '/git/blobs/' + encodeURIComponent(sha))
+                  : ('https://api.github.com/repos/' + repo + '/contents/' + ghPath.split('/').map(encodeURIComponent).join('/'));
+                var res = await fetch(apiUrl, { headers: headers, cache: 'force-cache' });
+                if (!res.ok && sha) {
+                  apiUrl = 'https://api.github.com/repos/' + repo + '/contents/' + ghPath.split('/').map(encodeURIComponent).join('/');
+                  res = await fetch(apiUrl, { headers: headers, cache: 'force-cache' });
+                }
+                if (!res.ok) { resolve(''); return; }
+                var data = await res.json();
+                if (!data || !data.content) { resolve(''); return; }
+                var raw = atob(String(data.content).replace(/\s+/g, ''));
+                var bytes = new Uint8Array(raw.length);
+                for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+                var blob = new Blob([bytes], { type: mimeFromImgPath(ghPath) });
+                try {
+                  if (window.caches) {
+                    var c2 = await caches.open(GH_IMG_CACHE);
+                    await c2.put(key, new Response(blob));
+                  }
+                } catch (e) {}
+                var objUrl = URL.createObjectURL(blob);
+                memImgBlobUrls[key] = objUrl;
+                resolve(objUrl);
+              } catch (e) {
+                resolve('');
+              }
+            });
+            pumpImgQueue();
+          });
+        })().finally(function () {
+          delete imgInflight[key];
+        });
+
+        return imgInflight[key];
+      }
+
+      async function loadSpecimenImgEl(imgEl) {
+        if (!imgEl || imgEl.getAttribute('data-loaded') === '1' || imgEl.getAttribute('data-loading') === '1') return;
+        var repo = imgEl.getAttribute('data-gh-repo') || '';
+        var ghPath = imgEl.getAttribute('data-gh-path') || '';
+        if (!repo || !ghPath) return;
+
+        var sha = imgEl.getAttribute('data-gh-sha') || '';
+        if (!sha && state.bundle && state.bundle.repos && state.bundle.repos[repo] && state.bundle.repos[repo].imageShas) {
+          sha = state.bundle.repos[repo].imageShas[ghPath] || '';
+        }
+
+        var stage = imgEl.closest('.specimen-stage');
+        var statusEl = stage ? stage.querySelector('.specimen-status') : null;
+        imgEl.setAttribute('data-loading', '1');
+        var url = await fetchPrivateImgBlobUrl(repo, ghPath, sha);
+        imgEl.removeAttribute('data-loading');
+
+        if (url) {
+          imgEl.src = url;
+          imgEl.classList.add('is-loaded');
+          imgEl.setAttribute('data-loaded', '1');
+          if (stage) stage.classList.add('has-img');
+        } else if (statusEl) {
+          statusEl.textContent = getPat()
+            ? ('도판을 불러오지 못했습니다 (' + ghPath.split('/').pop() + ')')
+            : '우측 상단 실시간 동기화(마스터 토큰) 연결 시 원본 필체 도판이 표시됩니다';
+        }
+      }
+
+      function hydratePrivateImages(container) {
+        if (activeImgObserver) {
+          try { activeImgObserver.disconnect(); } catch (e) {}
+          activeImgObserver = null;
+        }
+        if (!container) return;
+        var imgs = Array.from(container.querySelectorAll('img.gh-private-img'));
+        if (!imgs.length) return;
+
+        if ('IntersectionObserver' in window) {
+          activeImgObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (ent) {
+              if (ent.isIntersecting) {
+                activeImgObserver.unobserve(ent.target);
+                loadSpecimenImgEl(ent.target);
+              }
+            });
+          }, { rootMargin: '520px 0px' });
+          imgs.forEach(function (im, idx) {
+            var insideClosedDetails = im.closest('details:not([open])');
+            if (insideClosedDetails) return;
+            if (idx < 6) loadSpecimenImgEl(im);
+            else activeImgObserver.observe(im);
+          });
+        } else {
+          imgs.slice(0, 16).forEach(loadSpecimenImgEl);
+        }
+
+        container.querySelectorAll('details.specimen-more').forEach(function (det) {
+          det.addEventListener('toggle', function () {
+            if (det.open) {
+              det.querySelectorAll('img.gh-private-img').forEach(function (im) {
+                loadSpecimenImgEl(im);
+              });
+            }
+          });
+        });
+      }
+
+      function openSpecimenLightbox(stageBtn) {
+        var imgEl = stageBtn.querySelector('img.specimen-img');
+        if (!imgEl || !imgEl.src) {
+          loadSpecimenImgEl(imgEl);
+          return;
+        }
+        var card = stageBtn.closest('.specimen-card');
+        var capEl = card ? card.querySelector('.specimen-cap') : null;
+        var ghPath = imgEl.getAttribute('data-gh-path') || '';
+        var fileBase = ghPath.split('/').pop() || '필체 예시 도판';
+        document.getElementById('lb-eyebrow').textContent = (ghPath.split('/')[1] || '필적학 도판') + ' · ' + fileBase;
+        document.getElementById('lb-title').textContent = imgEl.getAttribute('alt') || '필체 예시 도판';
+        var lbImg = document.getElementById('lb-img');
+        lbImg.src = imgEl.src;
+        lbImg.alt = imgEl.getAttribute('alt') || '';
+        document.getElementById('lb-caption').innerHTML = capEl ? capEl.innerHTML : esc(imgEl.getAttribute('alt') || '');
+        document.getElementById('specimen-lightbox').classList.add('open');
+      }
+
+      function closeSpecimenLightbox() {
+        document.getElementById('specimen-lightbox').classList.remove('open');
       }
 
       function esc(str) {
@@ -4006,22 +4994,297 @@
       }
 
       /* ============================================================
-         FULL EDITORIAL MARKDOWN RENDERER (Zero-Overflow Tables)
+         FULL EDITORIAL MARKDOWN RENDERER & ENCYCLOPEDIA INDEXER
          ============================================================ */
-      function renderInlineMd(text) {
-        var s = esc(replaceProjectCodes(text));
-        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1 ↗</a>');
-        s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<span>$1</span>');
+      function parseFrontmatter(rawMd) {
+        var text = String(rawMd || '').replace(/\r\n/g, '\n');
+        var lines = text.split('\n');
+        if (!lines.length || lines[0].trim() !== '---') {
+          return { meta: null, body: text };
+        }
+        var meta = {};
+        for (var i = 1; i < lines.length; i++) {
+          var ln = lines[i];
+          if (ln.trim() === '---') {
+            return { meta: meta, body: lines.slice(i + 1).join('\n') };
+          }
+          var colonIdx = ln.indexOf(':');
+          if (colonIdx < 0) continue;
+          var key = ln.slice(0, colonIdx).trim();
+          var val = ln.slice(colonIdx + 1).trim();
+          if (val.startsWith('[') && val.endsWith(']')) {
+            val = val.slice(1, -1).split(',').map(function (v) {
+              return v.trim().replace(/^['"]|['"]$/g, '');
+            }).filter(Boolean);
+          } else {
+            val = val.replace(/^['"]|['"]$/g, '');
+          }
+          if (key) meta[key] = val;
+        }
+        return { meta: null, body: text };
+      }
+
+      function slugifyHeading(rawHeading) {
+        return String(rawHeading || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[^0-9a-z\u00C0-\u024F\u3131-\u318E\uAC00-\uD7A3_\s-]/g, '')
+          .replace(/\s/g, '-');
+      }
+
+      function resolveRepoRelPath(baseFileRelPath, rawHref) {
+        var href = String(rawHref || '').trim();
+        var hash = '';
+        var hIdx = href.indexOf('#');
+        if (hIdx >= 0) {
+          hash = href.slice(hIdx + 1);
+          href = href.slice(0, hIdx);
+        }
+        var qIdx = href.indexOf('?');
+        if (qIdx >= 0) href = href.slice(0, qIdx);
+        try { href = decodeURIComponent(href); } catch (e) {}
+        try { if (hash) hash = decodeURIComponent(hash); } catch (e) {}
+
+        if (!href) {
+          return { path: String(baseFileRelPath || ''), hash: hash };
+        }
+        var parts = href.startsWith('/')
+          ? []
+          : String(baseFileRelPath || '').split('/').slice(0, -1).filter(Boolean);
+        href.replace(/^\/+/, '').split('/').forEach(function (seg) {
+          if (!seg || seg === '.') return;
+          if (seg === '..') { if (parts.length) parts.pop(); }
+          else parts.push(seg);
+        });
+        return { path: parts.join('/'), hash: hash };
+      }
+
+      function extractDocHeadings(bodyMd) {
+        var lines = String(bodyMd || '').replace(/\r\n/g, '\n').split('\n');
+        var inCode = false;
+        var seen = {};
+        var sections = [];
+        var forms = [];
+        var curSec = null;
+        for (var i = 0; i < lines.length; i++) {
+          var t = lines[i].trim();
+          if (t.startsWith('```')) { inCode = !inCode; continue; }
+          if (inCode) continue;
+          var hm = t.match(/^(#{2,3})\s+(.+)/);
+          if (!hm) continue;
+          var lvl = hm[1].length;
+          var rawText = hm[2].trim();
+          var baseSlug = slugifyHeading(rawText) || ('sec-' + i);
+          var count = seen[baseSlug] || 0;
+          seen[baseSlug] = count + 1;
+          var id = count === 0 ? baseSlug : (baseSlug + '-' + (count + 1));
+          var cleanTitle = stripMdInline(rawText);
+          if (lvl === 2) {
+            curSec = { id: id, title: cleanTitle, subCount: 0 };
+            sections.push(curSec);
+          } else if (lvl === 3) {
+            if (curSec) curSec.subCount++;
+            forms.push({ id: id, title: cleanTitle, sectionTitle: curSec ? curSec.title : '' });
+          }
+        }
+        return { sections: sections, forms: forms };
+      }
+
+      var CITE_KEY_RE = /^([A-Za-z\uAC00-\uD7A3][A-Za-z\uAC00-\uD7A3\-]*\d{4}[a-z]?)(?:\s+(.*))?$/;
+
+      function formatBracketCitation(inner, docCtx) {
+        var trimmed = String(inner || '').trim();
+        if (!trimmed) return '[' + esc(inner) + ']';
+        if (trimmed.indexOf('확인 필요') === 0) {
+          return '<span class="verify-tag">' + esc(trimmed) + '</span>';
+        }
+        if (trimmed === '종합' || trimmed.indexOf('메모') === 0) {
+          return '<span class="cite-tag">' + esc(trimmed) + '</span>';
+        }
+        var parts = trimmed.split(';').map(function (p) { return p.trim(); }).filter(Boolean);
+        var parsedParts = [];
+        var allMatch = parts.length > 0;
+        for (var i = 0; i < parts.length; i++) {
+          var m = parts[i].match(CITE_KEY_RE);
+          if (!m) { allMatch = false; break; }
+          parsedParts.push({ key: m[1], loc: m[2] || '' });
+        }
+        if (allMatch) {
+          var repo = (docCtx && docCtx.repo) || '';
+          var htmlParts = parsedParts.map(function (pt) {
+            var keyHtml = repo
+              ? ('<button type="button" class="cite-key-link" data-goto-repo="' + esc(repo) + '" data-goto-path="' + esc('sources/' + pt.key + '.md') + '" title="출처 서지 정보 보기">' + esc(pt.key) + '</button>')
+              : esc(pt.key);
+            return keyHtml + (pt.loc ? (' ' + esc(pt.loc)) : '');
+          });
+          return '<span class="cite-tag">' + htmlParts.join('; ') + '</span>';
+        }
+        if (docCtx && docCtx.isReference && trimmed.length <= 48) {
+          return '<span class="cite-tag note">' + esc(trimmed) + '</span>';
+        }
+        return '[' + esc(inner) + ']';
+      }
+
+      function buildSpecimenCardHtml(item, docCtx) {
+        var repo = (docCtx && docCtx.repo) || '';
+        var resolved = resolveRepoRelPath((docCtx && docCtx.relPath) || '', item.src);
+        var ghPath = resolved.path;
+        var sha = '';
+        if (repo && state.bundle && state.bundle.repos && state.bundle.repos[repo] && state.bundle.repos[repo].imageShas) {
+          sha = state.bundle.repos[repo].imageShas[ghPath] || '';
+        }
+        var capBody = esc(item.alt || ghPath.split('/').pop());
+        var capExtra = item.rest ? (' ' + renderInlineMd(item.rest, docCtx)) : '';
+        var statusMsg = getPat() ? '필체 도판 불러오는 중…' : '실시간 동기화(마스터 토큰) 연결 시 도판 표시';
+        return '<figure class="specimen-card">' +
+          '<button type="button" class="specimen-stage" data-zoom-specimen="1" aria-label="필체 도판 확대 보기">' +
+            '<img class="specimen-img gh-private-img" data-gh-repo="' + esc(repo) + '" data-gh-path="' + esc(ghPath) + '"' + (sha ? (' data-gh-sha="' + esc(sha) + '"') : '') + ' alt="' + esc(item.alt || '') + '" loading="lazy" />' +
+            '<span class="specimen-status">' + esc(statusMsg) + '</span>' +
+            '<span class="specimen-zoom-badge">확대 ⊕</span>' +
+          '</button>' +
+          '<figcaption class="specimen-cap">' + capBody + capExtra + '</figcaption>' +
+        '</figure>';
+      }
+
+      function buildSpecimenGalleryHtml(items, docCtx) {
+        if (!items || !items.length) return '';
+        var INITIAL_MAX = 4;
+        var singleAttr = items.length === 1 ? ' data-single="1"' : '';
+        var headItems = items.slice(0, INITIAL_MAX);
+        var tailItems = items.slice(INITIAL_MAX);
+        var html = '<div class="specimen-block">' +
+          '<div class="specimen-grid"' + singleAttr + '>' +
+            headItems.map(function (it) { return buildSpecimenCardHtml(it, docCtx); }).join('') +
+          '</div>';
+        if (tailItems.length > 0) {
+          html += '<details class="specimen-more">' +
+            '<summary>예시 도판 +' + tailItems.length + '장 더 보기 (총 ' + items.length + '장)</summary>' +
+            '<div class="specimen-grid">' +
+              tailItems.map(function (it) { return buildSpecimenCardHtml(it, docCtx); }).join('') +
+            '</div>' +
+          '</details>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function renderInlineMd(text, docCtx) {
+        var raw = replaceProjectCodes(String(text == null ? '' : text));
+        var tokens = [];
+        function putTok(html) {
+          var idx = tokens.length;
+          tokens.push(html);
+          return '\x00TOK' + idx + '\x00';
+        }
+
+        // 1. Double or single backtick code spans (with interactive path links in reference repos)
+        var s = raw.replace(/``([^`]+)``|`([^`]+)`/g, function (_, c1, c2) {
+          var codeTxt = (c1 != null ? c1 : c2).trim();
+          if (docCtx && docCtx.repo && /^(?:topics|sources|rules)\/[^\s`]+\.md(?:#[^\s`]+)?$/i.test(codeTxt)) {
+            var resPath = resolveRepoRelPath('', codeTxt);
+            var shortLbl = codeTxt.replace(/^topics\/[^/]+\/(?:(?:lower|upper|numerals)\/)?/, '').replace(/\.md$/, '');
+            return putTok('<a href="#doc" class="wiki-link" data-goto-repo="' + esc(docCtx.repo) + '" data-goto-path="' + esc(resPath.path) + '"' + (resPath.hash ? (' data-goto-hash="' + esc(resPath.hash) + '"') : '') + '><code>' + esc(shortLbl) + '</code></a>');
+          }
+          return putTok('<code>' + esc(codeTxt) + '</code>');
+        });
+
+        // 2. Inline markdown images ![alt](src)
+        s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
+          if (/^https?:\/\//i.test(src)) {
+            return putTok('<img src="' + esc(src) + '" alt="' + esc(alt) + '" style="max-width:100%;height:auto;border-radius:6px;" loading="lazy" />');
+          }
+          if (docCtx && docCtx.repo) {
+            return putTok(buildSpecimenGalleryHtml([{ alt: alt, src: src, rest: '' }], docCtx));
+          }
+          return putTok('<span>' + esc(alt || src) + '</span>');
+        });
+
+        // 3. Markdown links [label](href)
+        s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, hrefRaw) {
+          var href = hrefRaw.trim();
+          var expandedLbl = esc(stripMdInline(label)).replace(/\x00TOK(\d+)\x00/g, function (__, idx) {
+            var innerHtml = tokens[Number(idx)] || '';
+            return innerHtml.replace(/<\/?a\b[^>]*>/gi, '');
+          });
+          if (/^https?:\/\//i.test(href)) {
+            return putTok('<a href="' + esc(href) + '" target="_blank" rel="noopener">' + expandedLbl + ' ↗</a>');
+          }
+          if (href.startsWith('#')) {
+            var targetHash = href.slice(1);
+            try { targetHash = decodeURIComponent(targetHash); } catch (e) {}
+            return putTok('<a href="' + esc(href) + '" class="wiki-link" data-scroll-hash="' + esc(targetHash) + '">' + expandedLbl + '</a>');
+          }
+          if (docCtx && docCtx.repo && !/^file:\/\//i.test(href)) {
+            var resolved = resolveRepoRelPath(docCtx.relPath || '', href);
+            var targetPath = resolved.path.replace(/\/$/, '');
+            if (targetPath && !/\.[a-z0-9]+$/i.test(targetPath)) {
+              targetPath = targetPath + '/README.md';
+            }
+            return putTok('<a href="#doc" class="wiki-link" data-goto-repo="' + esc(docCtx.repo) + '" data-goto-path="' + esc(targetPath) + '"' + (resolved.hash ? (' data-goto-hash="' + esc(resolved.hash) + '"') : '') + '>' + expandedLbl + '</a>');
+          }
+          return putTok('<span>' + expandedLbl + '</span>');
+        });
+
+        // 4. Bracket citations & editorial verification markers [AuthorYear p.12] / [확인 필요: ...]
+        if (docCtx && docCtx.isReference) {
+          s = s.replace(/\[([^\[\]\x00]+)\]/g, function (_, inner) {
+            return putTok(formatBracketCitation(inner, docCtx));
+          });
+        }
+
+        // 5. Escape remaining text, apply bold/italic, and restore protected tokens (multi-pass for nested tokens)
+        s = esc(s);
         s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
         s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        for (var pass = 0; pass < 4 && /\x00TOK\d+\x00/.test(s); pass++) {
+          s = s.replace(/\x00TOK(\d+)\x00/g, function (_, idx) {
+            return tokens[Number(idx)] || '';
+          });
+        }
         return s;
       }
 
-      function renderMarkdownToHtml(md) {
-        var lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      var SPECIMEN_BULLET_RE = /^(?:\*\*예시\*\*\s*:\s*)?!\[([^\]]*)\]\(([^)\s]+)\)\s*(.*)$/;
+
+      function renderTraitDirectoryHtml(traitEntries, docCtx) {
+        var cardsHtml = traitEntries.map(function (entry) {
+          var links = entry.links;
+          var headLinks = links.slice(0, 8);
+          var tailLinks = links.slice(8);
+          function pillHtml(lk) {
+            var resolved = resolveRepoRelPath((docCtx && docCtx.relPath) || '', lk.href);
+            return '<a href="#doc" class="trait-link-pill" data-goto-repo="' + esc((docCtx && docCtx.repo) || '') + '" data-goto-path="' + esc(resolved.path) + '"' + (resolved.hash ? (' data-goto-hash="' + esc(resolved.hash) + '"') : '') + '>' + esc(lk.label) + '</a>';
+          }
+          var searchBlob = (entry.name + ' ' + links.map(function (l) { return l.label; }).join(' ')).toLowerCase();
+          return '<div class="trait-index-card" id="trait-' + esc(slugifyHeading(entry.name)) + '" data-trait-name="' + esc(entry.name) + '" data-trait-search="' + esc(searchBlob) + '">' +
+            '<div class="trait-index-head">' +
+              '<span class="trait-index-name">' + esc(entry.name) + '</span>' +
+              '<span class="trait-index-cnt">' + links.length + '개 형태</span>' +
+            '</div>' +
+            '<div class="trait-pill-list">' +
+              headLinks.map(pillHtml).join('') +
+              (tailLinks.length > 0
+                ? ('<details class="trait-more-inline"><summary>+' + tailLinks.length + '개 더 보기</summary>' + tailLinks.map(pillHtml).join('') + '</details>')
+                : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        return '<div class="trait-finder-wrap">' +
+          '<input type="search" class="trait-finder-input" id="trait-finder-input" placeholder="성격 · 특질 · 필체 모양 빠른 필터 (예: 솔직함, 자제력, 기울기, t 가로획)" aria-label="특질 역색인 검색" />' +
+          '<div class="trait-index-list" id="trait-index-list">' + cardsHtml + '</div>' +
+        '</div>';
+      }
+
+      function renderMarkdownToHtml(md, docCtx) {
+        var parsedFm = parseFrontmatter(md);
+        var lines = String(parsedFm.body || '').replace(/\r\n/g, '\n').split('\n');
         var out = [];
         var i = 0;
+        var seenSlugs = {};
+        var currentH2 = '';
+        var awaitingOverviewPara = false;
+        var isRef = !!(docCtx && docCtx.isReference);
 
         while (i < lines.length) {
           var line = lines[i];
@@ -4030,6 +5293,7 @@
           if (!trimmed || /^<!--.*-->$/.test(trimmed)) { i++; continue; }
 
           if (trimmed.startsWith('```')) {
+            awaitingOverviewPara = false;
             var codeLines = [];
             i++;
             while (i < lines.length && !lines[i].trim().startsWith('```')) {
@@ -4042,6 +5306,7 @@
           }
 
           if (/^---+$/.test(trimmed)) {
+            awaitingOverviewPara = false;
             out.push('<hr />');
             i++;
             continue;
@@ -4051,12 +5316,39 @@
           if (hm) {
             var lvl = hm[1].length;
             if (lvl === 1) { i++; continue; }
-            out.push('<h' + lvl + '>' + renderInlineMd(hm[2]) + '</h' + lvl + '>');
+            var rawH = hm[2].trim();
+            var baseSlug = slugifyHeading(rawH) || ('sec-' + i);
+            var sc = seenSlugs[baseSlug] || 0;
+            seenSlugs[baseSlug] = sc + 1;
+            var hId = sc === 0 ? baseSlug : (baseSlug + '-' + (sc + 1));
+            if (lvl === 2) {
+              currentH2 = stripMdInline(rawH);
+              awaitingOverviewPara = (isRef && currentH2 === '한눈에');
+            } else {
+              awaitingOverviewPara = false;
+            }
+            out.push('<h' + lvl + ' id="' + esc(hId) + '">' + renderInlineMd(rawH, docCtx) + '</h' + lvl + '>');
             i++;
             continue;
           }
 
+          // Standalone image line outside list
+          var standImgM = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*(.*)$/);
+          if (standImgM && isRef) {
+            awaitingOverviewPara = false;
+            var standBatch = [];
+            while (i < lines.length) {
+              var sm = lines[i].trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*(.*)$/);
+              if (!sm) break;
+              standBatch.push({ alt: sm[1], src: sm[2], rest: sm[3] || '' });
+              i++;
+            }
+            out.push(buildSpecimenGalleryHtml(standBatch, docCtx));
+            continue;
+          }
+
           if (trimmed.startsWith('>')) {
+            awaitingOverviewPara = false;
             var bqLines = [];
             while (i < lines.length && lines[i].trim().startsWith('>')) {
               var bqText = lines[i].trim().replace(/^>\s?/, '');
@@ -4065,11 +5357,12 @@
               }
               i++;
             }
-            out.push('<blockquote>' + bqLines.map(renderInlineMd).join('<br />') + '</blockquote>');
+            out.push('<blockquote>' + bqLines.map(function (bql) { return renderInlineMd(bql, docCtx); }).join('<br />') + '</blockquote>');
             continue;
           }
 
           if (trimmed.startsWith('|') && trimmed.endsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim())) {
+            awaitingOverviewPara = false;
             var headers = trimmed.slice(1, -1).split('|').map(function (c) { return stripMdInline(c); });
             i += 2;
             var bodyRows = [];
@@ -4086,7 +5379,7 @@
                 var cellRaw = row[idx] || '';
                 var plainLen = stripMdInline(cellRaw).length;
                 var isShort = plainLen <= 16 && cellRaw.indexOf('<br') < 0 ? ' data-short="1"' : '';
-                var cellHtml = cellRaw.split(/<br\s*\/?>/i).map(renderInlineMd).join('<br />');
+                var cellHtml = cellRaw.split(/<br\s*\/?>/i).map(function (seg) { return renderInlineMd(seg, docCtx); }).join('<br />');
                 html += '<td data-label="' + esc(h) + '"' + isShort + '>' + cellHtml + '</td>';
               });
               html += '</tr>';
@@ -4097,23 +5390,131 @@
           }
 
           if (/^(\s*)([-*]|\d+\.)\s+/.test(line)) {
+            awaitingOverviewPara = false;
             var isOrdered = /^\s*\d+\.\s+/.test(line);
+
+            // Detect INDEX.md reverse trait directory ("## 특질로 찾기")
+            if (!isOrdered && isRef && currentH2 === '특질로 찾기') {
+              var traitEntries = [];
+              while (i < lines.length) {
+                if (!lines[i].trim()) { i++; continue; }
+                var tm = lines[i].match(/^\s*[-*]\s+\*\*([^*]+)\*\*\s*:\s*(.+)/);
+                if (!tm) break;
+                var tLinks = [];
+                var lkRe = /\[([^\]]+)\]\(([^)]+)\)/g;
+                var lm;
+                while ((lm = lkRe.exec(tm[2])) !== null) {
+                  tLinks.push({ label: lm[1].trim(), href: lm[2].trim() });
+                }
+                traitEntries.push({ name: tm[1].trim(), links: tLinks });
+                i++;
+              }
+              if (traitEntries.length) {
+                out.push(renderTraitDirectoryHtml(traitEntries, docCtx));
+                continue;
+              }
+            }
+
             var listTag = isOrdered ? 'ol' : 'ul';
-            var listHtml = '<' + listTag + '>';
+            var listCls = (!isOrdered && isRef) ? ' class="ref-field-list"' : '';
+            var openItems = [];
+            var pendingSpecimens = [];
+
+            function flushSpecimens() {
+              if (pendingSpecimens.length) {
+                out.push(buildSpecimenGalleryHtml(pendingSpecimens, docCtx));
+                pendingSpecimens = [];
+              }
+            }
+            function flushListItems() {
+              if (openItems.length) {
+                out.push('<' + listTag + listCls + '>' + openItems.join('') + '</' + listTag + '>');
+                openItems = [];
+              }
+            }
+
             while (i < lines.length && /^(\s*)([-*]|\d+\.)\s+/.test(lines[i])) {
               var mLi = lines[i].match(/^(\s*)([-*]|\d+\.)\s+(.+)/);
               var indent = mLi[1].length;
-              var content = renderInlineMd(mLi[3]);
+              var itemRaw = mLi[3];
               i++;
+
+              // Specimen image bullet -> group into clean Specimen Gallery Grid!
+              var specM = isRef && !isOrdered ? itemRaw.match(SPECIMEN_BULLET_RE) : null;
+              if (specM) {
+                flushListItems();
+                pendingSpecimens.push({ alt: specM[1], src: specM[2], rest: specM[3] || '' });
+                continue;
+              }
+              flushSpecimens();
+
               var nested = [];
+              var nestedSpecimens = [];
               while (i < lines.length && /^(\s+)([-*]|\d+\.)\s+/.test(lines[i]) && lines[i].match(/^(\s+)/)[1].length > indent) {
-                nested.push('<li>' + renderInlineMd(lines[i].replace(/^\s+([-*]|\d+\.)\s+/, '')) + '</li>');
+                var subRaw = lines[i].replace(/^\s+([-*]|\d+\.)\s+/, '');
+                var subSpec = isRef ? subRaw.match(SPECIMEN_BULLET_RE) : null;
+                if (subSpec) {
+                  nestedSpecimens.push({ alt: subSpec[1], src: subSpec[2], rest: subSpec[3] || '' });
+                } else {
+                  nested.push('<li>' + renderInlineMd(subRaw, docCtx) + '</li>');
+                }
                 i++;
               }
-              listHtml += '<li>' + content + (nested.length ? '<ul>' + nested.join('') + '</ul>' : '') + '</li>';
+
+              if (isRef && !isOrdered) {
+                var shapeM = itemRaw.match(/^\*\*모양\*\*\s*:\s*(.*)$/);
+                var interpM = itemRaw.match(/^\*\*해석\*\*\s*:\s*(.*)$/);
+                var traitM = itemRaw.match(/^\*\*특질\*\*\s*:\s*(.*)$/);
+
+                if (traitM) {
+                  var traitWords = [];
+                  var twRe = /`([^`]+)`/g;
+                  var twm;
+                  while ((twm = twRe.exec(traitM[1])) !== null) {
+                    if (twm[1].trim()) traitWords.push(twm[1].trim());
+                  }
+                  var traitHtml = traitWords.length
+                    ? ('<div class="trait-row"><span class="field-pill trait">특질</span>' +
+                        traitWords.map(function (tw) {
+                          return '<button type="button" class="trait-chip" data-jump-trait="' + esc(tw) + '" title="찾아보기에서 \'' + esc(tw) + '\' 관련 필체 모두 보기">' + esc(tw) + '</button>';
+                        }).join('') +
+                      '</div>')
+                    : ('<span class="field-pill trait">특질</span>' + renderInlineMd(traitM[1], docCtx));
+                  openItems.push('<li class="no-bullet">' + traitHtml + '</li>');
+                  continue;
+                }
+
+                if (shapeM) {
+                  var shapeNested = nested.length ? ('<ul>' + nested.join('') + '</ul>') : '';
+                  var shapeSpec = nestedSpecimens.length ? buildSpecimenGalleryHtml(nestedSpecimens, docCtx) : '';
+                  openItems.push('<li class="no-bullet"><span class="field-pill shape">모양</span>' + renderInlineMd(shapeM[1], docCtx) + shapeSpec + shapeNested + '</li>');
+                  continue;
+                }
+
+                if (interpM) {
+                  var nestedHtml = '';
+                  if (nested.length > 5 && !state.expandAllNotes) {
+                    nestedHtml = '<ul>' + nested.slice(0, 5).join('') + '</ul>' +
+                      '<details class="interp-more">' +
+                        '<summary>문헌별 세부 진술 +' + (nested.length - 5) + '건 더 보기</summary>' +
+                        '<ul>' + nested.slice(5).join('') + '</ul>' +
+                      '</details>';
+                  } else if (nested.length) {
+                    nestedHtml = '<ul>' + nested.join('') + '</ul>';
+                  }
+                  var interpSpec = nestedSpecimens.length ? buildSpecimenGalleryHtml(nestedSpecimens, docCtx) : '';
+                  openItems.push('<li class="no-bullet"><span class="field-pill interp">해석</span>' + renderInlineMd(interpM[1], docCtx) + interpSpec + nestedHtml + '</li>');
+                  continue;
+                }
+              }
+
+              var stdNested = nested.length ? ('<ul>' + nested.join('') + '</ul>') : '';
+              var stdSpec = nestedSpecimens.length ? buildSpecimenGalleryHtml(nestedSpecimens, docCtx) : '';
+              openItems.push('<li>' + renderInlineMd(itemRaw, docCtx) + stdSpec + stdNested + '</li>');
             }
-            listHtml += '</' + listTag + '>';
-            out.push(listHtml);
+
+            flushSpecimens();
+            flushListItems();
             continue;
           }
 
@@ -4121,12 +5522,22 @@
           while (
             i < lines.length &&
             lines[i].trim() &&
-            !/^(#{1,4}\s+|```|---+$|>|\||(\s*)([-*]|\d+\.)\s+)/.test(lines[i])
+            !/^(#{1,4}\s+|```|---+$|>|\||!\[|(\s*)([-*]|\d+\.)\s+)/.test(lines[i])
           ) {
             pLines.push(lines[i].trim());
             i++;
           }
-          out.push('<p>' + renderInlineMd(pLines.join(' ')) + '</p>');
+          if (pLines.length) {
+            var pBody = renderInlineMd(pLines.join(' '), docCtx);
+            if (awaitingOverviewPara) {
+              out.push('<div class="summary-lead">' + pBody + '</div>');
+              awaitingOverviewPara = false;
+            } else {
+              out.push('<p>' + pBody + '</p>');
+            }
+          } else {
+            i++;
+          }
         }
 
         return out.join('\n');
@@ -4135,6 +5546,102 @@
       /* ============================================================
          HYDRATE BUNDLE INTO STRUCTURED MODEL (WITH MULTI-WEEK TIMELINE)
          ============================================================ */
+      function classifyRefDoc(relPath, fm, body, ref) {
+        if (/^(AGENTS|CLAUDE|GEMINI)\.md$/i.test(relPath)) return null;
+        if (/^(images|originals)\/README\.md$/i.test(relPath)) return null;
+        if (/^rules\/templates\//i.test(relPath)) return null;
+        if (/^rules\/example\/a-[12]-/i.test(relPath)) return null;
+        if (/^topics\/(?:.*\/)?README\.md$/i.test(relPath)) return null;
+
+        var h1M = body.match(/^#\s+(.+)/m);
+        var h1Title = h1M ? stripMdInline(h1M[1]) : '';
+        var fmTitle = (fm && fm['제목']) ? String(fm['제목']).trim() : '';
+        var fmOrig = (fm && fm['원어']) ? String(fm['원어']).trim() : '';
+        var fmSources = (fm && Array.isArray(fm['출처'])) ? fm['출처'] : [];
+        var fmUpdated = (fm && fm['최종수정']) ? String(fm['최종수정']).trim() : '';
+        var imgCount = (body.match(/!\[[^\]]*\]\([^)\s]+\)/g) || []).length;
+        var formCount = (body.match(/^###\s+/gm) || []).length;
+
+        var cat = 'OTHER', group = ref.name, rank = 50, subRank = 500, alphaKey = '';
+        var title = fmTitle || h1Title || relPath.replace(/\.(md|markdown|txt)$/i, '').split('/').pop();
+        var subtitle = fmOrig;
+
+        if (/^INDEX\.md$/i.test(relPath)) {
+          cat = 'INDEX'; group = '00 · 색인 · 용어집'; rank = 1; subRank = 1;
+          title = '찾아보기 (전체 항목 · 특질 역색인)';
+          subtitle = '92개 항목 · 129개 성격 특질';
+        } else if (/^GLOSSARY\.md$/i.test(relPath)) {
+          cat = 'INDEX'; group = '00 · 색인 · 용어집'; rank = 1; subRank = 2;
+          title = '용어집 (원어 ↔ 한국어 대표 표기)';
+          subtitle = 'Glossary';
+        } else if (/^README\.md$/i.test(relPath)) {
+          cat = 'INDEX'; group = '00 · 색인 · 용어집'; rank = 1; subRank = 3;
+          title = '필적학 자료 저장소 안내';
+          subtitle = '이용 가이드';
+        } else if (relPath.indexOf('topics/1-global/') === 0) {
+          cat = 'GLOBAL'; group = '1 · 글 전체의 특징'; rank = 10;
+        } else if (relPath.indexOf('topics/2-strokes/') === 0) {
+          cat = 'STROKES'; group = '2 · 획과 형태'; rank = 20;
+        } else if (relPath.indexOf('topics/3-letters/lower/') === 0) {
+          cat = 'LOWER'; group = '3-A · 소문자 (a–z)'; rank = 30;
+          var stemL = relPath.split('/').pop().replace(/\.md$/i, '');
+          alphaKey = stemL === 'm' ? 'm·n' : stemL;
+          subRank = stemL.charCodeAt(0);
+        } else if (relPath.indexOf('topics/3-letters/upper/') === 0) {
+          cat = 'UPPER'; group = '3-B · 대문자 (A–Z · I)'; rank = 31;
+          var stemU = relPath.split('/').pop().replace(/\.md$/i, '');
+          if (stemU === 'capitals') { alphaKey = '일반'; subRank = 1; }
+          else if (stemU === 'I') { alphaKey = 'I(나)'; subRank = 2; }
+          else { alphaKey = stemU; subRank = 10 + stemU.charCodeAt(0); }
+        } else if (relPath.indexOf('topics/3-letters/numerals/') === 0) {
+          cat = 'NUM'; group = '3-C · 숫자 · 구두점'; rank = 32;
+        } else if (relPath.indexOf('topics/4-signature/') === 0 || relPath.indexOf('topics/5-traits/') === 0) {
+          cat = 'TRAITS'; group = '4·5 · 서명 · 복합 특질 판단'; rank = 40;
+          subRank = relPath.indexOf('topics/4-signature/') === 0 ? 1 : 2;
+        } else if (relPath.indexOf('topics/6-theory/') === 0 || relPath.indexOf('topics/7-special/') === 0) {
+          cat = 'THEORY'; group = '6·7 · 이론 · 방법 · 응용'; rank = 50;
+          subRank = relPath.indexOf('topics/6-theory/') === 0 ? 1 : 2;
+        } else if (relPath.indexOf('sources/') === 0) {
+          cat = 'SOURCES'; group = '8 · 출처 등록부 · 편집 규칙'; rank = 80;
+          if (/^sources\/README\.md$/i.test(relPath)) {
+            title = '출처 등록부 안내';
+            subRank = 1;
+          } else {
+            var sKey = (fm && fm['키']) ? String(fm['키']) : relPath.split('/').pop().replace(/\.md$/i, '');
+            var sAuthor = (fm && fm['저자']) ? String(fm['저자']) : '';
+            var sYear = (fm && fm['연도']) ? String(fm['연도']) : '';
+            title = sKey + (sAuthor ? (' · ' + sAuthor + (sYear ? ' (' + sYear + ')' : '')) : '');
+            subtitle = fmTitle || h1Title;
+            subRank = 10;
+          }
+        } else if (relPath.indexOf('rules/') === 0) {
+          cat = 'SOURCES'; group = '8 · 출처 등록부 · 편집 규칙'; rank = 81; subRank = 50;
+          subtitle = '편집 규칙';
+        }
+
+        var metaParts = [];
+        if (formCount > 0 && cat !== 'SOURCES' && cat !== 'INDEX') metaParts.push('형태 ' + formCount);
+        if (imgCount > 0) metaParts.push('도판 ' + imgCount);
+        if (fmSources.length > 0) metaParts.push('출처 ' + fmSources.length);
+        if (!metaParts.length) metaParts.push(relPath);
+
+        return {
+          cat: cat,
+          group: group,
+          rank: rank,
+          subRank: subRank,
+          alphaKey: alphaKey,
+          title: title,
+          subtitle: subtitle,
+          meta: metaParts.join(' · '),
+          imgCount: imgCount,
+          formCount: formCount,
+          sources: fmSources,
+          updated: fmUpdated,
+          collapsedGroup: (cat === 'SOURCES')
+        };
+      }
+
       function buildDocsIndex(bundle, registry) {
         var docs = [];
         var files = bundle.files || {};
@@ -4156,7 +5663,8 @@
               group: '컨트롤 타워 본진',
               title: towerLabels[k] || k,
               meta: 'paja-a/control-tower · ' + k,
-              content: files[k]
+              content: files[k],
+              body: files[k]
             });
           }
         });
@@ -4173,7 +5681,8 @@
             group: grp,
             title: h1M ? stripMdInline(h1M[1]) : k,
             meta: 'paja-a/control-tower · ' + k,
-            content: files[k]
+            content: files[k],
+            body: files[k]
           });
         });
 
@@ -4197,7 +5706,8 @@
               relPath: relPath,
               title: h1M ? stripMdInline(h1M[1]) : (proj.name + ' · ' + relPath),
               meta: proj.shortName + ' · ' + docKey,
-              content: content
+              content: content,
+              body: content
             });
           });
         });
@@ -4205,38 +5715,53 @@
         (registry.references || []).forEach(function (ref) {
           var rObj = repos[ref.repo];
           var rFiles = (rObj && rObj.files) ? Object.keys(rObj.files) : [];
-          rFiles.sort(function (a, b) {
-            var aRoot = /^(README|index)\.(md|markdown|txt)$/i.test(a) ? 0 : 1;
-            var bRoot = /^(README|index)\.(md|markdown|txt)$/i.test(b) ? 0 : 1;
-            if (aRoot !== bRoot) return aRoot - bRoot;
-            return a.localeCompare(b);
-          });
           if (rFiles.length) {
+            var refDocs = [];
             rFiles.forEach(function (relPath) {
               var docKey = ref.repo + '/' + relPath;
               if (seenDocKey[docKey]) return;
-              seenDocKey[docKey] = true;
               var content = rObj.files[relPath];
-              var h1M = content.match(/^#\s+(.+)/m);
-              var fallbackTitle = relPath.replace(/\.(md|markdown|txt)$/i, '').split('/').pop();
-              docs.push({
+              var parsedFm = parseFrontmatter(content);
+              var cls = classifyRefDoc(relPath, parsedFm.meta, parsedFm.body, ref);
+              if (!cls) return;
+              seenDocKey[docKey] = true;
+              refDocs.push({
                 id: 'repo:' + docKey,
                 scope: ref.code,
-                group: ref.name,
+                refCat: cls.cat,
+                group: cls.group,
+                rank: cls.rank,
+                subRank: cls.subRank,
+                alphaKey: cls.alphaKey,
+                collapsedGroup: cls.collapsedGroup,
+                isReference: true,
                 projectCode: ref.code,
                 repo: ref.repo,
                 relPath: relPath,
-                title: h1M ? stripMdInline(h1M[1]) : fallbackTitle,
-                meta: ref.shortName + ' · ' + relPath,
+                title: cls.title,
+                subtitle: cls.subtitle,
+                meta: cls.meta,
+                imgCount: cls.imgCount,
+                formCount: cls.formCount,
+                sources: cls.sources,
+                updated: cls.updated,
+                fm: parsedFm.meta,
+                body: parsedFm.body,
                 content: content
               });
             });
+            refDocs.sort(function (a, b) {
+              if (a.rank !== b.rank) return a.rank - b.rank;
+              if (a.subRank !== b.subRank) return a.subRank - b.subRank;
+              return a.title.localeCompare(b.title, 'ko');
+            });
+            refDocs.forEach(function (d) { docs.push(d); });
           } else {
             var stMsg = (rObj && rObj.status === 'empty')
               ? ('## 저장소 연결 완료 (문서 대기 중)\n\n`' + ref.repo + '` 저장소가 관제탑에 연결되었습니다. 클로드가 정리한 마크다운(`.md`) 또는 텍스트(`.txt`) 파일이 푸시된 뒤 우측 상단 **실시간 동기화** 버튼을 누르면 하위 폴더까지 전체 문서가 자동 수집됩니다.')
               : ((rObj && rObj.status && rObj.status !== 'ok')
-                ? ('## 동기화 권한 확인 필요 (`' + rObj.status + '`)\n\n우측 상단 **동기화** 창에서 `All repositories · Contents: Read-only` 마스터 토큰이 저장되어 있는지 확인해 주세요. 연결 즉시 `' + ref.repo + '`의 전체 문서를 불러옵니다.')
-                : ('## 실시간 동기화 시 전체 문서 자동 로드\n\n관제탑 웹앱(`https://paja-a.github.io/`)에서는 기존에 등록하신 **통합 마스터 토큰(`All repositories · Read-only`)**으로 `' + ref.repo + '` 저장소의 전체 `.md / .txt` 문서를 하위 폴더까지 자동 수집합니다.\n\n- **별도 토큰 추가 발급 불필요**: 새로고침하거나 우측 상단 동기화 버튼에서 **저장 · 지금 동기화**를 한 번 누르면 전체 문서 목록과 본문 키워드 검색이 즉시 활성화됩니다.\n- **AI 채팅방 직접 검색 연결**: 안티그라비티 프로젝트 설정의 `Resources(리소스)`에서 `' + ref.repo + '`를 체크해 두면 채팅방에서도 AI가 원문을 바로 찾아 인용할 수 있습니다.'));
+                ? ('## 동기화 권한 확인 필요 (`' + rObj.status + '`)\n\n우측 상단 **동기화** 창에서 `All repositories · Contents: Read-only` 마스터 토큰이 저장되어 있는지 확인해 주세요. 연결 즉시 `' + ref.repo + '`의 전체 문서와 필체 예시 도판을 불러옵니다.')
+                : ('## 실시간 동기화 시 전체 문서 · 필체 도판 자동 로드\n\n관제탑 웹앱(`https://paja-a.github.io/`)에서는 기존에 등록하신 **통합 마스터 토큰(`All repositories · Read-only`)**으로 `' + ref.repo + '` 저장소의 전체 문서와 필체 예시 도판(`images/`)을 자동 연결합니다.\n\n- **별도 토큰 추가 발급 불필요**: 새로고침하거나 우측 상단 동기화 버튼에서 **저장 · 지금 동기화**를 한 번 누르면 분류별 목차, 필체 도판 갤러리, 키워드·특질 검색이 즉시 활성화됩니다.'));
             docs.push({
               id: 'ref-guide:' + ref.code,
               scope: ref.code,
@@ -4246,7 +5771,8 @@
               relPath: 'README.md',
               title: ref.name + ' 동기화 안내',
               meta: ref.shortName + ' · ' + ref.repo,
-              content: stMsg
+              content: stMsg,
+              body: stMsg
             });
           }
         });
@@ -5178,6 +6704,111 @@
       /* ============================================================
          RENDER VIEW 4: EDITORIAL DOCUMENT READER
          ============================================================ */
+      var REF_SUBCAT_LABELS = [
+        { key: 'ALL', label: '분류 전체' },
+        { key: 'INDEX', label: '색인·용어' },
+        { key: 'GLOBAL', label: '1. 전체특징' },
+        { key: 'STROKES', label: '2. 획·형태' },
+        { key: 'LOWER', label: '소문자 a–z' },
+        { key: 'UPPER', label: '대문자 A–Z' },
+        { key: 'NUM', label: '숫자·기호' },
+        { key: 'TRAITS', label: '서명·특질' },
+        { key: 'THEORY', label: '이론·응용' },
+        { key: 'SOURCES', label: '출처·규칙' }
+      ];
+
+      function scrollToHeadingSlug(rawHash) {
+        if (!rawHash) return;
+        var slug = String(rawHash).replace(/^#/, '');
+        try { slug = decodeURIComponent(slug); } catch (e) {}
+        var el = document.getElementById(slug) || document.getElementById(slugifyHeading(slug));
+        if (!el) return;
+        el.scrollIntoView({ behavior: state.prefs.theme === 'eink' ? 'auto' : 'smooth', block: 'start' });
+        el.classList.add('heading-flash');
+        setTimeout(function () { el.classList.remove('heading-flash'); }, 1800);
+      }
+
+      function pushDocHistory() {
+        if (!state.activeDocId || !state.parsed) return;
+        var cur = state.parsed.docs.find(function (d) { return d.id === state.activeDocId; });
+        if (!cur) return;
+        var top = state.docHistory[state.docHistory.length - 1];
+        if (top && top.docId === cur.id) {
+          top.scrollY = window.scrollY || 0;
+          return;
+        }
+        state.docHistory.push({
+          docId: cur.id,
+          title: cur.title,
+          scope: state.docScope,
+          subcat: state.docSubcat,
+          scrollY: window.scrollY || 0
+        });
+        if (state.docHistory.length > 18) state.docHistory.shift();
+      }
+
+      function navigateToRepoDoc(repo, relPath, hash, pushHist) {
+        if (!state.parsed) return;
+        var cleanRel = String(relPath || '').replace(/^\/+/, '');
+        var targetId = 'repo:' + repo + '/' + cleanRel;
+        var hit = state.parsed.docs.find(function (d) { return d.id === targetId; });
+        if (!hit && cleanRel) {
+          var lowerTarget = (repo + '/' + cleanRel).toLowerCase();
+          hit = state.parsed.docs.find(function (d) {
+            return d.repo && d.relPath && (d.repo + '/' + d.relPath).toLowerCase() === lowerTarget;
+          });
+        }
+        if (!hit) {
+          showToast('아직 작성되지 않은 예정 항목입니다 (' + cleanRel.split('/').pop() + ')');
+          return;
+        }
+        if (pushHist !== false && hit.id !== state.activeDocId) {
+          pushDocHistory();
+        }
+        if (state.docScope !== 'ALL' && state.docScope !== hit.scope) {
+          state.docScope = hit.scope;
+        }
+        if (state.docSubcat !== 'ALL' && hit.refCat && state.docSubcat !== hit.refCat) {
+          state.docSubcat = 'ALL';
+        }
+        state.activeDocId = hit.id;
+        state.pendingDocHash = hash || '';
+        renderDocs();
+        if (window.innerWidth <= 960) document.body.classList.add('mobile-reading');
+        if (!hash) window.scrollTo(0, 0);
+      }
+
+      function jumpToTraitInIndex(traitName, repo) {
+        if (!state.parsed || !traitName) return;
+        var targetRepo = repo || 'paja-a/graphology';
+        var indexDoc = state.parsed.docs.find(function (d) {
+          return d.repo === targetRepo && /^INDEX\.md$/i.test(d.relPath || '');
+        });
+        if (!indexDoc) {
+          state.docSearch = traitName;
+          var sInp = document.getElementById('doc-search-input');
+          if (sInp) sInp.value = traitName;
+          renderDocs();
+          return;
+        }
+        pushDocHistory();
+        state.docScope = indexDoc.scope;
+        state.docSubcat = 'ALL';
+        state.activeDocId = indexDoc.id;
+        state.pendingTraitQuery = traitName;
+        renderDocs();
+        if (window.innerWidth <= 960) document.body.classList.add('mobile-reading');
+      }
+
+      function renderWorkEntryBtn(d) {
+        var sel = d.id === state.activeDocId ? ' selected' : '';
+        var subHtml = d.subtitle ? ('<span class="work-entry-sub">' + esc(d.subtitle) + '</span>') : '';
+        return '<button type="button" class="work-entry' + sel + '" data-select-doc="' + esc(d.id) + '">' +
+          '<span class="work-entry-head"><span class="work-entry-title">' + esc(d.title) + '</span>' + subHtml + '</span>' +
+          '<span class="work-entry-meta">' + esc(d.meta) + '</span>' +
+        '</button>';
+      }
+
       function renderDocs() {
         var p = state.parsed;
         if (!p) return;
@@ -5188,7 +6819,7 @@
           { key: 'TRACKER', label: '실무 트래커' }
         ];
         (p.registry.references || []).forEach(function (rf) {
-          var rfCnt = p.docs.filter(function (d) { return d.scope === rf.code && d.id.indexOf('ref-guide:') !== 0; }).length;
+          var rfCnt = p.docs.filter(function (d) { return d.scope === rf.code && d.id.indexOf('ref-guide:') !== 0 && d.refCat !== 'SOURCES'; }).length;
           scopeOpts.push({ key: rf.code, label: rf.shortName + (rfCnt > 0 ? ' (' + rfCnt + ')' : '') });
         });
         if (!scopeOpts.some(function (s) { return s.key === state.docScope; })) state.docScope = 'ALL';
@@ -5200,11 +6831,38 @@
           }).join('');
         }
 
+        var isRefScope = !!(p.refByCode && p.refByCode[state.docScope]);
+        var subcatEl = document.getElementById('doc-subcat-chips');
+        if (subcatEl) {
+          if (isRefScope) {
+            var scopeDocs = p.docs.filter(function (d) { return d.scope === state.docScope; });
+            var availCats = {};
+            scopeDocs.forEach(function (d) { if (d.refCat) availCats[d.refCat] = (availCats[d.refCat] || 0) + 1; });
+            var subOpts = REF_SUBCAT_LABELS.filter(function (sc) { return sc.key === 'ALL' || availCats[sc.key]; });
+            if (!subOpts.some(function (sc) { return sc.key === state.docSubcat; })) state.docSubcat = 'ALL';
+            if (subOpts.length > 2) {
+              subcatEl.style.display = 'flex';
+              subcatEl.innerHTML = subOpts.map(function (sc) {
+                return '<button type="button" class="filter-chip' + (state.docSubcat === sc.key ? ' active' : '') + '" data-doc-subcat="' + esc(sc.key) + '" style="height:24px;padding:0 8px;font-size:11px;">' + esc(sc.label) + '</button>';
+              }).join('');
+            } else {
+              subcatEl.style.display = 'none';
+              subcatEl.innerHTML = '';
+            }
+          } else {
+            state.docSubcat = 'ALL';
+            subcatEl.style.display = 'none';
+            subcatEl.innerHTML = '';
+          }
+        }
+
         var q = state.docSearch.trim().toLowerCase();
         var filtered = p.docs.filter(function (d) {
           if (state.docScope !== 'ALL' && d.scope !== state.docScope) return false;
+          if (isRefScope && state.docSubcat !== 'ALL' && d.refCat !== state.docSubcat) return false;
           if (!q) return true;
           return d.title.toLowerCase().indexOf(q) >= 0 ||
+            (d.subtitle && d.subtitle.toLowerCase().indexOf(q) >= 0) ||
             d.meta.toLowerCase().indexOf(q) >= 0 ||
             d.content.toLowerCase().indexOf(q) >= 0;
         });
@@ -5217,37 +6875,148 @@
         });
 
         document.getElementById('doc-rail-groups').innerHTML = groupOrder.length ? groupOrder.map(function (gName) {
+          var gDocs = groups[gName];
+          var firstD = gDocs[0];
+          var isAlphaGroup = !q && firstD && (firstD.refCat === 'LOWER' || firstD.refCat === 'UPPER');
+          var isCollapsedSources = !q && state.docSubcat === 'ALL' && firstD && firstD.collapsedGroup;
+          var hasActiveInGroup = gDocs.some(function (d) { return d.id === state.activeDocId; });
+
+          if (isCollapsedSources) {
+            return '<details class="rail-details"' + (hasActiveInGroup ? ' open' : '') + '>' +
+              '<summary><span>' + esc(gName) + ' (' + gDocs.length + ')</span></summary>' +
+              '<div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div>' +
+            '</details>';
+          }
+
+          if (isAlphaGroup) {
+            var keypadHtml = '<div class="alpha-keypad">' + gDocs.map(function (d) {
+              var kSel = d.id === state.activeDocId ? ' active' : '';
+              return '<button type="button" class="alpha-key' + kSel + '" data-select-doc="' + esc(d.id) + '" title="' + esc(d.title + ' (' + d.meta + ')') + '">' + esc(d.alphaKey || d.title) + '</button>';
+            }).join('') + '</div>';
+            var showCardsDirect = (state.docSubcat === firstD.refCat);
+            return '<div style="margin-bottom:14px;">' +
+              '<div class="rail-group-title">' + esc(gName) + ' · ' + gDocs.length + '항목</div>' +
+              keypadHtml +
+              (showCardsDirect
+                ? ('<div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div>')
+                : ('<details class="rail-details" style="border-top:0;padding-top:0;margin-top:0;"><summary style="padding-top:0;"><span>글자별 상세 카드 (' + gDocs.length + ')</span></summary><div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div></details>')) +
+            '</div>';
+          }
+
           return '<div style="margin-bottom:14px;">' +
-            '<div class="rail-group-title">' + esc(gName) + '</div>' +
-            '<div class="work-list">' +
-              groups[gName].map(function (d) {
-                var sel = d.id === state.activeDocId ? ' selected' : '';
-                return '<button type="button" class="work-entry' + sel + '" data-select-doc="' + esc(d.id) + '">' +
-                  '<span class="work-entry-title">' + esc(d.title) + '</span>' +
-                  '<span class="work-entry-meta">' + esc(d.meta) + '</span>' +
-                '</button>';
-              }).join('') +
-            '</div>' +
+            '<div class="rail-group-title">' + esc(gName) + (gDocs.length > 3 ? (' · ' + gDocs.length) : '') + '</div>' +
+            '<div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div>' +
           '</div>';
         }).join('') : '<div class="day-empty">검색 결과가 없습니다.</div>';
 
-        var activeIdx = p.docs.findIndex(function (d) { return d.id === state.activeDocId; });
-        var doc = activeIdx >= 0 ? p.docs[activeIdx] : (filtered[0] || p.docs[0]);
+        var activeInAll = p.docs.find(function (d) { return d.id === state.activeDocId; });
+        var activeMatchesScope = activeInAll && (state.docScope === 'ALL' || activeInAll.scope === state.docScope);
+        var doc = activeMatchesScope ? activeInAll : (filtered[0] || activeInAll || p.docs[0]);
         if (!doc) return;
         state.activeDocId = doc.id;
 
         document.getElementById('reader-mobile-title').textContent = doc.title;
+
+        var topBarLeft = '';
+        if (state.docHistory.length > 0) {
+          var prevHist = state.docHistory[state.docHistory.length - 1];
+          var shortPrev = prevHist.title.length > 18 ? (prevHist.title.slice(0, 18) + '…') : prevHist.title;
+          topBarLeft = '<button type="button" class="doc-back-btn" id="doc-history-back-btn">← 이전: ' + esc(shortPrev) + '</button>';
+        }
+        var topBarRight = '';
+        if (doc.isReference && doc.refCat !== 'INDEX' && doc.refCat !== 'SOURCES') {
+          topBarRight = '<button type="button" class="doc-back-btn" id="toggle-expand-notes-btn">' +
+            (state.expandAllNotes ? '문헌 세부 진술: 전체 펼침 ✓' : '문헌 세부 진술: 요약 보기') +
+          '</button>';
+        }
+        var topBarHtml = (topBarLeft || topBarRight)
+          ? ('<div class="doc-top-bar">' + (topBarLeft || '<span></span>') + topBarRight + '</div>')
+          : '';
+
+        var subTitleHtml = doc.subtitle ? ('<div class="article-sub">' + esc(doc.subtitle) + '</div>') : '';
+        var sourcesDrawerHtml = '';
+        if (doc.isReference && doc.sources && doc.sources.length > 0) {
+          sourcesDrawerHtml = '<details class="source-drawer">' +
+            '<summary>반영 문헌 ' + doc.sources.length + '권 서지 바로가기 ▾</summary>' +
+            '<div class="source-chip-wrap">' +
+              doc.sources.map(function (sk) {
+                return '<button type="button" class="source-chip" data-goto-repo="' + esc(doc.repo) + '" data-goto-path="' + esc('sources/' + sk + '.md') + '">' + esc(sk) + '</button>';
+              }).join('') +
+            '</div>' +
+          '</details>';
+        }
+
+        var bodyText = doc.body || doc.content || '';
         document.getElementById('doc-article-head').innerHTML =
+          topBarHtml +
           '<div class="eyebrow">' + esc(doc.group) + '</div>' +
           '<h1 class="article-h1">' + esc(doc.title) + '</h1>' +
+          subTitleHtml +
           '<div class="article-meta-row">' +
             '<code>' + esc(doc.meta) + '</code>' +
-            '<span class="num-tab">· ' + doc.content.length.toLocaleString() + '자</span>' +
-          '</div>';
+            (doc.updated ? ('<span class="num-tab">· 갱신 ' + esc(doc.updated) + '</span>') : '') +
+            '<span class="num-tab">· ' + bodyText.length.toLocaleString() + '자</span>' +
+          '</div>' +
+          sourcesDrawerHtml;
 
-        document.getElementById('doc-prose').innerHTML = renderMarkdownToHtml(doc.content);
+        // Build In-Article Quick TOC & Sub-Form Jump Bar
+        var tocEl = document.getElementById('doc-article-toc');
+        if (tocEl) {
+          var hdInfo = extractDocHeadings(bodyText);
+          if (doc.isReference && (hdInfo.sections.length >= 2 || hdInfo.forms.length >= 2)) {
+            var secChips = hdInfo.sections.map(function (sec) {
+              var cntTxt = sec.subCount > 0 ? (' (' + sec.subCount + ')') : '';
+              return '<a href="#' + esc(sec.id) + '" class="toc-chip" data-scroll-hash="' + esc(sec.id) + '"><span>' + esc(sec.title + cntTxt) + '</span></a>';
+            }).join('');
+            var formsDrawer = '';
+            if (hdInfo.forms.length >= 2 && !/^INDEX\.md$/i.test(doc.relPath || '')) {
+              var openDefault = hdInfo.forms.length <= 14 ? ' open' : '';
+              var filterInp = hdInfo.forms.length > 12
+                ? '<input type="search" class="toc-filter-input" id="toc-form-filter-input" placeholder="세부 형태 빠른 검색 (' + hdInfo.forms.length + '개 형태 중 필터)" aria-label="세부 형태 검색" />'
+                : '';
+              formsDrawer = '<details class="toc-forms-details"' + openDefault + '>' +
+                '<summary><span>세부 형태 · 항목 바로가기 (' + hdInfo.forms.length + '개)</span></summary>' +
+                filterInp +
+                '<div class="toc-sec-list" id="toc-forms-chip-list" style="margin-top:8px;">' +
+                  hdInfo.forms.map(function (fm) {
+                    return '<a href="#' + esc(fm.id) + '" class="toc-chip sub" data-scroll-hash="' + esc(fm.id) + '" data-form-title="' + esc(fm.title.toLowerCase()) + '"><span>' + esc(fm.title) + '</span></a>';
+                  }).join('') +
+                '</div>' +
+              '</details>';
+            }
+            tocEl.innerHTML = '<nav class="article-toc-card" aria-label="문서 내 목차">' +
+              '<div class="toc-head-row"><span class="toc-eyebrow">문서 목차 · 바로가기</span></div>' +
+              '<div class="toc-sec-list">' + secChips + '</div>' +
+              formsDrawer +
+            '</nav>';
+          } else {
+            tocEl.innerHTML = '';
+          }
+        }
 
-        var navList = filtered.length ? filtered : p.docs;
+        var proseEl = document.getElementById('doc-prose');
+        proseEl.classList.toggle('is-ref-doc', !!doc.isReference);
+        proseEl.innerHTML = renderMarkdownToHtml(bodyText, doc);
+        hydratePrivateImages(proseEl);
+
+        if (state.pendingDocHash) {
+          var hToGo = state.pendingDocHash;
+          state.pendingDocHash = '';
+          setTimeout(function () { scrollToHeadingSlug(hToGo); }, 30);
+        } else if (state.pendingTraitQuery) {
+          var tq = state.pendingTraitQuery;
+          state.pendingTraitQuery = '';
+          setTimeout(function () {
+            var tfInp = document.getElementById('trait-finder-input');
+            if (tfInp) {
+              tfInp.value = tq;
+              tfInp.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            scrollToHeadingSlug('trait-' + slugifyHeading(tq));
+          }, 30);
+        }
+
+        var navList = filtered.length ? filtered : p.docs.filter(function (d) { return d.scope === doc.scope; });
         var navIdx = navList.findIndex(function (d) { return d.id === doc.id; });
         var prevDoc = navIdx > 0 ? navList[navIdx - 1] : null;
         var nextDoc = (navIdx >= 0 && navIdx < navList.length - 1) ? navList[navIdx + 1] : null;
@@ -5514,42 +7283,86 @@
           reposData[repoName] = rec;
         }));
 
-        // 3. Fetch Reference Knowledge Archives (e.g. paja-a/graphology) recursively across all folders
+        // 3. Fetch Reference Knowledge Archives (e.g. paja-a/graphology) with incremental SHA cache & private image SHA map
         await Promise.all((reg.references || []).map(async function (rf) {
           var repoName = rf.repo;
           if (!repoName || reposData[repoName]) return;
-          var rec = { repo: repoName, status: 'ok', commit: {}, files: {}, isReference: true };
+          var prevRec = await getRefRepoFromIdb(repoName);
+          var rec = {
+            repo: repoName,
+            status: 'ok',
+            commit: {},
+            headSha: '',
+            defaultBranch: 'main',
+            files: {},
+            fileShas: {},
+            imageShas: {},
+            isReference: true
+          };
           var metaResp = await ghFetchJson('https://api.github.com/repos/' + repoName, jsonHeaders);
           if (!metaResp.ok) {
+            if (prevRec && prevRec.files && Object.keys(prevRec.files).length > 0) {
+              reposData[repoName] = prevRec;
+              return;
+            }
             rec.status = 'HTTP ' + metaResp.status;
             reposData[repoName] = rec;
             return;
           }
           var defBranch = (metaResp.data && metaResp.data.default_branch) || 'main';
+          rec.defaultBranch = defBranch;
+
           var cResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/commits?per_page=1', jsonHeaders);
           if (!cResp.ok) {
             rec.status = cResp.status === 409 ? 'empty' : ('HTTP ' + cResp.status);
             reposData[repoName] = rec;
             return;
           }
+          var headSha = (cResp.data && cResp.data[0] && cResp.data[0].sha) || '';
+          rec.headSha = headSha;
           if (cResp.data && cResp.data[0] && cResp.data[0].commit) {
             rec.commit = {
               date: cResp.data[0].commit.committer.date,
               message: cResp.data[0].commit.message.split('\n')[0]
             };
           }
-          var refTreeResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/git/trees/' + encodeURIComponent(defBranch) + '?recursive=1', jsonHeaders);
+
+          // Fast reuse if commit SHA is unchanged and imageShas + files are already cached in IndexedDB
+          if (
+            headSha &&
+            prevRec &&
+            prevRec.headSha === headSha &&
+            prevRec.imageShas &&
+            Object.keys(prevRec.files || {}).length > 0
+          ) {
+            prevRec.commit = rec.commit;
+            prevRec.status = 'ok';
+            reposData[repoName] = prevRec;
+            return;
+          }
+
+          var treeRef = headSha || defBranch;
+          var refTreeResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/git/trees/' + encodeURIComponent(treeRef) + '?recursive=1', jsonHeaders);
           if (!refTreeResp.ok || !refTreeResp.data) {
             rec.status = refTreeResp.status === 409 ? 'empty' : ('HTTP ' + refTreeResp.status);
             reposData[repoName] = rec;
             return;
           }
-          var refTargets = (refTreeResp.data.tree || []).filter(function (it) {
+
+          var allTreeItems = refTreeResp.data.tree || [];
+          allTreeItems.forEach(function (it) {
+            if (it.type === 'blob' && /\.(png|jpe?g|webp|gif|svg)$/i.test(it.path)) {
+              rec.imageShas[it.path] = it.sha;
+            }
+          });
+
+          var refTargets = allTreeItems.filter(function (it) {
             return it.type === 'blob' &&
               /\.(md|markdown|txt)$/i.test(it.path) &&
               !/^(node_modules|\.git|\.github|dist|build)\//i.test(it.path) &&
-              (it.size || 0) <= 450000;
-          }).slice(0, 150);
+              !/^(AGENTS|CLAUDE|GEMINI)\.md$/i.test(it.path) &&
+              (it.size || 0) <= 2500000;
+          }).slice(0, 800);
 
           if (!refTargets.length) {
             rec.status = 'empty';
@@ -5557,8 +7370,24 @@
             return;
           }
 
-          for (var bi = 0; bi < refTargets.length; bi += 12) {
-            var chunk = refTargets.slice(bi, bi + 12);
+          var toDownload = [];
+          refTargets.forEach(function (it) {
+            rec.fileShas[it.path] = it.sha;
+            if (
+              prevRec &&
+              prevRec.fileShas &&
+              prevRec.fileShas[it.path] === it.sha &&
+              prevRec.files &&
+              prevRec.files[it.path] != null
+            ) {
+              rec.files[it.path] = prevRec.files[it.path];
+            } else {
+              toDownload.push(it);
+            }
+          });
+
+          for (var bi = 0; bi < toDownload.length; bi += 12) {
+            var chunk = toDownload.slice(bi, bi + 12);
             await Promise.all(chunk.map(async function (it) {
               var bResp = await ghFetchJson(it.url, jsonHeaders);
               if (!bResp.ok || !bResp.data || !bResp.data.content) return;
@@ -5579,7 +7408,7 @@
           files: towerFiles,
           repos: reposData
         };
-        saveJSON(LS_CACHE, bundle);
+        saveBundleCache(bundle);
         return bundle;
       }
 
@@ -5591,6 +7420,15 @@
 
         var cached = loadJSON(LS_CACHE, null);
         if (cached && cached.files && Object.keys(cached.files).length > 0) {
+          try {
+            var idbRefs = await getAllRefReposFromIdb();
+            cached.repos = cached.repos || {};
+            Object.keys(idbRefs).forEach(function (rk) {
+              if (idbRefs[rk] && Object.keys(idbRefs[rk].files || {}).length > 0) {
+                cached.repos[rk] = idbRefs[rk];
+              }
+            });
+          } catch (e) {}
           hydrate(cached);
           if (pat && navigator.onLine) {
             fetchMultiRepoFromGitHub(pat).then(function (fresh) { hydrate(fresh); }).catch(function () {});
@@ -5766,9 +7604,24 @@
         if (dsc) {
           var nextScope = dsc.getAttribute('data-doc-scope') || 'ALL';
           state.docScope = nextScope;
+          state.docSubcat = 'ALL';
           if (state.parsed && nextScope !== 'ALL') {
             var firstHit = state.parsed.docs.find(function (d) { return d.scope === nextScope; });
             if (firstHit) state.activeDocId = firstHit.id;
+          }
+          renderDocs();
+          return;
+        }
+
+        var dsub = target.closest('[data-doc-subcat]');
+        if (dsub) {
+          var nextSub = dsub.getAttribute('data-doc-subcat') || 'ALL';
+          state.docSubcat = nextSub;
+          if (state.parsed && nextSub !== 'ALL') {
+            var firstSubHit = state.parsed.docs.find(function (d) {
+              return (state.docScope === 'ALL' || d.scope === state.docScope) && d.refCat === nextSub;
+            });
+            if (firstSubHit) state.activeDocId = firstSubHit.id;
           }
           renderDocs();
           return;
@@ -5778,6 +7631,7 @@
         if (oref) {
           var refCode = oref.getAttribute('data-open-ref');
           state.docScope = refCode || 'ALL';
+          state.docSubcat = 'ALL';
           state.docSearch = '';
           var sInp = document.getElementById('doc-search-input');
           if (sInp) sInp.value = '';
@@ -5787,6 +7641,59 @@
           }
           renderDocs();
           switchTab('docs', false);
+          return;
+        }
+
+        if (target.closest('#doc-history-back-btn')) {
+          var prevEntry = state.docHistory.pop();
+          if (prevEntry) {
+            state.docScope = prevEntry.scope || state.docScope;
+            state.docSubcat = prevEntry.subcat || 'ALL';
+            state.activeDocId = prevEntry.docId;
+            renderDocs();
+            setTimeout(function () { window.scrollTo(0, prevEntry.scrollY || 0); }, 20);
+          }
+          return;
+        }
+
+        if (target.closest('#toggle-expand-notes-btn')) {
+          state.expandAllNotes = !state.expandAllNotes;
+          renderDocs();
+          showToast(state.expandAllNotes ? '문헌별 세부 진술을 모두 펼쳤습니다' : '문헌별 세부 진술을 요약 모드로 접었습니다');
+          return;
+        }
+
+        var gotoEl = target.closest('[data-goto-repo]');
+        if (gotoEl) {
+          ev.preventDefault();
+          closeSpecimenLightbox();
+          navigateToRepoDoc(
+            gotoEl.getAttribute('data-goto-repo'),
+            gotoEl.getAttribute('data-goto-path'),
+            gotoEl.getAttribute('data-goto-hash') || '',
+            true
+          );
+          return;
+        }
+
+        var hashEl = target.closest('[data-scroll-hash]');
+        if (hashEl) {
+          ev.preventDefault();
+          scrollToHeadingSlug(hashEl.getAttribute('data-scroll-hash'));
+          return;
+        }
+
+        var traitBtn = target.closest('[data-jump-trait]');
+        if (traitBtn) {
+          ev.preventDefault();
+          var curDoc = state.parsed && state.parsed.docs.find(function (d) { return d.id === state.activeDocId; });
+          jumpToTraitInIndex(traitBtn.getAttribute('data-jump-trait'), (curDoc && curDoc.repo) || 'paja-a/graphology');
+          return;
+        }
+
+        var zoomBtn = target.closest('[data-zoom-specimen]');
+        if (zoomBtn) {
+          openSpecimenLightbox(zoomBtn);
           return;
         }
 
@@ -5804,7 +7711,11 @@
 
         var sd = target.closest('[data-select-doc]');
         if (sd) {
-          state.activeDocId = sd.getAttribute('data-select-doc');
+          var nextDocId = sd.getAttribute('data-select-doc');
+          if (nextDocId && nextDocId !== state.activeDocId) {
+            pushDocHistory();
+          }
+          state.activeDocId = nextDocId;
           renderDocs();
           if (window.innerWidth <= 960) document.body.classList.add('mobile-reading');
           window.scrollTo(0, 0);
@@ -5829,6 +7740,35 @@
           renderWeekly();
           openBlockSheet(id);
           return;
+        }
+      });
+
+      document.addEventListener('input', function (ev) {
+        var t = ev.target;
+        if (t && t.id === 'toc-form-filter-input') {
+          var fq = t.value.trim().toLowerCase();
+          var listEl = document.getElementById('toc-forms-chip-list');
+          if (!listEl) return;
+          listEl.querySelectorAll('[data-form-title]').forEach(function (chip) {
+            var match = !fq || (chip.getAttribute('data-form-title') || '').indexOf(fq) >= 0;
+            chip.style.display = match ? '' : 'none';
+          });
+        } else if (t && t.id === 'trait-finder-input') {
+          var tq = t.value.trim().toLowerCase();
+          var tList = document.getElementById('trait-index-list');
+          if (!tList) return;
+          tList.querySelectorAll('.trait-index-card').forEach(function (card) {
+            var match = !tq || (card.getAttribute('data-trait-search') || '').indexOf(tq) >= 0;
+            card.style.display = match ? '' : 'none';
+          });
+        }
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          closeSpecimenLightbox();
+          closeBlockSheet();
+          closeSyncSheet();
         }
       });
 
@@ -5873,6 +7813,11 @@
       document.getElementById('bs-close').addEventListener('click', closeBlockSheet);
       document.getElementById('block-sheet-backdrop').addEventListener('click', function (e) {
         if (e.target === this) closeBlockSheet();
+      });
+
+      document.getElementById('lb-close').addEventListener('click', closeSpecimenLightbox);
+      document.getElementById('specimen-lightbox').addEventListener('click', function (e) {
+        if (e.target === this) closeSpecimenLightbox();
       });
 
       document.getElementById('open-sync-btn').addEventListener('click', openSyncSheet);
