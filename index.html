@@ -52,6 +52,8 @@
       --labor-hand-soft: rgba(138, 51, 36, 0.085);
       --labor-mind: #24466B;
       --labor-mind-soft: rgba(36, 70, 107, 0.085);
+      --labor-fit: #1D6E5C;
+      --labor-fit-soft: rgba(29, 110, 92, 0.085);
       --mark-bg: #EFE0A8;
       --mark-ink: #171614;
       --ok: #285B41;
@@ -86,6 +88,8 @@
       --labor-hand-soft: rgba(217, 142, 115, 0.14);
       --labor-mind: #84ACD6;
       --labor-mind-soft: rgba(132, 172, 214, 0.14);
+      --labor-fit: #6AC8AF;
+      --labor-fit-soft: rgba(106, 200, 175, 0.14);
       --mark-bg: rgba(218, 174, 96, 0.30);
       --mark-ink: #F7F5F0;
       --ok: #7AB193;
@@ -120,6 +124,8 @@
       --labor-hand-soft: #FFFFFF;
       --labor-mind: #000000;
       --labor-mind-soft: #FFFFFF;
+      --labor-fit: #000000;
+      --labor-fit-soft: #FFFFFF;
       --mark-bg: #FFFFFF;
       --mark-ink: #000000;
       --ok: #000000;
@@ -582,6 +588,7 @@
     .meta-chip.accent { background: var(--accent-soft); color: var(--accent); }
     .meta-chip.hand { background: var(--labor-hand-soft); color: var(--labor-hand); }
     .meta-chip.mind { background: var(--labor-mind-soft); color: var(--labor-mind); }
+    .meta-chip.fit { background: var(--labor-fit-soft); color: var(--labor-fit); }
     .meta-chip.ok { background: var(--ok-soft); color: var(--ok); }
     .meta-chip.warn { background: var(--warn-soft); color: var(--warn); }
 
@@ -877,6 +884,7 @@
 
     .bal-seg-hand { background: var(--labor-hand); height: 100%; }
     .bal-seg-mind { background: var(--labor-mind); height: 100%; }
+    .bal-seg-fit  { background: var(--labor-fit); height: 100%; }
     .bal-seg-buf  { background: var(--ok); opacity: 0.45; height: 100%; }
 
     body[data-theme="eink"] .balance-bar {
@@ -891,6 +899,16 @@
     body[data-theme="eink"] .bal-seg-mind {
       background: repeating-linear-gradient(
         -45deg,
+        #000000 0px,
+        #000000 2px,
+        #FFFFFF 2px,
+        #FFFFFF 5px
+      );
+      border-right: 1px solid #000000;
+    }
+    body[data-theme="eink"] .bal-seg-fit {
+      background: repeating-linear-gradient(
+        90deg,
         #000000 0px,
         #000000 2px,
         #FFFFFF 2px,
@@ -936,6 +954,7 @@
     }
     .legend-swatch.hand { background: var(--labor-hand); }
     .legend-swatch.mind { background: var(--labor-mind); }
+    .legend-swatch.fit  { background: var(--labor-fit); }
     .legend-swatch.buf  { background: transparent; border: 1.5px dashed var(--ok); }
 
     body[data-theme="eink"] .legend-swatch.hand { background: #000000; }
@@ -943,7 +962,434 @@
       background: repeating-linear-gradient(-45deg, #000 0, #000 1.5px, #fff 1.5px, #fff 4px);
       border: 1px solid #000;
     }
+    body[data-theme="eink"] .legend-swatch.fit {
+      background: repeating-linear-gradient(90deg, #000 0, #000 1.5px, #fff 1.5px, #fff 4px);
+      border: 1px solid #000;
+    }
     body[data-theme="eink"] .legend-swatch.buf { border: 1.25px dashed #000000; }
+
+    /* Plan vs Actual (Planned vs Measured + Unplanned) Dual Comparison Strip */
+    .plan-actual-strip {
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.22fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .pa-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      letter-spacing: 0.0252em;
+      color: var(--ink-muted);
+    }
+    .pa-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pa-legend-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+    }
+    .pa-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 4px;
+      vertical-align: -0.5px;
+    }
+    .pa-dot.plan { background: var(--rule-strong); }
+    .pa-dot.act  { background: var(--accent); }
+    body[data-theme="eink"] .pa-dot.plan { background: #FFFFFF; border: 1px solid #000000; }
+    body[data-theme="eink"] .pa-dot.act  { background: #000000; }
+
+    .pa-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pa-cat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pa-cat-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+    }
+    .pa-cat-name {
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+    .pa-cat-nums {
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .pa-cat-nums strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .pa-delta {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 0 5px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--tint);
+      color: var(--ink-muted);
+    }
+    .pa-delta.over {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+    body[data-theme="eink"] .pa-delta {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1px solid #000000;
+    }
+    .pa-dual-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pa-bar-line {
+      height: 5px;
+      border-radius: var(--r-full);
+      background: var(--tint);
+      overflow: hidden;
+      width: 100%;
+    }
+    .pa-bar-line.plan-line { height: 4px; }
+    .pa-bar-fill {
+      height: 100%;
+      border-radius: var(--r-full);
+    }
+    .pa-bar-fill.plan { background: var(--rule-strong); }
+    .pa-bar-fill.hand { background: var(--labor-hand); }
+    .pa-bar-fill.mind { background: var(--labor-mind); }
+    .pa-bar-fill.fit  { background: var(--labor-fit); }
+    .pa-bar-fill.over { background: var(--warn); }
+
+    body[data-theme="eink"] .pa-bar-line {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      border-radius: 0;
+    }
+    body[data-theme="eink"] .pa-bar-fill.plan {
+      background: repeating-linear-gradient(-45deg, #000 0, #000 1.5px, #fff 1.5px, #fff 4px);
+      border-radius: 0;
+    }
+    body[data-theme="eink"] .pa-bar-fill.hand,
+    body[data-theme="eink"] .pa-bar-fill.mind,
+    body[data-theme="eink"] .pa-bar-fill.fit,
+    body[data-theme="eink"] .pa-bar-fill.over {
+      background: #000000;
+      border-radius: 0;
+    }
+
+    .pa-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      padding-top: 2px;
+    }
+    .pa-day-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .pa-day-well {
+      width: 100%;
+      height: 44px;
+      padding: 4px 4px 0;
+      border-bottom: 1px solid var(--rule-strong);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+    }
+    .pa-vbar {
+      width: 8px;
+      max-width: 38%;
+      border-radius: 2px 2px 0 0;
+      min-height: 2px;
+    }
+    .pa-vbar.plan { background: var(--rule-strong); }
+    .pa-vbar.act  { background: var(--accent); }
+    .pa-vbar.over { background: var(--labor-hand); }
+    .pa-vbar.zero { min-height: 0; height: 0 !important; }
+    body[data-theme="eink"] .pa-vbar.plan {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      border-bottom: 0;
+      border-radius: 0;
+    }
+    body[data-theme="eink"] .pa-vbar.act,
+    body[data-theme="eink"] .pa-vbar.over {
+      background: #000000;
+      border-radius: 0;
+    }
+    .pa-day-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-body);
+      line-height: 1.1;
+    }
+    .pa-day-cell.is-today .pa-day-lbl {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .pa-day-hrs {
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .pa-day-hrs.over {
+      color: var(--labor-hand);
+      font-weight: 700;
+    }
+
+    /* 3-Situation Day Template Presets & 1-Tap Recovery Mode */
+    .preset-drawer {
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .preset-card {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: none;
+    }
+    .preset-card.recovery-active {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    body[data-theme="eink"] .preset-card {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    body[data-theme="eink"] .preset-card.recovery-active {
+      background: #FFFFFF;
+      border: 2px solid #000000;
+    }
+    .preset-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .preset-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+    }
+    .preset-slots {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+    .preset-slots li {
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .preset-slot-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-width: 44px;
+      flex-shrink: 0;
+    }
+    .preset-day-toggles {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .preset-day-btn {
+      height: 28px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--elevated);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-day-btn.active {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    body[data-theme="eink"] .preset-day-btn {
+      background: #FFFFFF;
+      border: 1px solid #000000;
+      color: #000000;
+    }
+    body[data-theme="eink"] .preset-day-btn.active {
+      background: #000000;
+      color: #FFFFFF;
+    }
+    .preset-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .day-col.is-recovery,
+    .day-col.is-today.is-recovery,
+    body[data-theme="night"] .day-col.is-recovery {
+      border: 1.5px solid var(--ok);
+      background: var(--ok-soft);
+    }
+    body[data-theme="eink"] .day-col.is-recovery,
+    body[data-theme="eink"] .day-col.is-today.is-recovery {
+      border: 2px dashed #000000;
+      background: #FFFFFF;
+    }
+    .recovery-day-banner {
+      padding: 6px 8px;
+      border-radius: var(--r-sm);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok);
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    body[data-theme="eink"] .recovery-day-banner {
+      background: #FFFFFF;
+      border: 1.5px solid #000000;
+    }
+    .block-card.is-recovery-paused {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+    body[data-theme="eink"] .block-card.is-recovery-paused {
+      opacity: 1;
+      border-style: dashed;
+    }
+
+    /* Fixed Micro-Step Execution Checklist inside Block Inspector Sheet */
+    .micro-panel {
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      border-radius: var(--r-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    body[data-theme="eink"] .micro-panel {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .micro-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .micro-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .micro-step-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-top: 1px solid var(--rule);
+      padding: 7px 2px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink-body);
+      cursor: pointer;
+    }
+    .micro-step-btn:first-child {
+      border-top: 0;
+      padding-top: 4px;
+    }
+    .micro-step-btn:last-child {
+      padding-bottom: 2px;
+    }
+    .micro-box {
+      width: 17px;
+      height: 17px;
+      margin-top: 1px;
+      border-radius: 4px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--elevated);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: transparent;
+      flex-shrink: 0;
+    }
+    .micro-step-btn.done .micro-box {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    .micro-step-btn.done .micro-txt {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+    body[data-theme="eink"] .micro-box {
+      border: 1.5px solid #000000;
+      background: #FFFFFF;
+    }
+    body[data-theme="eink"] .micro-step-btn.done .micro-box {
+      background: #000000;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 860px) {
+      .plan-actual-strip {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .preset-drawer {
+        grid-template-columns: 1fr;
+      }
+    }
 
     /* Mobile Day Switcher */
     .day-switcher {
@@ -1258,6 +1704,7 @@
     }
     .block-card[data-kind="hand"] .block-code { background: var(--labor-hand-soft); color: var(--labor-hand); }
     .block-card[data-kind="mind"] .block-code { background: var(--labor-mind-soft); color: var(--labor-mind); }
+    .block-card[data-kind="fit"] .block-code  { background: var(--labor-fit-soft); color: var(--labor-fit); }
     .block-card[data-kind="work"] .block-code { background: var(--elevated); color: var(--ink-muted); border: 1px solid var(--rule); }
     .block-card[data-kind="buffer"] .block-code { background: var(--ok-soft); color: var(--ok); }
 
@@ -3436,23 +3883,28 @@
 
       <div id="weekly-draft-banner" class="draft-banner" style="display:none;"></div>
 
-      <!-- 3-Bar Visual Gauge Strip -->
+      <!-- 3-Bar Visual Gauge Strip + Plan vs Actual Dual Comparison -->
       <section class="capacity-strip" aria-label="주간 달성률 및 손목 부하 게이지">
         <div class="gauge-grid" id="capacity-kpis"></div>
         <div class="balance-row">
           <div class="balance-bar" id="balance-bar"></div>
           <div class="balance-legend" id="balance-legend"></div>
         </div>
+        <div class="plan-actual-strip" id="plan-actual-strip" aria-label="계획 대비 실제 투입 시간 비교"></div>
       </section>
 
-      <!-- Filters -->
+      <!-- Filters & Day Presets Trigger -->
       <div class="filter-bar">
         <div class="chip-row" id="weekly-project-filters"></div>
         <div class="chip-row">
+          <button type="button" class="filter-chip" id="toggle-presets-btn">하루 프리셋 3종</button>
           <button type="button" class="filter-chip num-tab" id="copy-actual-times-btn" style="display:none;">실측 기록 복사</button>
           <button type="button" class="filter-chip" id="toggle-work-blocks-btn">출근 블럭 숨기기</button>
         </div>
       </div>
+
+      <!-- 3-Situation Day Template Presets & 1-Tap Recovery Day Switcher -->
+      <section class="preset-drawer" id="preset-drawer" style="display:none;" aria-label="상황별 하루 템플릿 프리셋 3종"></section>
 
       <!-- Mobile Day Switcher -->
       <div class="day-switcher" id="day-switcher" aria-label="요일 선택"></div>
@@ -3625,6 +4077,7 @@
         <button type="button" class="sheet-close" id="bs-close" aria-label="닫기">×</button>
       </div>
       <div id="bs-body" style="font-size:14px;line-height:1.65;color:var(--ink-body);margin-bottom:14px;"></div>
+      <div id="bs-micro-wrap"></div>
       <div id="bs-timer-wrap"></div>
       <div class="aa-label">요일 임시 이동 (이 기기에 저장)</div>
       <div class="move-day-grid" id="bs-move-days"></div>
@@ -3954,6 +4407,7 @@
         activeTab: 'weekly',
         activeWeekKey: 'weekly-plan.md',
         hideFixedWork: false,
+        showPresets: false,
         weeklyFilter: 'ALL',
         selectedDay: 'ALL',
         roadmapFilter: 'ALL',
@@ -4465,7 +4919,8 @@
         var k = String(rawKind || '').toLowerCase();
         if (projCode === 'BUFFER' || k.indexOf('버퍼') >= 0 || k.indexOf('예비') >= 0) return 'buffer';
         if (k.indexOf('근무') >= 0 || k.indexOf('출근') >= 0) return 'work';
-        if (k.indexOf('손') >= 0 || k.indexOf('수공예') >= 0 || k.indexOf('필사') >= 0 || k.indexOf('시필') >= 0 || k.indexOf('촬영') >= 0) return 'hand';
+        if (k.indexOf('무손목') < 0 && (k.indexOf('손') >= 0 || k.indexOf('수공예') >= 0 || k.indexOf('필사') >= 0 || k.indexOf('시필') >= 0 || k.indexOf('촬영') >= 0)) return 'hand';
+        if (projCode === 'INC-06' || k.indexOf('체력') >= 0 || k.indexOf('유산소') >= 0 || k.indexOf('운동') >= 0) return 'fit';
         return 'mind';
       }
 
@@ -4618,9 +5073,10 @@
         var yr = yearM ? parseInt(yearM[1], 10) : new Date().getFullYear();
         var mo = parseInt(startM[1], 10) - 1;
         var da = parseInt(startM[2], 10);
-        var base = new Date(yr, mo, da);
+        if (/W0?1\b/i.test(String(periodStr || '')) && mo === 11) yr -= 1;
+        var base = new Date(yr, mo, da, 12, 0, 0);
         DAYS.forEach(function (d, idx) {
-          var cur = new Date(base.getFullYear(), base.getMonth(), base.getDate() + idx);
+          var cur = new Date(base.getFullYear(), base.getMonth(), base.getDate() + idx, 12, 0, 0);
           var mm = String(cur.getMonth() + 1).padStart(2, '0');
           var dd = String(cur.getDate()).padStart(2, '0');
           map[d] = mm + '/' + dd;
@@ -4672,8 +5128,8 @@
             var isDeferred = /(차주\s*이월|미완|포기|불발)/.test(st);
             var mdDone = !isUnplanned && !isDeferred && (st.indexOf('완료') >= 0 || st.indexOf('✅') >= 0);
             var rawCrit = String(r[7] || '');
-            var actHM = rawCrit.match(/\[실측\s*(\d+(?:\.\d+)?)\s*h(?:\s*(\d+)\s*m)?\]/i);
-            var actMM = !actHM && rawCrit.match(/\[실측\s*(\d+)\s*(?:m|분)\]/i);
+            var actHM = rawCrit.match(/\[실측\s*~?\s*(\d+(?:\.\d+)?)\s*h(?:\s*(\d+)\s*(?:m|분))?[^\]]*\]/i);
+            var actMM = !actHM && rawCrit.match(/\[실측\s*~?\s*(\d+)\s*(?:m|분)[^\]]*\]/i);
             var mdActualSec = actHM
               ? Math.round(parseFloat(actHM[1]) * 3600 + (actHM[2] ? parseInt(actHM[2], 10) * 60 : 0))
               : (actMM ? parseInt(actMM[1], 10) * 60 : 0);
@@ -5880,12 +6336,363 @@
 
       function ensureTimerFields() {
         if (!state.blockState || typeof state.blockState !== 'object') {
-          state.blockState = { done: {}, movedDay: {}, actualSec: {}, running: null };
+          state.blockState = { done: {}, movedDay: {}, actualSec: {}, running: null, microDone: {}, recoveryDays: {} };
         }
         if (!state.blockState.done) state.blockState.done = {};
         if (!state.blockState.movedDay) state.blockState.movedDay = {};
         if (!state.blockState.actualSec) state.blockState.actualSec = {};
+        if (!state.blockState.microDone) state.blockState.microDone = {};
+        if (!state.blockState.recoveryDays) state.blockState.recoveryDays = {};
         if (!('running' in state.blockState)) state.blockState.running = null;
+      }
+
+      function isDayRecovery(weekFullCode, day) {
+        ensureTimerFields();
+        return !!(state.blockState.recoveryDays && state.blockState.recoveryDays[(weekFullCode || 'cur') + ':' + day]);
+      }
+
+      function toggleDayRecovery(weekFullCode, day) {
+        ensureTimerFields();
+        var key = (weekFullCode || 'cur') + ':' + day;
+        if (state.blockState.recoveryDays[key]) {
+          delete state.blockState.recoveryDays[key];
+        } else {
+          state.blockState.recoveryDays[key] = true;
+        }
+        saveJSON(LS_STATE, state.blockState);
+        return !!state.blockState.recoveryDays[key];
+      }
+
+      function getBlockActualHours(b) {
+        if (!b) return 0;
+        var elSec = getBlockElapsedSec(b.id);
+        if (b.isUnplanned) {
+          return elSec > 0 ? +(elSec / 3600).toFixed(2) : b.hours;
+        }
+        if (elSec > 0) {
+          return +(elSec / 3600).toFixed(2);
+        }
+        if (!b.isDeferred && isBlockDone(b)) {
+          return b.hours;
+        }
+        return 0;
+      }
+
+      function getMicroChecklistForBlock(b) {
+        var ttl = String((b && b.title) || '');
+        var code = String((b && b.project) || '');
+        if (!b || b.kind === 'work') {
+          return {
+            heading: '근무 블럭 실행 기준',
+            steps: [
+              '출근 직후 당일 현장 수시 요청 업무 유무부터 먼저 확인',
+              '개인 창작·교양 작업과 분리해 근무 시간(16:30) 내 업무 완결',
+              '귀가 이동 구간은 손목·눈 휴식 모드로 전환'
+            ]
+          };
+        }
+        if (b.kind === 'buffer') {
+          return {
+            heading: '회복 · 예비 버퍼 수칙',
+            steps: [
+              '뜨개 바늘·만년필 완전 내려놓기 (손목 온찜질 또는 스트레칭)',
+              '밀린 블럭이 있어도 심야 무리한 보충 작업 금지'
+            ]
+          };
+        }
+        if (code === 'INC-06' || b.kind === 'fit') {
+          return {
+            heading: '1단계 무손목 운동 순서표 (35분)',
+            steps: [
+              '외출복 환복 후 맨몸 스쿼트 12회 × 2~3세트 (의자 살짝 보조 가능)',
+              '바닥에 누워 힙 브릿지 15회 × 2~3세트 (손목 하중 0)',
+              '벽에 등 대고 월싯(Wall-sit) 25~30초 버티기 × 2세트',
+              '체온 올라온 상태로 바로 나가 동네 빠른 걷기 25분 (약간 숨찬 속도)'
+            ]
+          };
+        }
+        if (code === 'PRJ-03' && /(촬영|착샷|떼샷)/.test(ttl)) {
+          return {
+            heading: '포리 자연광 착샷 순서표 (20분 컷)',
+            steps: [
+              '창가 자연광(12~15시) 배경 정돈 및 휴대폰 카메라 렌즈 닦기',
+              '포리 귀·팔 대칭, 크롭티 조개단·청바지 롤업 단 높이 먼저 맞추기',
+              '정면·반측면·투피스 트윈 컷 15~20분 내 압축 촬영 후 10cm 방 공유'
+            ]
+          };
+        }
+        if (b.kind === 'hand' && /(필사|시필)/.test(ttl)) {
+          return {
+            heading: '실물 만년필 필사 순서표 (뜨개 OFF일)',
+            steps: [
+              '펜 잡기 전 손목 통증 점검 — 뻐근함이 남아 있으면 당일 필사 즉시 보류',
+              '누우나 L 좌측 상단 회색 3줄 서지 · 우측 영/국문 타이틀 도트 기준점 확인',
+              '손에 힘 빼고 25~30분 단위로 끊어 필사 (당일 뜨개 바늘 전면 금지)',
+              '잉크 완전 건조 후 자연광 수직 4:5 분할 촬영'
+            ]
+          };
+        }
+        if (b.kind === 'hand') {
+          return {
+            heading: '손목 보호 45분 컷 편물 순서표',
+            steps: [
+              '바늘 잡기 전 아래 [▶ 측정 시작] 또는 45분 알람부터 먼저 켜기',
+              '45분 알람이 울리면 부위가 남았어도 무조건 코 걸어두고 15분 손 놓기',
+              '작업 중 손목 뻐근함·통증 올라오면 즉시 정지 (현재 단수만 체크)',
+              '마무리 후 실측 소요 시간을 확인하고 채팅방에 진도만 짧게 공유'
+            ]
+          };
+        }
+        if (code === 'PRJ-02' || /(초고|퇴고)/.test(ttl)) {
+          return {
+            heading: '비평 본문 초고 · 퇴고 순서표',
+            steps: [
+              '상단 타이틀과 이 글에서 찌를 단일 핵심 질문 1문장 먼저 고정',
+              '통념 제동 → 작품 내 구체 장면/근거 → 역설·결말 순으로 단락 연결',
+              '미완독 이론어 배제 및 극적 각색 vs 실제 역사 사실 경계 점검',
+              '정해둔 타임박스(30~60분) 안에 완료 확정 선언 (무한 퇴고 차단)'
+            ]
+          };
+        }
+        if (code === 'PRJ-01') {
+          return {
+            heading: '무손목 독해 · 감상 · 비평 순서표',
+            steps: [
+              '팔마·화면을 거치해 손목에 기기 무게가 실리지 않게 세팅',
+              '읽거나 보면서 걸리는 대목·반론 포인트 2~3개만 키워드로 메모',
+              '기억이 휘발되기 전에 교양 본진 방에서 비평 논의 및 아카이브 노트 완결'
+            ]
+          };
+        }
+        if (code === 'INC-04') {
+          return {
+            heading: '무손목 20~30분 1구역 비우기 순서표',
+            steps: [
+              '25분 타이머 켜고 오늘 손댈 딱 1구역(서랍 1칸·수납함 1개)만 한정',
+              '무거운 박스 들기 금지 · 즉시 폐기(종량제)와 보관/나눔만 빠르게 분리',
+              '타이머가 울리면 추가 구역 벌리지 않고 바로 종료'
+            ]
+          };
+        }
+        return {
+          heading: '블럭 착수 마이크로 순서표',
+          steps: [
+            '완료 기준 1줄 먼저 확인하고 오늘 끝낼 범위만 좁히기',
+            '아래 [▶ 측정 시작]을 눌러 집중 타임박스 가동',
+            '종료 후 결정·진행 결과 한 줄만 관제탑/전담 방에 공유'
+          ]
+        };
+      }
+
+      function renderMicroChecklistHtml(b) {
+        if (!b) return '';
+        ensureTimerFields();
+        var spec = getMicroChecklistForBlock(b);
+        if (!spec || !spec.steps || !spec.steps.length) return '';
+        var doneCnt = 0;
+        var rowsHtml = spec.steps.map(function (st, idx) {
+          var mKey = b.id + ':' + idx;
+          var checked = !!(state.blockState.microDone && state.blockState.microDone[mKey]);
+          if (checked) doneCnt++;
+          return '<button type="button" class="micro-step-btn' + (checked ? ' done' : '') + '" data-toggle-micro="' + esc(mKey) + '">' +
+            '<span class="micro-box">' + (checked ? '✓' : '') + '</span>' +
+            '<span class="micro-txt"><strong class="num-tab">' + (idx + 1) + '.</strong> ' + esc(st) + '</span>' +
+          '</button>';
+        }).join('');
+
+        return '<div class="micro-panel">' +
+          '<div class="micro-head">' +
+            '<span class="aa-label" style="margin:0;">' + esc(spec.heading) + '</span>' +
+            '<span style="display:inline-flex;align-items:center;gap:8px;">' +
+              '<span class="num-tab" style="font-size:12px;font-weight:700;color:var(--ink-muted);">' + doneCnt + ' / ' + spec.steps.length + '</span>' +
+              (doneCnt > 0 ? '<button type="button" class="timer-mini-btn" id="bs-micro-reset-btn" style="height:22px;padding:0 7px;font-size:11px;">초기화</button>' : '') +
+            '</span>' +
+          '</div>' +
+          '<div class="micro-list">' + rowsHtml + '</div>' +
+        '</div>';
+      }
+
+      function renderPlanActualComparison(w, todayMmDd) {
+        var el = document.getElementById('plan-actual-strip');
+        if (!el || !w) return;
+        var blocks = w.blocks || [];
+        var smap = w.scheduleMap || {};
+
+        var cats = {
+          hand: { key: 'hand', label: '손노동 (뜨개·필사·촬영)', plan: 0, act: 0, unplan: 0 },
+          mind: { key: 'mind', label: '사유 · 집필 · 독해', plan: 0, act: 0, unplan: 0 },
+          fit:  { key: 'fit',  label: '체력 · 무손목 운동', plan: 0, act: 0, unplan: 0 }
+        };
+
+        var dayStats = {};
+        DAYS.forEach(function (d) { dayStats[d] = { plan: 0, act: 0, handOver: false }; });
+
+        blocks.forEach(function (b) {
+          if (b.kind === 'work' || b.kind === 'buffer') return;
+          var ck = cats[b.kind] ? b.kind : 'mind';
+          var effDay = getEffectiveDay(b);
+          var actH = getBlockActualHours(b);
+          if (b.isUnplanned) {
+            cats[ck].unplan += actH;
+            cats[ck].act += actH;
+            if (dayStats[effDay]) {
+              dayStats[effDay].act += actH;
+              if (ck === 'hand') dayStats[effDay].handOver = true;
+            }
+          } else {
+            if (!b.isDeferred) {
+              cats[ck].plan += b.hours;
+              if (dayStats[effDay]) dayStats[effDay].plan += b.hours;
+            }
+            cats[ck].act += actH;
+            if (dayStats[effDay]) {
+              dayStats[effDay].act += actH;
+              if (ck === 'hand' && actH > b.hours + 0.15) dayStats[effDay].handOver = true;
+            }
+          }
+        });
+
+        var activeCats = [cats.hand, cats.mind];
+        if (cats.fit.plan > 0 || cats.fit.act > 0) activeCats.push(cats.fit);
+
+        var maxCatH = 1;
+        activeCats.forEach(function (c) {
+          maxCatH = Math.max(maxCatH, c.plan, c.act);
+        });
+
+        var catRowsHtml = activeCats.map(function (c) {
+          var pVal = +c.plan.toFixed(1);
+          var aVal = +c.act.toFixed(1);
+          var diff = +(aVal - pVal).toFixed(1);
+          var pPct = Math.min(100, Math.round((pVal / maxCatH) * 100));
+          var aPct = Math.min(100, Math.round((aVal / maxCatH) * 100));
+          var isHandOver = c.key === 'hand' && diff > 0.2;
+          var deltaHtml = '';
+          if (aVal > 0 || c.unplan > 0) {
+            if (diff > 0.05) {
+              deltaHtml = '<span class="pa-delta' + (isHandOver ? ' over' : '') + '">+' + diff.toFixed(1) + 'h' + (c.unplan > 0 ? ' (계획외 ' + c.unplan.toFixed(1) + 'h)' : '') + '</span>';
+            } else if (w.weekKind === 'past' && diff < -0.05) {
+              deltaHtml = '<span class="pa-delta">' + diff.toFixed(1) + 'h</span>';
+            }
+          }
+          return '<div class="pa-cat-row">' +
+            '<div class="pa-cat-meta">' +
+              '<span class="pa-cat-name">' + esc(c.label) + '</span>' +
+              '<span class="pa-cat-nums num-tab">실제 <strong>' + aVal.toFixed(1) + 'h</strong> / 계획 ' + pVal.toFixed(1) + 'h' + deltaHtml + '</span>' +
+            '</div>' +
+            '<div class="pa-dual-bars">' +
+              '<div class="pa-bar-line plan-line" title="계획 ' + pVal.toFixed(1) + 'h"><div class="pa-bar-fill plan" style="width:' + pPct + '%"></div></div>' +
+              '<div class="pa-bar-line" title="실제 ' + aVal.toFixed(1) + 'h"><div class="pa-bar-fill ' + (isHandOver ? 'over' : c.key) + '" style="width:' + aPct + '%"></div></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var maxDayH = 2.0;
+        DAYS.forEach(function (d) {
+          maxDayH = Math.max(maxDayH, dayStats[d].plan, dayStats[d].act);
+        });
+
+        var fmtCompactH = function (n) {
+          var v = Math.round(n * 10) / 10;
+          return v === Math.floor(v) ? String(v) : v.toFixed(1);
+        };
+
+        var daysHtml = DAYS.map(function (d) {
+          var st = dayStats[d];
+          var isT = w.weekKind === 'current' && smap[d] && smap[d].date === todayMmDd;
+          var pH = Math.round((st.plan / maxDayH) * 38);
+          var aH = Math.round((st.act / maxDayH) * 38);
+          var isOverDay = st.act > st.plan + 0.2 && st.handOver;
+          return '<div class="pa-day-cell' + (isT ? ' is-today' : '') + '">' +
+            '<div class="pa-day-well" title="' + d + '요일: 계획 ' + st.plan.toFixed(1) + 'h / 실제 ' + st.act.toFixed(1) + 'h">' +
+              '<div class="pa-vbar plan' + (st.plan <= 0 ? ' zero' : '') + '" style="height:' + Math.max(st.plan > 0 ? 3 : 0, pH) + 'px"></div>' +
+              '<div class="pa-vbar ' + (isOverDay ? 'over' : 'act') + (st.act <= 0 ? ' zero' : '') + '" style="height:' + Math.max(st.act > 0 ? 3 : 0, aH) + 'px"></div>' +
+            '</div>' +
+            '<span class="pa-day-lbl">' + d + '</span>' +
+            '<span class="pa-day-hrs num-tab' + (isOverDay ? ' over' : '') + '">' + fmtCompactH(st.act) + '/' + fmtCompactH(st.plan) + '</span>' +
+          '</div>';
+        }).join('');
+
+        el.innerHTML =
+          '<div>' +
+            '<div class="pa-head">' +
+              '<span class="pa-title">계획 vs 실제 투입 (실측 · 계획외 포함)</span>' +
+              '<span class="pa-legend-mini"><span><i class="pa-dot plan"></i>계획</span><span><i class="pa-dot act"></i>실제</span></span>' +
+            '</div>' +
+            '<div class="pa-cat-list">' + catRowsHtml + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="pa-head">' +
+              '<span class="pa-title">요일별 실제 / 계획 (h)</span>' +
+              '<span>개인 블럭 기준</span>' +
+            '</div>' +
+            '<div class="pa-days-grid">' + daysHtml + '</div>' +
+          '</div>';
+      }
+
+      function renderPresetDrawer(w, todayDay) {
+        var el = document.getElementById('preset-drawer');
+        if (!el || !w) return;
+        el.style.display = state.showPresets ? 'grid' : 'none';
+
+        var recDays = DAYS.filter(function (d) { return isDayRecovery(w.fullCode, d); });
+        var targetDay = todayDay || '월';
+        var isTargetRec = isDayRecovery(w.fullCode, targetDay);
+
+        var dayBtnsHtml = DAYS.map(function (d) {
+          var on = isDayRecovery(w.fullCode, d);
+          return '<button type="button" class="preset-day-btn' + (on ? ' active' : '') + '" data-toggle-recovery-day="' + esc(d) + '" title="' + d + '요일 비상 회복일 전환">' + d + '</button>';
+        }).join('');
+
+        el.innerHTML =
+          '<div class="preset-card">' +
+            '<div>' +
+              '<div class="preset-card-head">' +
+                '<span class="preset-card-title">1. 평일 휴무일 표준</span>' +
+                '<span class="meta-chip fit num-tab">가용 4.5~5.25h</span>' +
+              '</div>' +
+              '<ul class="preset-slots" style="margin-top:8px;">' +
+                '<li><span class="preset-slot-tag">오전·낮</span><span>집 맨몸 하체 10m + 동네 빠른 걷기 25m</span></li>' +
+                '<li><span class="preset-slot-tag">오후 1부</span><span>핵심 집필 확정 또는 무통증 실물 필사 (1.5h)</span></li>' +
+                '<li><span class="preset-slot-tag">오후 2부</span><span>초고 집필 또는 교양 독해·논의 (1.0~1.5h)</span></li>' +
+                '<li><span class="preset-slot-tag">저녁</span><span>2기 슬롯 정독·구상 · 바늘/만년필 중 1종만 허용</span></li>' +
+              '</ul>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:var(--ink-muted);">적용 요일 예: W52 월(12/21) · 금(12/25) · 1월 알바 종료 후 평일</div>' +
+          '</div>' +
+          '<div class="preset-card">' +
+            '<div>' +
+              '<div class="preset-card-head">' +
+                '<span class="preset-card-title">2. 출근일 표준 (저녁 2블럭)</span>' +
+                '<span class="meta-chip accent num-tab">저녁 3.0~3.5h</span>' +
+              '</div>' +
+              '<ul class="preset-slots" style="margin-top:8px;">' +
+                '<li><span class="preset-slot-tag">주간</span><span>10:00~16:30 근무 완결 (출퇴근 보행 확보)</span></li>' +
+                '<li><span class="preset-slot-tag">저녁 1부</span><span>18:00 손노동 45m×2 분할 (일 1.5~2.0h 상한)</span></li>' +
+                '<li><span class="preset-slot-tag">저녁 2부</span><span>20:15 무손목 거치 팔마 이북 · 영화 · 비평 논의</span></li>' +
+              '</ul>' +
+            '</div>' +
+            '<div style="font-size:11.5px;color:var(--ink-muted);">17:10 귀가 후 빈 시간 방황·뜨개 폭주 원천 차단용</div>' +
+          '</div>' +
+          '<div class="preset-card' + (recDays.length ? ' recovery-active' : '') + '">' +
+            '<div>' +
+              '<div class="preset-card-head">' +
+                '<span class="preset-card-title">3. 손목 · 컨디션 비상 회복일</span>' +
+                '<span class="meta-chip ok num-tab">바늘·펜 0분</span>' +
+              '</div>' +
+              '<ul class="preset-slots" style="margin-top:8px;">' +
+                '<li><span class="preset-slot-tag">전 시간</span><span>뜨개 바늘 · 만년필 0분 전면 봉인 (죄책감 해제)</span></li>' +
+                '<li><span class="preset-slot-tag">낮·오후</span><span>온찜질 휴식 + 거치해 둔 팔마 이북 / 음성 초안</span></li>' +
+                '<li><span class="preset-slot-tag">저녁</span><span>영화 감상 또는 조기 취침 (손노동은 자동 보류)</span></li>' +
+              '</ul>' +
+              '<div class="aa-label" style="margin:10px 0 4px;">이 기기에서 회복일로 전환할 요일 선택</div>' +
+              '<div class="preset-day-toggles">' + dayBtnsHtml + '</div>' +
+            '</div>' +
+            '<div class="preset-actions">' +
+              '<button type="button" class="timer-mini-btn primary" data-toggle-recovery-day="' + esc(targetDay) + '" style="flex:1;height:30px;font-size:12px;">' + (isTargetRec ? (targetDay + '요일 회복일 해제') : (targetDay + '요일 회복일 전환')) + '</button>' +
+              (recDays.length ? '<button type="button" class="timer-mini-btn" id="copy-recovery-msg-btn" style="height:30px;font-size:12px;">채팅 보고 복사</button>' : '') +
+            '</div>' +
+          '</div>';
       }
 
       function isTimerRunning(blockId) {
@@ -6252,7 +7059,7 @@
         }
 
         // 3. Compute 3 Visual Gauges (Honest Baseline Adherence %, Active Personal Capacity, Physical Wrist Load)
-        var handH = 0, mindH = 0, bufH = 0, fixedWorkH = 0, unplannedHandH = 0;
+        var handH = 0, mindH = 0, fitH = 0, bufH = 0, fixedWorkH = 0, unplannedHandH = 0;
         var doneCount = 0, workCount = 0, personalDoneCount = 0, personalCount = 0;
         var deferredCount = 0, unplannedCount = 0;
         var donePersonalH = 0;
@@ -6272,6 +7079,10 @@
             if (!b.isDeferred) mindH += b.hours;
             workCount++; personalCount++;
             if (d) { doneCount++; personalDoneCount++; donePersonalH += b.hours; }
+          } else if (b.kind === 'fit') {
+            if (!b.isDeferred) fitH += b.hours;
+            workCount++; personalCount++;
+            if (d) { doneCount++; personalDoneCount++; donePersonalH += b.hours; }
           } else if (b.kind === 'work') {
             if (!b.isDeferred) fixedWorkH += b.hours;
             workCount++;
@@ -6282,7 +7093,7 @@
         });
 
         var totalPhysicalHandH = +(handH + unplannedHandH).toFixed(1);
-        var plannedWorkH = +(handH + mindH).toFixed(1);
+        var plannedWorkH = +(handH + mindH + fitH).toFixed(1);
         var totalCap = w.totalHours || +(plannedWorkH + bufH).toFixed(1);
         var effCap = w.effectiveCap || +(totalCap * 0.8).toFixed(1);
         var loadPct = effCap > 0 ? Math.round((plannedWorkH / effCap) * 100) : 0;
@@ -6294,9 +7105,11 @@
         var doneCapFill = effCap > 0 ? Math.min(100, Math.round((donePersonalH / effCap) * 100)) : 0;
         var remCapFill = effCap > 0 ? Math.max(0, Math.min(100 - doneCapFill, Math.round(((plannedWorkH - donePersonalH) / effCap) * 100))) : 0;
 
-        var workSum = Math.max(totalPhysicalHandH + mindH, 0.1);
-        var handPct = (totalPhysicalHandH + mindH) > 0 ? Math.round((totalPhysicalHandH / workSum) * 100) : 0;
-        var mindPct = (totalPhysicalHandH + mindH) > 0 ? Math.round((mindH / workSum) * 100) : 0;
+        var activeWorkTotal = totalPhysicalHandH + mindH + fitH;
+        var workSum = Math.max(activeWorkTotal, 0.1);
+        var handPct = activeWorkTotal > 0 ? Math.round((totalPhysicalHandH / workSum) * 100) : 0;
+        var mindPct = activeWorkTotal > 0 ? Math.round((mindH / workSum) * 100) : 0;
+        var fitPct  = activeWorkTotal > 0 ? Math.round((fitH / workSum) * 100) : 0;
         var wristCapH = +(Math.min(12.5, Math.max(effCap * 0.52, 7.0))).toFixed(1);
         var wristBarPct = Math.min(100, Math.round((totalPhysicalHandH / Math.max(wristCapH, 0.1)) * 100));
         var isWristOver = handPct >= 75 || totalPhysicalHandH > 12.5;
@@ -6363,19 +7176,22 @@
             '<div class="kpi-sub num-tab"><span>' + esc(wristLeftNote) + '</span><span>' + (isWristOver ? '손목 과부하 주의' : '일일 쿼터 안정') + '</span></div>' +
           '</div>';
 
-        var barTotal = Math.max(totalCap, totalPhysicalHandH + mindH + bufH, 0.1);
+        var barTotal = Math.max(totalCap, totalPhysicalHandH + mindH + fitH + bufH, 0.1);
         var handW = ((totalPhysicalHandH / barTotal) * 100).toFixed(1);
         var mindW = ((mindH / barTotal) * 100).toFixed(1);
+        var fitW  = ((fitH / barTotal) * 100).toFixed(1);
         var bufW  = ((bufH / barTotal) * 100).toFixed(1);
         document.getElementById('balance-bar').innerHTML =
           '<div class="bal-seg-hand" style="width:' + handW + '%"></div>' +
           '<div class="bal-seg-mind" style="width:' + mindW + '%"></div>' +
+          (fitH > 0 ? '<div class="bal-seg-fit" style="width:' + fitW + '%"></div>' : '') +
           '<div class="bal-seg-buf" style="width:' + bufW + '%"></div>';
 
         document.getElementById('balance-legend').innerHTML =
           '<div class="legend-items">' +
             '<span class="legend-item"><span class="legend-swatch hand"></span>손노동 <strong class="num-tab">' + totalPhysicalHandH.toFixed(1) + 'h (' + handPct + '%)</strong></span>' +
             '<span class="legend-item"><span class="legend-swatch mind"></span>사유·집필 <strong class="num-tab">' + mindH.toFixed(1) + 'h (' + mindPct + '%)</strong></span>' +
+            (fitH > 0 ? '<span class="legend-item"><span class="legend-swatch fit"></span>체력·운동 <strong class="num-tab">' + fitH.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1') + 'h (' + fitPct + '%)</strong></span>' : '') +
             '<span class="legend-item"><span class="legend-swatch buf"></span>예비 버퍼 <strong class="num-tab">' + bufH.toFixed(1) + 'h</strong></span>' +
           '</div>' +
           '<span class="num-tab">' + (fixedWorkH > 0 ? '고정 출근 ' + fixedWorkH.toFixed(1) + 'h 별도 분리' : '전일 개인 일정') + '</span>';
@@ -6398,6 +7214,24 @@
 
         var todayMmDd = getTodayMmDd();
         var smap = w.scheduleMap || {};
+        var todayDay = DAYS.find(function (d) { return smap[d] && smap[d].date === todayMmDd; }) || '';
+        if (!todayDay) {
+          try {
+            var wdMap = { Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토', Sun: '일' };
+            var kstWd = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', weekday: 'short' }).format(new Date());
+            todayDay = wdMap[kstWd] || '월';
+          } catch (e) { todayDay = '월'; }
+        }
+
+        renderPlanActualComparison(w, todayMmDd);
+        renderPresetDrawer(w, todayDay);
+
+        var recDaysCnt = DAYS.filter(function (d) { return isDayRecovery(w.fullCode, d); }).length;
+        var presetsBtn = document.getElementById('toggle-presets-btn');
+        if (presetsBtn) {
+          presetsBtn.textContent = recDaysCnt > 0 ? ('하루 프리셋 · 회복일 ' + recDaysCnt + '일') : '하루 프리셋 3종';
+          presetsBtn.classList.toggle('active', state.showPresets || recDaysCnt > 0);
+        }
 
         // Mobile Day Switcher (highlights Today)
         var dayOpts = ['ALL'].concat(DAYS);
@@ -6410,11 +7244,16 @@
 
         // 7-Day Grid with Date + Schedule Anchor + Mini Progress Bar (Flush Horizontal Rows)
         var hasAnySched = DAYS.some(function (d) { return smap[d] && (smap[d].type || smap[d].summary); });
-        var SHORT_KIND = { hand: '손노동', mind: '사유', work: '출근', buffer: '버퍼' };
+        var SHORT_KIND = { hand: '손노동', mind: '사유', fit: '운동', work: '출근', buffer: '버퍼' };
+        var fmtDayH = function (v) {
+          var r = Math.round(v * 10) / 10;
+          return r === Math.floor(r) ? String(r) : r.toFixed(1);
+        };
 
         var gridHtml = DAYS.map(function (day) {
           var sched = smap[day] || { date: '', type: '', kind: 'free', timeRange: '', summary: '' };
           var isToday = w.weekKind === 'current' && sched.date === todayMmDd;
+          var isRecDay = isDayRecovery(w.fullCode, day);
 
           var allDayBlocks = blocks.filter(function (b) { return getEffectiveDay(b) === day; });
           var plannedDayBlocks = allDayBlocks.filter(function (b) { return !b.isUnplanned; });
@@ -6429,7 +7268,8 @@
             return (SLOT_ORDER[a.slot] || 9) - (SLOT_ORDER[b.slot] || 9);
           });
 
-          var personalDayH = dayBlocks.filter(function (b) { return b.kind !== 'work' && !b.isDeferred; }).reduce(function (acc, b) { return acc + b.hours; }, 0);
+          var personalDayH = dayBlocks.filter(function (b) { return b.kind !== 'work' && !b.isDeferred && !b.isUnplanned; }).reduce(function (acc, b) { return acc + b.hours; }, 0);
+          var actualDayH = dayBlocks.filter(function (b) { return b.kind !== 'work' && b.kind !== 'buffer'; }).reduce(function (acc, b) { return acc + getBlockActualHours(b); }, 0);
           var isWeekend = day === '토' || day === '일';
           var hiddenCls = (state.selectedDay !== 'ALL' && state.selectedDay !== day) ? ' hidden-day' : '';
 
@@ -6442,22 +7282,28 @@
               '<span class="day-sched-sub">' + esc(subLine) + '</span>' +
             '</div>';
           }
+          var recBannerHtml = isRecDay
+            ? '<div class="recovery-day-banner"><strong>회복일 전환</strong> · 바늘·펜 0분 (거치 독서·온찜질)</div>'
+            : '';
 
           var cardsHtml = dayBlocks.length ? dayBlocks.map(function (b) {
             var isDone = !b.isUnplanned && !b.isDeferred && isBlockDone(b);
             var isMoved = !!(state.blockState.movedDay && state.blockState.movedDay[b.id] && state.blockState.movedDay[b.id] !== b.day);
+            var isRecPaused = isRecDay && b.kind === 'hand' && !isDone && !b.isDeferred && !b.isUnplanned;
             var stRaw = String(b.status || '').replace(/^\d{1,2}\/\d{1,2}\s+/, '');
             var statusTag = (stRaw && stRaw !== '대기' && stRaw !== '예정' && !b.mdDone)
               ? '<span class="block-moved-dot num-tab">' + esc(stRaw) + '</span>'
-              : (isMoved ? '<span class="block-moved-dot">이동됨</span>' : '');
+              : (isRecPaused
+                  ? '<span class="block-moved-dot">회복일 보류</span>'
+                  : (isMoved ? '<span class="block-moved-dot">이동됨</span>' : ''));
             var humanBadge = b.project === 'BUFFER' ? '예비 버퍼' : projLabel(b.project);
             var shortK = SHORT_KIND[b.kind] || b.kindLabel;
-            var stateCls = (isDone ? ' is-done' : '') + (b.isDeferred ? ' is-deferred' : '') + (b.isUnplanned ? ' is-unplanned' : '');
+            var stateCls = (isDone ? ' is-done' : '') + (b.isDeferred ? ' is-deferred' : '') + (b.isUnplanned ? ' is-unplanned' : '') + (isRecPaused ? ' is-recovery-paused' : '');
             var chkHtml = b.isUnplanned
               ? '<span class="block-slot num-tab">별도</span>'
               : ('<button type="button" class="block-check" data-toggle-done="' + esc(b.id) + '" aria-label="완료 표시">' + (isDone ? '✓' : (b.isDeferred ? '−' : '')) + '</button>');
             var timerHtml = '';
-            if ((b.kind === 'hand' || b.kind === 'mind') && w.weekKind !== 'past') {
+            if ((b.kind === 'hand' || b.kind === 'mind' || b.kind === 'fit') && w.weekKind !== 'past' && !isRecPaused) {
               var elSec = getBlockElapsedSec(b.id);
               var runningNow = isTimerRunning(b.id);
               var tCls = 'block-timer-pill num-tab' + (runningNow ? ' is-running' : (elSec > 0 ? ' has-time' : ''));
@@ -6481,7 +7327,11 @@
             '</div>';
           }).join('') : '<div class="day-empty">' + (state.hideFixedWork && allDayBlocks.length ? '개인 블럭 없음' : '배정 없음') + '</div>';
 
-          return '<div class="day-col' + (isWeekend ? ' is-weekend' : '') + (isToday ? ' is-today' : '') + hiddenCls + '">' +
+          var dayHoursText = actualDayH > 0
+            ? ('실 ' + fmtDayH(actualDayH) + '/' + fmtDayH(personalDayH) + 'h')
+            : (personalDayH > 0 ? (personalDayH.toFixed(1) + 'h') : (allDayBlocks.length ? (dayDoneCnt + '/' + allDayBlocks.length) : '—'));
+
+          return '<div class="day-col' + (isWeekend ? ' is-weekend' : '') + (isToday ? ' is-today' : '') + (isRecDay ? ' is-recovery' : '') + hiddenCls + '">' +
             '<div class="day-col-head-wrap">' +
               '<div class="day-col-head">' +
                 '<span class="day-title-grp">' +
@@ -6489,10 +7339,11 @@
                   (sched.date ? '<span class="day-date num-tab">' + esc(sched.date) + '</span>' : '') +
                   (isToday ? '<span class="today-badge">오늘</span>' : '') +
                 '</span>' +
-                '<span class="day-hours num-tab">' + (personalDayH > 0 ? personalDayH.toFixed(1) + 'h' : (allDayBlocks.length ? dayDoneCnt + '/' + allDayBlocks.length : '—')) + '</span>' +
+                '<span class="day-hours num-tab">' + esc(dayHoursText) + '</span>' +
               '</div>' +
               '<div class="prog-track thin"><div class="prog-fill ok" style="width:' + dayPct + '%"></div></div>' +
               schedHtml +
+              recBannerHtml +
             '</div>' +
             cardsHtml +
           '</div>';
@@ -7153,8 +8004,8 @@
         var daySched = (activeWk.scheduleMap && activeWk.scheduleMap[effDay]) || null;
 
         document.getElementById('bs-chips').innerHTML =
-          '<span class="meta-chip ' + (b.kind === 'hand' ? 'hand' : (b.kind === 'buffer' ? 'ok' : 'mind')) + '">' + esc(b.kindLabel) + '</span>' +
-          '<span class="meta-chip num-tab">' + esc(effDay) + (daySched && daySched.date ? ' ' + esc(daySched.date) : '') + ' · ' + esc(b.slot) + ' · ' + b.hours.toFixed(1) + ' h</span>' +
+          '<span class="meta-chip ' + (b.kind === 'hand' ? 'hand' : (b.kind === 'fit' ? 'fit' : (b.kind === 'buffer' ? 'ok' : 'mind'))) + '">' + esc(b.kindLabel) + '</span>' +
+          '<span class="meta-chip num-tab">' + esc(effDay) + (daySched && daySched.date ? ' ' + esc(daySched.date) : '') + ' · ' + esc(b.slot) + ' · ' + b.hours.toFixed(2).replace(/\.00$/, '.0').replace(/(\.\d)0$/, '$1') + ' h</span>' +
           (proj ? '<span class="meta-chip">' + esc(proj.shortName) + '</span>' : '') +
           (b.mdDone ? '<span class="meta-chip ok">총괄방 완료 확정</span>' : '');
 
@@ -7164,9 +8015,14 @@
           (daySched && daySched.summary ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">요일 일정: ' + esc(daySched.type) + (daySched.timeRange ? ' (' + esc(daySched.timeRange) + ')' : '') + ' — ' + esc(daySched.summary) + '</div>' : '') +
           (proj ? '<div style="margin-top:6px;font-size:13px;color:var(--ink-muted);">트랙: ' + esc(proj.name) + (proj.repo ? ' (<code>' + esc(proj.repo) + '</code>)' : ' (내부 보조 트랙)') + '</div>' : '');
 
+        var microWrap = document.getElementById('bs-micro-wrap');
+        if (microWrap) {
+          microWrap.innerHTML = renderMicroChecklistHtml(b);
+        }
+
         var timerWrap = document.getElementById('bs-timer-wrap');
         if (timerWrap) {
-          if ((b.kind === 'hand' || b.kind === 'mind') && activeWk.weekKind !== 'past') {
+          if ((b.kind === 'hand' || b.kind === 'mind' || b.kind === 'fit') && activeWk.weekKind !== 'past') {
             var curSec = getBlockElapsedSec(b.id);
             var running = isTimerRunning(b.id);
             var curMin = Math.round(curSec / 60);
@@ -7611,6 +8467,77 @@
         if (target.closest('#toggle-work-blocks-btn')) {
           state.hideFixedWork = !state.hideFixedWork;
           renderWeekly();
+          return;
+        }
+
+        // Toggle 3-Situation Day Template Presets Drawer
+        if (target.closest('#toggle-presets-btn')) {
+          state.showPresets = !state.showPresets;
+          renderWeekly();
+          return;
+        }
+
+        // 1-Tap Recovery Day Switcher (per-day or Today quick toggle)
+        var recDayBtn = target.closest('[data-toggle-recovery-day]');
+        if (recDayBtn) {
+          var rDay = recDayBtn.getAttribute('data-toggle-recovery-day');
+          var curW = getActiveWeek();
+          if (curW && rDay) {
+            var nowOn = toggleDayRecovery(curW.fullCode, rDay);
+            renderWeekly();
+            showToast(nowOn ? (rDay + '요일 비상 회복일 전환됨 (바늘·만년필 0분)') : (rDay + '요일 회복일 모드를 해제했습니다'));
+          }
+          return;
+        }
+
+        // Copy Recovery Day chat report message
+        if (target.closest('#copy-recovery-msg-btn')) {
+          var rw = getActiveWeek();
+          var rDays = rw ? DAYS.filter(function (d) { return isDayRecovery(rw.fullCode, d); }) : [];
+          if (!rw || !rDays.length) {
+            showToast('먼저 회복일로 전환할 요일을 선택해 주세요');
+            return;
+          }
+          var recMsg = '[비상 회복일 전환 · ' + rw.fullCode + '] ' + rDays.join('·') + '요일은 손목/컨디션 보호를 위해 바늘·만년필 0분 비상 회복일 프리셋으로 전환할게. 해당 요일 손노동 블럭 이월·대체 조정해줘.';
+          copyTextToClipboard(recMsg, '회복일 전환 보고 문구를 복사했습니다 (채팅방에 붙여넣기)', '클립보드 복사가 차단되었습니다');
+          return;
+        }
+
+        // Toggle Micro-Checklist Step inside Block Inspector Sheet
+        var microBtn = target.closest('[data-toggle-micro]');
+        if (microBtn) {
+          ensureTimerFields();
+          var mKey = microBtn.getAttribute('data-toggle-micro');
+          if (mKey) {
+            if (state.blockState.microDone[mKey]) {
+              delete state.blockState.microDone[mKey];
+            } else {
+              state.blockState.microDone[mKey] = true;
+            }
+            saveJSON(LS_STATE, state.blockState);
+            if (state.inspectBlockId) {
+              var activeW = getActiveWeek();
+              var curB = activeW && activeW.blocks.find(function (x) { return x.id === state.inspectBlockId; });
+              var mw = document.getElementById('bs-micro-wrap');
+              if (mw && curB) mw.innerHTML = renderMicroChecklistHtml(curB);
+            }
+          }
+          return;
+        }
+
+        // Reset Micro-Checklist Steps for Current Block
+        if (target.closest('#bs-micro-reset-btn') && state.inspectBlockId) {
+          ensureTimerFields();
+          var prefix = state.inspectBlockId + ':';
+          Object.keys(state.blockState.microDone).forEach(function (k) {
+            if (k.indexOf(prefix) === 0) delete state.blockState.microDone[k];
+          });
+          saveJSON(LS_STATE, state.blockState);
+          var activeW2 = getActiveWeek();
+          var curB2 = activeW2 && activeW2.blocks.find(function (x) { return x.id === state.inspectBlockId; });
+          var mw2 = document.getElementById('bs-micro-wrap');
+          if (mw2 && curB2) mw2.innerHTML = renderMicroChecklistHtml(curB2);
+          showToast('마이크로 순서표 체크를 초기화했습니다');
           return;
         }
 
