@@ -4676,9 +4676,11 @@
         }
         var defBranch = (repoRec && repoRec.defaultBranch) || '';
 
+        var isGraphRepo = repo === 'paja-a/graphology';
+        var imgNoun = isGraphRepo ? '필체 도판' : '첨부 사진';
         var stage = imgEl.closest('.specimen-stage');
         var statusEl = stage ? stage.querySelector('.specimen-status') : null;
-        if (statusEl && getPat()) statusEl.textContent = '필체 도판 불러오는 중…';
+        if (statusEl && getPat()) statusEl.textContent = imgNoun + ' 불러오는 중…';
         imgEl.setAttribute('data-loading', '1');
         var resObj = await fetchPrivateImgBlobUrl(repo, ghPath, sha, defBranch);
         imgEl.removeAttribute('data-loading');
@@ -4690,8 +4692,8 @@
           if (stage) stage.classList.add('has-img');
         } else if (statusEl) {
           statusEl.textContent = getPat()
-            ? ('도판 로드 실패 (' + ((resObj && resObj.err) ? (resObj.err + ' · ') : '') + ghPath.split('/').pop() + ') — 탭하여 재시도')
-            : '우측 상단 실시간 동기화(마스터 토큰) 연결 시 원본 필체 도판이 표시됩니다';
+            ? (imgNoun + ' 로드 실패 (' + ((resObj && resObj.err) ? (resObj.err + ' · ') : '') + ghPath.split('/').pop() + ') — 탭하여 재시도')
+            : ('우측 상단 실시간 동기화(마스터 토큰) 연결 시 원본 ' + imgNoun + '이 표시됩니다');
         }
       }
 
@@ -4760,10 +4762,13 @@
         }
         var card = stageBtn.closest('.specimen-card');
         var capEl = card ? card.querySelector('.specimen-cap') : null;
+        var lbRepo = imgEl.getAttribute('data-gh-repo') || '';
+        var isGraphLb = lbRepo === 'paja-a/graphology';
         var ghPath = imgEl.getAttribute('data-gh-path') || '';
-        var fileBase = ghPath.split('/').pop() || '필체 예시 도판';
-        document.getElementById('lb-eyebrow').textContent = (ghPath.split('/')[1] || '필적학 도판') + ' · ' + fileBase;
-        document.getElementById('lb-title').textContent = imgEl.getAttribute('alt') || '필체 예시 도판';
+        var fileBase = ghPath.split('/').pop() || (isGraphLb ? '필체 예시 도판' : '도안 참고 사진');
+        var folderLbl = isGraphLb ? (ghPath.split('/')[1] || '필적학 도판') : '도안 참고 사진';
+        document.getElementById('lb-eyebrow').textContent = folderLbl + ' · ' + fileBase;
+        document.getElementById('lb-title').textContent = imgEl.getAttribute('alt') || (isGraphLb ? '필체 예시 도판' : '도안 참고 사진');
         var lbImg = document.getElementById('lb-img');
         lbImg.src = imgEl.src;
         lbImg.alt = imgEl.getAttribute('alt') || '';
