@@ -7907,8 +7907,19 @@
         var weeks = buildWeeksTimeline(files);
         var weekByKey = {};
         weeks.forEach(function (w) { weekByKey[w.key] = w; });
-        var currentWeek = weekByKey['weekly-plan.md'] || weeks[0] || parseWeeklyPlan('', 'weekly-plan.md', 'current');
-        if (!weekByKey[state.activeWeekKey]) {
+        var todayMmDdNow = getTodayMmDd();
+        function weekHasDate(wk, md) {
+          return !!(wk && wk.scheduleMap && DAYS.some(function (d) {
+            return wk.scheduleMap[d] && wk.scheduleMap[d].date === md;
+          }));
+        }
+        var baseCurrent = weekByKey['weekly-plan.md'] || weeks[0] || parseWeeklyPlan('', 'weekly-plan.md', 'current');
+        var dateMatchedWeek = weekHasDate(baseCurrent, todayMmDdNow)
+          ? baseCurrent
+          : (weeks.find(function (w) { return weekHasDate(w, todayMmDdNow); }) || baseCurrent);
+        var prevDefaultKey = state.parsed && state.parsed.weekly ? state.parsed.weekly.key : '';
+        var currentWeek = dateMatchedWeek;
+        if (!weekByKey[state.activeWeekKey] || state.activeWeekKey === prevDefaultKey || state.activeWeekKey === 'weekly-plan.md') {
           state.activeWeekKey = currentWeek.key;
         }
 
@@ -8742,18 +8753,19 @@
         if (!cw) return;
         var nw = getNextUpcomingWeek(cw);
         var kst = getKstNowParts();
+        var smap = cw.scheduleMap || {};
+        var weekHasRealToday = DAYS.some(function (d) { return smap[d] && smap[d].date === kst.mmDd; });
         var realToday = resolveRealTodayDay(cw, kst);
-        if (!state.todayFocusDay || DAYS.indexOf(state.todayFocusDay) < 0) {
+        if (!state.todayUserPinned || !state.todayFocusDay || DAYS.indexOf(state.todayFocusDay) < 0) {
           state.todayFocusDay = realToday;
         }
         var focusDay = state.todayFocusDay;
-        var isRealToday = focusDay === realToday;
-        var smap = cw.scheduleMap || {};
-        var fSched = smap[focusDay] || { date: kst.mmDd, type: '일정', timeRange: '', summary: '', note: '' };
+        var isRealToday = weekHasRealToday && (focusDay === realToday);
+        var fSched = smap[focusDay] || { date: weekHasRealToday ? kst.mmDd : '', type: '일정', timeRange: '', summary: '', note: '' };
 
         // 1. Today Header
-        document.getElementById('today-eyebrow').textContent = (isRealToday ? 'Today Focus · ' : 'Day Preview · ') + cw.fullCode;
-        document.getElementById('today-h1').textContent = formatKoreanFullDate(fSched.date || kst.mmDd, focusDay) + (isRealToday ? '' : ' 미리보기');
+        document.getElementById('today-eyebrow').textContent = (isRealToday ? 'Today Focus · ' : (weekHasRealToday ? 'Day Preview · ' : 'Syncing Latest Week · ')) + cw.fullCode;
+        document.getElementById('today-h1').textContent = formatKoreanFullDate(fSched.date || kst.mmDd, focusDay) + (isRealToday ? '' : (weekHasRealToday ? ' 미리보기' : ' (이전 주차 캐시)'));
         var subParts = [];
         if (fSched.type) subParts.push(fSched.type + (fSched.timeRange ? ' (' + fSched.timeRange + ')' : ''));
         if (fSched.note) subParts.push(replaceProjectCodes(fSched.note));
@@ -8765,16 +8777,23 @@
         var personalCol0 = col0Items.filter(function (x) { return x.block.kind !== 'work'; });
         var doneCol0 = personalCol0.filter(function (x) { return isBlockDone(x.block); }).length;
 
+        var rightActionHtml = '';
+        if (!weekHasRealToday) {
+          rightActionHtml = '<button type="button" class="sync-mini-btn primary num-tab" data-action="force-refresh-sync">오늘(' + esc(kst.mmDd) + ') 최신 보드 불러오기 ↻</button>';
+        } else if (!isRealToday) {
+          rightActionHtml = '<button type="button" class="btn-secondary" data-today-focus-day="' + esc(realToday) + '" data-reset-pin="1" style="height:30px;padding:0 10px;font-size:12px;">오늘(' + esc(realToday) + ')로 복귀</button>';
+        }
+
         document.getElementById('today-header-right').innerHTML =
           '<span class="meta-chip ' + (personalCol0.length > 0 && doneCol0 === personalCol0.length ? 'ok' : 'accent') + ' num-tab">' +
             (isRealToday ? '오늘 ' : (focusDay + '요일 ')) + doneCol0 + ' / ' + personalCol0.length + ' 완료' +
           '</span>' +
-          (!isRealToday ? '<button type="button" class="btn-secondary" data-today-focus-day="' + esc(realToday) + '" style="height:30px;padding:0 10px;font-size:12px;">오늘(' + esc(realToday) + ')로 복귀</button>' : '');
+          rightActionHtml;
 
         // 2. 7-Day Focus Selector Strip
         document.getElementById('today-day-strip').innerHTML = DAYS.map(function (d) {
           var ds = smap[d] || {};
-          var isRT = d === realToday;
+          var isRT = weekHasRealToday && (d === realToday);
           var isAct = d === focusDay;
           var lbl = d + (ds.date ? (' ' + ds.date.replace(/^0/, '').replace(/\/0/, '/')) : '') + (isRT ? '·오늘' : '');
           return '<button type="button" class="today-day-btn num-tab' + (isAct ? ' active' : '') + (isRT ? ' is-real-today' : '') + '" data-today-focus-day="' + esc(d) + '">' + esc(lbl) + '</button>';
@@ -10301,7 +10320,7 @@
         return { ok: true, status: res.status, data: await res.json() };
       }
 
-      async function fetchMultiRepoFromGitHub(pat) {
+      async function fetchMultiRepoFromGitHub(pat, opts) {
         var jsonHeaders = { 'Accept': 'application/vnd.github+json' };
         var rawHeaders = { 'Accept': 'application/vnd.github.raw' };
         if (pat) {
@@ -10309,8 +10328,16 @@
           rawHeaders['Authorization'] = 'Bearer ' + pat.trim();
         }
 
-        // 1. Fetch control-tower repo tree (including archive/weekly and upcoming/weekly)
-        var treeUrl = 'https://api.github.com/repos/' + TOWER_OWNER + '/' + TOWER_REPO + '/git/trees/' + TOWER_BRANCH + '?recursive=1';
+        // 1. Resolve latest commit SHA of control-tower (bypasses Safari/CDN branch-ref cache) & fetch tree
+        var headResp = await ghFetchJson(
+          'https://api.github.com/repos/' + TOWER_OWNER + '/' + TOWER_REPO + '/commits?sha=' + encodeURIComponent(TOWER_BRANCH) + '&per_page=1&_t=' + Date.now(),
+          jsonHeaders
+        );
+        var towerTreeRef = (headResp.ok && Array.isArray(headResp.data) && headResp.data[0] && headResp.data[0].sha)
+          ? headResp.data[0].sha
+          : TOWER_BRANCH;
+
+        var treeUrl = 'https://api.github.com/repos/' + TOWER_OWNER + '/' + TOWER_REPO + '/git/trees/' + encodeURIComponent(towerTreeRef) + '?recursive=1&_t=' + Date.now();
         var treeResp = await ghFetchJson(treeUrl, jsonHeaders);
         if (!treeResp.ok) throw new Error('control-tower 응답 오류 (' + treeResp.status + ')');
 
@@ -10330,6 +10357,21 @@
           for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
           towerFiles[it.path] = new TextDecoder('utf-8').decode(arr);
         }));
+
+        // Instant Stage-1 Hydration: update Today & Weekly immediately (<0.4s) without waiting for 11 external repos
+        if (Object.keys(towerFiles).length > 0) {
+          var stage1Bundle = {
+            generatedAt: new Date().toISOString(),
+            source: 'github-live',
+            towerRepo: TOWER_OWNER + '/' + TOWER_REPO,
+            files: towerFiles,
+            repos: (state.bundle && state.bundle.repos) || {}
+          };
+          saveBundleCache(stage1Bundle);
+          if (opts && typeof opts.onTowerReady === 'function') {
+            try { opts.onTowerReady(stage1Bundle); } catch (e) {}
+          }
+        }
 
         // 2. Dynamically parse registry.md and fetch every registered Managed Repo!
         var reg = parseRegistry(towerFiles['registry.md'] || '');
@@ -10520,6 +10562,27 @@
         return bundle;
       }
 
+      async function triggerLiveRefresh(showFeedback) {
+        var pat = getPat();
+        if (!pat) {
+          openSyncSheet();
+          return;
+        }
+        var label = document.getElementById('sync-btn-label');
+        if (label) label.textContent = '갱신 중…';
+        if (showFeedback) showToast('최신 주간 보드 동기화 중…');
+        try {
+          var fresh = await fetchMultiRepoFromGitHub(pat, {
+            onTowerReady: function (stage1) { hydrate(stage1); }
+          });
+          hydrate(fresh);
+          if (showFeedback) showToast('최신 주간 보드 동기화 완료');
+        } catch (err) {
+          renderSyncIndicator();
+          if (showFeedback) showToast('동기화 오류: ' + err.message);
+        }
+      }
+
       async function bootDataSources() {
         applyPrefs();
         var hashToken = ingestHashPat();
@@ -10539,7 +10602,7 @@
           } catch (e) {}
           hydrate(cached);
           if (pat && navigator.onLine) {
-            fetchMultiRepoFromGitHub(pat).then(function (fresh) { hydrate(fresh); }).catch(function () {});
+            triggerLiveRefresh(false);
           }
           return;
         }
@@ -10566,7 +10629,13 @@
 
         if (pat) {
           try {
-            hydrate(await fetchMultiRepoFromGitHub(pat));
+            var initialFresh = await fetchMultiRepoFromGitHub(pat, {
+              onTowerReady: function (stage1) {
+                hydrate(stage1);
+                switchTab(state.activeTab || 'today', false);
+              }
+            });
+            hydrate(initialFresh);
             switchTab(state.activeTab || 'today', false);
             return;
           } catch (e) {}
@@ -10593,12 +10662,17 @@
           return;
         }
 
-        // Dual-Mode Sync Actions (GitHub PUT Write-Back or 1-Tap Chat Summary Copy)
+        // Dual-Mode Sync Actions (GitHub PUT Write-Back, Live Refresh, or 1-Tap Chat Summary Copy)
         var syncActBtn = target.closest('[data-action]');
         if (syncActBtn) {
           var act = syncActBtn.getAttribute('data-action');
           if (act === 'push-github') {
             saveChangesToGitHub();
+            return;
+          }
+          if (act === 'force-refresh-sync') {
+            state.todayUserPinned = false;
+            triggerLiveRefresh(true);
             return;
           }
           if (act === 'copy-sync-report') {
@@ -10616,6 +10690,7 @@
         var tfDayBtn = target.closest('[data-today-focus-day]');
         if (tfDayBtn) {
           state.todayFocusDay = tfDayBtn.getAttribute('data-today-focus-day') || '';
+          state.todayUserPinned = !tfDayBtn.hasAttribute('data-reset-pin');
           renderToday();
           return;
         }
