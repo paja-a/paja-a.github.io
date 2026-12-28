@@ -4633,6 +4633,610 @@
         text-align: center;
       }
     }
+
+    /* ============================================================
+       HUB ACTIVE / HOLD TIERS & UNIFIED TOP SWITCHER
+       ============================================================ */
+    .hub-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .hub-top-bar .hub-sub-switch {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hub-hold-details {
+      margin-top: 22px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      padding: 14px 16px;
+      box-shadow: none;
+    }
+    body[data-theme="eink"] .hub-hold-details {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .hub-hold-details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+    .hub-hold-details > summary::-webkit-details-marker { display: none; }
+    .hub-hold-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hub-hold-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .hub-hold-caret {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .hub-hold-details > summary .hub-hold-caret::after { content: '펼치기 ▾'; }
+    .hub-hold-details[open] > summary .hub-hold-caret::after { content: '접기 ▴'; }
+    .hub-hold-note {
+      margin: 8px 0 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .project-card.is-hold {
+      background: var(--bg);
+    }
+    body[data-theme="eink"] .project-card.is-hold {
+      background: #FFFFFF;
+    }
+
+    .ref-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ref-vault-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: none;
+    }
+    .ref-vault-card:hover {
+      background: var(--elevated);
+      border-color: var(--rule-strong);
+    }
+    body[data-theme="eink"] .ref-vault-card {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .ref-vault-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ref-vault-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+      margin: 4px 0 2px;
+    }
+    .ref-vault-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .ref-vault-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    body[data-theme="eink"] .ref-vault-foot {
+      color: #000000;
+      border-top-color: #CCCCCC;
+    }
+
+    /* ============================================================
+       LIBRARY SHELF HOME & SCOPED REPOSITORY BOOKSHELVES (#view-docs)
+       ============================================================ */
+    .docs-stage {
+      display: none;
+    }
+    .docs-stage.active {
+      display: block;
+    }
+    #docs-reader-workspace.docs-stage.active {
+      display: grid;
+    }
+    @media (max-width: 960px) {
+      #docs-reader-workspace.docs-stage.active {
+        display: block;
+      }
+    }
+
+    .shelf-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .shelf-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      font-size: 14px;
+      letter-spacing: 0.0145em;
+      color: var(--ink);
+    }
+    .shelf-search-input::placeholder {
+      color: var(--ink-faint);
+    }
+    .shelf-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--elevated);
+    }
+    body[data-theme="eink"] .shelf-search-input {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+
+    .bookshelf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .bookshelf-grid.featured-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bookshelf-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 16px 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      box-shadow: none;
+      min-width: 0;
+    }
+    .bookshelf-card:hover {
+      background: var(--elevated);
+      border-color: var(--rule-strong);
+    }
+    body[data-theme="eink"] .bookshelf-card {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .bs-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .bs-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+      margin: 5px 0 3px;
+    }
+    .bs-card-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+    .bs-card-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .bs-mini-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--r-sm);
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-body);
+      white-space: nowrap;
+    }
+    body[data-theme="eink"] .bs-mini-pill {
+      background: #FFFFFF;
+      border: 1px solid #666666;
+      color: #000000;
+    }
+    .bs-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .bs-card-repo {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-faint);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    body[data-theme="eink"] .bs-card-foot {
+      color: #000000;
+      border-top-color: #CCCCCC;
+    }
+
+    /* Scoped Shelf Header, Breadcrumb & Folder Sub-Tabs */
+    .scoped-breadcrumb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .scoped-back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.0194em;
+      color: var(--ink);
+    }
+    .scoped-back-pill:hover {
+      background: var(--interact-hover);
+    }
+    body[data-theme="eink"] .scoped-back-pill {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+      color: #000000;
+    }
+
+    .scoped-shelf-select {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      max-width: 230px;
+    }
+    body[data-theme="eink"] .scoped-shelf-select {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+      color: #000000;
+    }
+
+    .scoped-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Visual Pattern Gallery Cards (Knit Library REF-02) */
+    .knit-pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .knit-pattern-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: none;
+      min-width: 0;
+    }
+    .knit-pattern-card:hover {
+      background: var(--elevated);
+      border-color: var(--rule-strong);
+    }
+    body[data-theme="eink"] .knit-pattern-card {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .knit-thumb-stage {
+      width: 100%;
+      height: 176px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    body[data-theme="night"] .knit-thumb-stage {
+      background: #FAF8F4;
+      border-bottom: 1px solid var(--card-border);
+    }
+    body[data-theme="eink"] .knit-thumb-stage {
+      background: #FFFFFF;
+      border-bottom: 1px solid #000000;
+    }
+    .knit-thumb-stage.no-photo {
+      background: var(--bg);
+    }
+    body[data-theme="night"] .knit-thumb-stage.no-photo {
+      background: var(--bg);
+    }
+    body[data-theme="eink"] .knit-thumb-stage.no-photo {
+      background: #FFFFFF;
+    }
+    .knit-thumb-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+    }
+    .knit-thumb-img.is-loaded {
+      display: block;
+    }
+    .knit-thumb-stage.has-img .specimen-status {
+      display: none;
+    }
+    .knit-thumb-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      padding: 0 12px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .knit-thumb-placeholder strong {
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .knit-card-body {
+      padding: 13px 15px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .knit-card-chips {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .knit-card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+    .knit-card-sub {
+      font-size: 12px;
+      color: var(--ink-faint);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .knit-card-meta {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* Graphology Encyclopedia Directory Canvas (REF-01) */
+    .graph-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .graph-keypads-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .graph-keypad-box {
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 13px 15px;
+      box-shadow: none;
+    }
+    body[data-theme="eink"] .graph-keypad-box {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .graph-keypad-box .alpha-keypad {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      margin-bottom: 0;
+    }
+    .graph-topic-section {
+      margin-bottom: 20px;
+    }
+
+    /* Structured Project Document Cards (Career, Housing, Studio, Culture, Tower) */
+    .doc-group-section {
+      margin-bottom: 22px;
+    }
+    .doc-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .doc-item-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: none;
+      min-width: 0;
+    }
+    .doc-item-card:hover {
+      background: var(--elevated);
+      border-color: var(--rule-strong);
+    }
+    body[data-theme="eink"] .doc-item-card {
+      background: #FFFFFF;
+      border: 1.25px solid #000000;
+    }
+    .doc-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .doc-item-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      color: var(--ink);
+    }
+    .doc-item-summary {
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: var(--ink-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .doc-item-foot {
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    /* Scoped Reader Left Rail Top Controls */
+    .rail-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rail-shelf-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 2px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .bookshelf-grid,
+      .bookshelf-grid.featured-two,
+      .ref-vault-grid {
+        grid-template-columns: 1fr;
+      }
+      .knit-pattern-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .graph-quick-grid,
+      .graph-keypads-grid,
+      .doc-card-grid {
+        grid-template-columns: 1fr;
+      }
+      .hub-top-bar .hub-sub-switch {
+        width: 100%;
+      }
+      .doc-top-bar [data-shelf-overview],
+      .doc-top-bar.only-shelf-back {
+        display: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .knit-pattern-grid {
+        grid-template-columns: 1fr;
+      }
+      .graph-keypad-box .alpha-keypad {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+      .scoped-shelf-select {
+        max-width: 175px;
+      }
+    }
   </style>
 </head>
 <body data-theme="paper" data-font="sans">
@@ -4850,18 +5454,19 @@
   <!-- VIEW 2: PORTFOLIO HUB & APP LAUNCHER -->
   <main id="view-portfolio" class="view-panel">
     <div class="folio-shell">
+      <div class="hub-top-bar">
+        <div class="hub-sub-switch" aria-label="허브 하위 보기 전환">
+          <button type="button" class="active" data-nav="portfolio">운영 프로젝트 허브</button>
+          <button type="button" data-nav="roadmap">2027 분기 로드맵</button>
+        </div>
+        <div class="chip-row" id="portfolio-header-chips"></div>
+      </div>
+
       <header class="folio-header">
         <div>
-          <div class="eyebrow">Portfolio Command &amp; App Launcher</div>
+          <div class="eyebrow">Portfolio Command &amp; Document Launcher</div>
           <h1 class="folio-h1">프로젝트 허브</h1>
-          <p class="folio-sub" id="portfolio-sub">전체 프로젝트의 진행 게이지와 전용 웹앱을 한눈에 확인합니다.</p>
-        </div>
-        <div class="header-meta-right">
-          <div class="hub-sub-switch" aria-label="허브 하위 보기 전환">
-            <button type="button" class="active" data-nav="portfolio">운영 프로젝트</button>
-            <button type="button" data-nav="roadmap">2027 로드맵</button>
-          </div>
-          <div class="chip-row" id="portfolio-header-chips"></div>
+          <p class="folio-sub" id="portfolio-sub">주력 가동 프로젝트와 보류(Hold) 트랙을 구분해 보고, 각 저장소 전용 문서함으로 바로 이동합니다.</p>
         </div>
       </header>
 
@@ -4872,17 +5477,19 @@
       <div class="bottleneck-list" id="bottleneck-list"></div>
 
       <div class="section-head">
-        <h2 class="section-h2">운영 중인 프로젝트</h2>
-        <span class="section-meta" id="managed-count-meta">0개 프로젝트</span>
+        <h2 class="section-h2">주력 가동 프로젝트</h2>
+        <span class="section-meta" id="managed-count-meta">0개 가동 중</span>
       </div>
       <div class="project-grid" id="project-grid"></div>
 
+      <div id="hold-projects-section" style="display:none;"></div>
+
       <div id="reference-archives-section" style="display:none;">
         <div class="section-head">
-          <h2 class="section-h2">참고 지식 아카이브</h2>
-          <span class="section-meta">정독 · 키워드 검색 전용</span>
+          <h2 class="section-h2">도안 · 지식 아카이브 서가</h2>
+          <span class="section-meta">카테고리 · 사진 · 역색인 정독</span>
         </div>
-        <div class="milestone-list" id="reference-archives-list"></div>
+        <div class="ref-vault-grid" id="reference-archives-list"></div>
       </div>
 
       <div id="local-tracks-section" style="display:none;">
@@ -4903,18 +5510,19 @@
   <!-- VIEW 3: MASTER ROADMAP & INCUBATOR (Sub-view of Hub) -->
   <main id="view-roadmap" class="view-panel">
     <div class="folio-shell">
+      <div class="hub-top-bar">
+        <div class="hub-sub-switch" aria-label="허브 하위 보기 전환">
+          <button type="button" data-nav="portfolio">운영 프로젝트 허브</button>
+          <button type="button" class="active" data-nav="roadmap">2027 분기 로드맵</button>
+        </div>
+        <button type="button" class="btn-secondary" data-open-doc="tower:annual-plan-2027.md" style="height:34px;padding:0 12px;font-size:12.5px;">2027 연간 플랜 전문 →</button>
+      </div>
+
       <header class="folio-header">
         <div>
           <div class="eyebrow">Master Roadmap &amp; Incubator</div>
           <h1 class="folio-h1">2027 로드맵 · 인큐베이터</h1>
-          <p class="folio-sub">분기별 해금 흐름(Q1~Q4)과 마일스톤 달성도를 시각적으로 확인합니다.</p>
-        </div>
-        <div class="header-meta-right">
-          <div class="hub-sub-switch" aria-label="허브 하위 보기 전환">
-            <button type="button" data-nav="portfolio">운영 프로젝트</button>
-            <button type="button" class="active" data-nav="roadmap">2027 로드맵</button>
-          </div>
-          <button type="button" class="btn-primary" data-open-doc="tower:annual-plan-2027.md">2027 연간 플랜 전문</button>
+          <p class="folio-sub">분기별 해금 흐름(Q1~Q4)과 마일스톤 달성도를 확인합니다.</p>
         </div>
       </header>
 
@@ -4935,19 +5543,65 @@
     </div>
   </main>
 
-  <!-- VIEW 4: EDITORIAL DOCUMENT READER -->
+  <!-- VIEW 4: INTEGRATED LIBRARY SHELVES & EDITORIAL READER -->
   <main id="view-docs" class="view-panel">
-    <div class="reader-workspace">
-      <aside class="index-rail" aria-label="문서 목록">
-        <input type="search" class="rail-search" id="doc-search-input" placeholder="문서 · 키워드 검색" aria-label="문서 검색" />
-        <div class="chip-row" id="doc-scope-chips" style="margin:0 0 4px;gap:5px;"></div>
+    <!-- Stage 1: Library Shelf Home (All Repositories Cleanly Grouped) -->
+    <section id="docs-home-stage" class="docs-stage active" aria-label="통합 서가 홈">
+      <div class="folio-shell">
+        <header class="folio-header">
+          <div>
+            <div class="eyebrow">Integrated Library &amp; Project Vaults</div>
+            <h1 class="folio-h1">통합 서가 · 문서함</h1>
+            <p class="folio-sub">저장소별 책장을 골라 도안 갤러리·자소서·단지 비교표·필적학 백과를 분류별로 열람합니다.</p>
+          </div>
+          <div class="header-meta-right" id="docs-home-chips"></div>
+        </header>
+
+        <div class="shelf-search-bar">
+          <input type="search" class="shelf-search-input" id="docs-global-search-input" placeholder="문서 · 도안 · 자소서 · 단지 · 필적 검색" aria-label="전체 서가 통합 검색" />
+        </div>
+
+        <div id="docs-home-body"></div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Scoped Bookshelf Visual Browser (Knit Gallery / Graphology Directory / Project Folder Cards) -->
+    <section id="docs-shelf-stage" class="docs-stage" aria-label="저장소 전용 책장">
+      <div class="folio-shell">
+        <div class="scoped-breadcrumb-row">
+          <button type="button" class="scoped-back-pill" data-shelf-home="1">← 서가 홈</button>
+          <select class="scoped-shelf-select" id="scoped-shelf-select" aria-label="다른 책장으로 이동"></select>
+        </div>
+
+        <header class="folio-header" id="scoped-shelf-header" style="margin-bottom:14px;padding-bottom:14px;"></header>
+
+        <div class="shelf-search-bar" style="margin-bottom:12px;">
+          <input type="search" class="shelf-search-input" id="docs-shelf-search-input" placeholder="이 책장 안에서 제목 · 본문 검색" aria-label="현재 책장 내 검색" />
+        </div>
+
+        <div class="scoped-subtabs" id="scoped-subtabs" role="tablist" aria-label="분류 필터"></div>
+
+        <div id="scoped-shelf-body"></div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Scoped Split Editorial Reader -->
+    <div id="docs-reader-workspace" class="reader-workspace docs-stage">
+      <aside class="index-rail" aria-label="현재 책장 문서 목록">
+        <div class="rail-nav-top">
+          <button type="button" class="doc-back-btn" data-shelf-home="1">← 서가 홈</button>
+          <button type="button" class="doc-back-btn" data-shelf-overview="1">책장 카드로 보기</button>
+        </div>
+        <div class="rail-shelf-name" id="rail-shelf-name"></div>
+        <input type="search" class="rail-search" id="doc-search-input" placeholder="현재 책장 내 검색" aria-label="문서 검색" />
+        <div class="chip-row" id="doc-scope-chips" style="display:none;margin:0 0 4px;gap:5px;"></div>
         <div class="chip-row" id="doc-subcat-chips" style="display:none;margin:0 0 8px;gap:5px;"></div>
         <div id="doc-rail-groups"></div>
       </aside>
 
       <section class="reader-pane" id="reader-pane">
         <div class="reader-mobile-top">
-          <button type="button" class="icon-btn" id="mobile-back-btn" style="height:32px;padding:0 10px;">← 목록</button>
+          <button type="button" class="icon-btn" id="mobile-back-btn" style="height:32px;padding:0 10px;">← 책장 목록</button>
           <span class="reader-mobile-title" id="reader-mobile-title">문서</span>
           <button type="button" class="icon-btn" id="mobile-aa-btn" style="height:32px;padding:0 10px;">Aa</button>
         </div>
@@ -5330,9 +5984,11 @@
         selectedDay: 'ALL',
         roadmapFilter: 'ALL',
         roadmapQuarter: 'ALL',
-        docScope: 'ALL',
+        docScope: 'HOME',
+        docStage: 'home',
         docSubcat: 'ALL',
         docSearch: '',
+        globalDocSearch: '',
         activeDocId: '',
         docHistory: [],
         expandAllNotes: false,
@@ -5355,7 +6011,7 @@
       }
 
       /* ============================================================
-         INDEXEDDB REFERENCE ARCHIVE CACHE & PRIVATE GITHUB IMAGE LOADER
+         INDEXEDDB MULTI-REPO ARCHIVE CACHE & PRIVATE GITHUB IMAGE LOADER
          (Prevents 5MB localStorage overflow & loads private PNGs via PAT)
          ============================================================ */
       var IDB_REF_DB = 'paja_ref_archives_v1';
@@ -5457,20 +6113,29 @@
         var repos = bundle.repos || {};
         Object.keys(repos).forEach(function (rk) {
           var r = repos[rk];
-          if (r && r.isReference) {
+          if (!r) return;
+          var rFiles = r.files || {};
+          if (Object.keys(rFiles).length > 0) {
             saveRefRepoToIdb(rk, r);
-            slimRepos[rk] = {
-              repo: r.repo,
-              status: r.status,
-              commit: r.commit,
-              headSha: r.headSha || '',
-              defaultBranch: r.defaultBranch || 'main',
-              isReference: true,
-              files: {}
-            };
-          } else {
-            slimRepos[rk] = r;
           }
+          var slimFiles = {};
+          if (!r.isReference) {
+            Object.keys(rFiles).forEach(function (fp) {
+              if ((fp === 'tracker.md' || fp === 'README.md' || fp.indexOf('insta-posts/') === 0) && String(rFiles[fp] || '').length <= 100000) {
+                slimFiles[fp] = rFiles[fp];
+              }
+            });
+          }
+          slimRepos[rk] = {
+            repo: r.repo,
+            status: r.status,
+            commit: r.commit,
+            headSha: r.headSha || '',
+            defaultBranch: r.defaultBranch || 'main',
+            isReference: !!r.isReference,
+            syncSchema: r.syncSchema || 0,
+            files: slimFiles
+          };
         });
         saveJSON(LS_CACHE, {
           generatedAt: bundle.generatedAt,
@@ -5595,8 +6260,8 @@
         var defBranch = (repoRec && repoRec.defaultBranch) || '';
 
         var isGraphRepo = repo === 'paja-a/graphology';
-        var imgNoun = isGraphRepo ? '필체 도판' : '첨부 사진';
-        var stage = imgEl.closest('.specimen-stage');
+        var imgNoun = isGraphRepo ? '필체 도판' : '도안 사진';
+        var stage = imgEl.closest('.specimen-stage, .knit-thumb-stage');
         var statusEl = stage ? stage.querySelector('.specimen-status') : null;
         if (statusEl && getPat()) statusEl.textContent = imgNoun + ' 불러오는 중…';
         imgEl.setAttribute('data-loading', '1');
@@ -5610,8 +6275,8 @@
           if (stage) stage.classList.add('has-img');
         } else if (statusEl) {
           statusEl.textContent = getPat()
-            ? (imgNoun + ' 로드 실패 (' + ((resObj && resObj.err) ? (resObj.err + ' · ') : '') + ghPath.split('/').pop() + ') — 탭하여 재시도')
-            : ('우측 상단 실시간 동기화(마스터 토큰) 연결 시 원본 ' + imgNoun + '이 표시됩니다');
+            ? (imgNoun + ' 로드 실패 (' + ghPath.split('/').pop() + ')')
+            : ('마스터 토큰 연결 시 ' + imgNoun + ' 표시');
         }
       }
 
@@ -5659,11 +6324,10 @@
           }, { rootMargin: '800px 0px' });
 
           openImgs.forEach(function (im, idx) {
-            if (idx < 12) {
+            if (idx < 16) {
               loadSpecimenImgEl(im);
             } else {
-              // Observe the visible .specimen-stage wrapper (im itself is display:none until loaded!)
-              var stage = im.closest('.specimen-stage') || im;
+              var stage = im.closest('.specimen-stage, .knit-thumb-stage') || im;
               activeImgObserver.observe(stage);
             }
           });
@@ -6661,13 +7325,22 @@
           return putTok('<span>' + esc(alt || src) + '</span>');
         });
 
-        // 3. Markdown links [label](href)
+        // 3. Markdown links [label](href) — intercepts paja-a GitHub blob .md links to open directly inside Control Tower Reader
         s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, hrefRaw) {
           var href = hrefRaw.trim();
           var expandedLbl = esc(stripMdInline(label)).replace(/\x00TOK(\d+)\x00/g, function (__, idx) {
             var innerHtml = tokens[Number(idx)] || '';
             return innerHtml.replace(/<\/?a\b[^>]*>/gi, '');
           });
+          var ghMdM = href.match(/^https?:\/\/github\.com\/(paja-a\/[^/]+)\/blob\/[^/]+\/([^#?]+\.(?:md|markdown|txt))(?:#([^?]+))?/i);
+          if (ghMdM) {
+            var ghRepo = ghMdM[1];
+            var ghRel = ghMdM[2];
+            var ghHash = ghMdM[3] || '';
+            try { ghRel = decodeURIComponent(ghRel); } catch (e) {}
+            try { if (ghHash) ghHash = decodeURIComponent(ghHash); } catch (e) {}
+            return putTok('<a href="#doc" class="wiki-link" data-goto-repo="' + esc(ghRepo) + '" data-goto-path="' + esc(ghRel) + '"' + (ghHash ? (' data-goto-hash="' + esc(ghHash) + '"') : '') + '>' + expandedLbl + '</a>');
+          }
           if (/^https?:\/\//i.test(href)) {
             return putTok('<a href="' + esc(href) + '" target="_blank" rel="noopener">' + expandedLbl + ' ↗</a>');
           }
@@ -6794,14 +7467,14 @@
             continue;
           }
 
-          // Standalone image line outside list
+          // Standalone local image line outside list (supported across both reference & managed repos)
           var standImgM = trimmed.match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*(.*)$/);
-          if (standImgM && isRef) {
+          if (standImgM && docCtx && docCtx.repo && !/^https?:\/\//i.test(standImgM[2])) {
             awaitingOverviewPara = false;
             var standBatch = [];
             while (i < lines.length) {
               var sm = lines[i].trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)\s*(.*)$/);
-              if (!sm) break;
+              if (!sm || /^https?:\/\//i.test(sm[2])) break;
               standBatch.push({ alt: sm[1], src: sm[2], rest: sm[3] || '' });
               i++;
             }
@@ -6901,7 +7574,6 @@
               var itemRaw = mLi[3];
               i++;
 
-              // Specimen image bullet -> group into clean Specimen Gallery Grid!
               var specM = isRef && !isOrdered ? itemRaw.match(SPECIMEN_BULLET_RE) : null;
               if (specM) {
                 flushListItems();
@@ -7006,8 +7678,29 @@
       }
 
       /* ============================================================
-         HYDRATE BUNDLE INTO STRUCTURED MODEL (WITH MULTI-WEEK TIMELINE)
+         HYDRATE BUNDLE INTO STRUCTURED MODEL (WITH BOOKSHELF COLLECTIONS)
          ============================================================ */
+      function extractCleanLeadSummary(bodyText) {
+        var lines = String(bodyText || '').split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) {
+          var l = lines[i].trim();
+          if (!l || l.startsWith('#') || l.startsWith('<!--') || l.startsWith('---') || l.startsWith('|') || l.startsWith('![')) continue;
+          if (/^>?\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i.test(l)) continue;
+          l = l.replace(/^>\s*/, '').replace(/^[-*]\s+/, '');
+          var plain = replaceProjectCodes(stripMdInline(l)).replace(/\s{2,}/g, ' ').trim();
+          if (plain.length >= 10) {
+            return plain.length > 115 ? (plain.slice(0, 113) + '…') : plain;
+          }
+        }
+        return '';
+      }
+
+      function stripLeadingTitleDecor(t) {
+        return String(t || '')
+          .replace(/^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF])\uFE0F?\s*/g, '')
+          .trim();
+      }
+
       function classifyRefDoc(relPath, fm, body, ref) {
         if (/^(AGENTS|CLAUDE|GEMINI)\.md$/i.test(relPath)) return null;
         if (/^(images|originals)\/README\.md$/i.test(relPath)) return null;
@@ -7019,7 +7712,7 @@
         if (isKnitLib && /^README\.md$/i.test(relPath)) return null;
 
         var h1M = body.match(/^#\s+(.+)/m);
-        var h1Title = h1M ? stripMdInline(h1M[1]) : '';
+        var h1Title = h1M ? stripLeadingTitleDecor(stripMdInline(h1M[1])) : '';
         var fmTitle = (fm && fm['제목']) ? String(fm['제목']).trim() : '';
         var fmOrig = (fm && fm['원어']) ? String(fm['원어']).trim() : '';
         var fmSources = (fm && Array.isArray(fm['출처'])) ? fm['출처'] : [];
@@ -7033,28 +7726,40 @@
 
         if (isKnitLib) {
           var kDesigner = (fm && fm['디자이너']) ? String(fm['디자이너']).trim() : '';
+          var kDesignerShort = kDesigner.replace(/\s*\([^)]*\)\s*$/, '').trim() || kDesigner;
           var kNeedle = (fm && fm['바늘']) ? String(fm['바늘']).trim() : '';
           var kStatus = (fm && fm['상태']) ? String(fm['상태']).trim() : '';
+          var kCatLabel = (fm && fm['분류']) ? String(fm['분류']).trim() : '';
+          var isWip = kStatus.indexOf('진행') >= 0;
+          var firstImgM = body.match(/!\[[^\]]*\]\((?!https?:\/\/)([^)\s]+)\)/i);
+          var coverImg = firstImgM ? resolveRepoRelPath(relPath, firstImgM[1]).path : '';
+
           if (/^INDEX\.md$/i.test(relPath)) {
             cat = 'KNIT_INDEX'; group = '00 · 소장 도안 대장 · 양식'; rank = 1; subRank = 1;
+            kCatLabel = kCatLabel || '도안 대장';
           } else if (/^TEMPLATE_/i.test(relPath)) {
             cat = 'KNIT_INDEX'; group = '00 · 소장 도안 대장 · 양식'; rank = 1; subRank = 2;
+            kCatLabel = kCatLabel || '정리 양식';
           } else if (relPath.indexOf('baby-kids/') === 0) {
             cat = 'KNIT_BABY'; group = '01 · 아기 · 아동 의류'; rank = 10;
-            subRank = kStatus.indexOf('진행') >= 0 ? 10 : 50;
+            subRank = isWip ? 10 : 50;
+            kCatLabel = kCatLabel || '아기·아동복';
           } else if (relPath.indexOf('adult-wear/') === 0) {
             cat = 'KNIT_ADULT'; group = '02 · 성인 의류'; rank = 20;
-            subRank = kStatus.indexOf('진행') >= 0 ? 10 : 50;
+            subRank = isWip ? 10 : 50;
+            kCatLabel = kCatLabel || '성인 의류';
           } else if (relPath.indexOf('accessories/') === 0) {
             cat = 'KNIT_ACC'; group = '03 · 소품 · 잡화'; rank = 30;
-            subRank = kStatus.indexOf('진행') >= 0 ? 10 : 50;
+            subRank = isWip ? 10 : 50;
+            kCatLabel = kCatLabel || '소품·잡화';
           } else {
-            cat = 'KNIT_ETC'; group = '04 · 리빙 · 기타 도안'; rank = 40;
-            subRank = kStatus.indexOf('진행') >= 0 ? 10 : 50;
+            cat = 'KNIT_ETC'; group = '04 · 인형 · 리빙 도안'; rank = 40;
+            subRank = isWip ? 10 : 50;
+            kCatLabel = kCatLabel || '인형·리빙';
           }
           var kMeta = [];
           if (kStatus) kMeta.push(kStatus);
-          if (kDesigner) kMeta.push(kDesigner);
+          if (kDesignerShort) kMeta.push(kDesignerShort);
           if (kNeedle) kMeta.push(kNeedle);
           if (imgCount > 0) kMeta.push('사진 ' + imgCount);
           if (!kMeta.length) kMeta.push(relPath);
@@ -7068,11 +7773,19 @@
             title: title,
             subtitle: subtitle,
             meta: kMeta.join(' · '),
+            summary: extractCleanLeadSummary(body),
             imgCount: imgCount,
             formCount: formCount,
             sources: fmSources,
             updated: fmUpdated,
-            collapsedGroup: false
+            collapsedGroup: false,
+            isKnitPattern: cat !== 'KNIT_INDEX',
+            isWip: isWip,
+            coverImg: coverImg,
+            kDesigner: kDesignerShort,
+            kNeedle: kNeedle,
+            kStatus: kStatus || (cat === 'KNIT_INDEX' ? '대장·양식' : '소장 도안'),
+            kCatLabel: kCatLabel
           };
         }
 
@@ -7176,12 +7889,264 @@
           title: title,
           subtitle: subtitle,
           meta: metaParts.join(' · '),
+          summary: extractCleanLeadSummary(body),
           imgCount: imgCount,
           formCount: formCount,
           sources: fmSources,
           updated: fmUpdated,
           collapsedGroup: (cat === 'SOURCES')
         };
+      }
+
+      function parseCareerJobStatusMap(trackerMd) {
+        var map = {};
+        if (!trackerMd) return map;
+        var tables = parseMarkdownTables(trackerMd);
+        tables.forEach(function (tbl) {
+          var h = tbl.heading || '';
+          var bucket = '';
+          if (/(파이프라인|WIP)/i.test(h)) bucket = 'WIP';
+          else if (/(2-A|미결정)/i.test(h)) bucket = 'NEW';
+          else if (/(2-B|관심|보류)/i.test(h)) bucket = 'HOLD';
+          else if (/(완료\s*아카이브|종료\s*기록)/i.test(h)) bucket = 'ARCHIVE';
+          if (!bucket) return;
+          (tbl.rows || []).forEach(function (r) {
+            var codeM = String(r[0] || '').match(/(JOB-\d+)/i);
+            if (!codeM) return;
+            var jCode = codeM[1].toUpperCase();
+            var stageRaw = r[r.length - 1] || '';
+            var stageClean = cleanCell(stripMdInline(stageRaw));
+            map[jCode] = {
+              bucket: bucket,
+              stage: stageClean || (bucket === 'WIP' ? '진행 중' : (bucket === 'HOLD' ? '보류' : '종료'))
+            };
+          });
+        });
+        return map;
+      }
+
+      function classifyManagedRepoDoc(repo, relPath, rawContent, allPaths, jobStatusMap, shortProjName) {
+        if (/^(AGENTS|CLAUDE|GEMINI)\.md$/i.test(relPath)) return null;
+        if (/^(skills|scripts|node_modules|\.github)\//i.test(relPath)) return null;
+        if (/^docs\/(index\.html|manifest\.webmanifest|icon)/i.test(relPath)) return null;
+
+        if (/\/README\.md$/i.test(relPath)) {
+          var dirPrefix = relPath.slice(0, relPath.lastIndexOf('/') + 1);
+          var hasSiblings = (allPaths || []).some(function (p) {
+            return p !== relPath && p.indexOf(dirPrefix) === 0;
+          });
+          if (hasSiblings && String(rawContent || '').trim().length < 600) {
+            return null;
+          }
+        }
+
+        var parsedFm = parseFrontmatter(rawContent);
+        var body = parsedFm.body || rawContent || '';
+        var h1M = body.match(/^#\s+(.+)/m);
+        var h1Title = h1M ? stripLeadingTitleDecor(stripMdInline(h1M[1])) : '';
+        var fileBase = relPath.split('/').pop().replace(/\.(md|markdown|txt)$/i, '');
+        var dateM = fileBase.match(/^(20\d{2}-\d{2}(?:-\d{2})?)_/);
+        var dateTag = dateM ? dateM[1] : ((parsedFm.meta && parsedFm.meta['최종수정']) ? String(parsedFm.meta['최종수정']) : '');
+        var title = (parsedFm.meta && parsedFm.meta['제목']) ? String(parsedFm.meta['제목']).trim() : (h1Title || fileBase);
+        var summary = extractCleanLeadSummary(body);
+
+        var cat = 'PROJ_DOCS', group = '문서 · 가이드', rank = 40, subRank = 500;
+        var badge = '', badgeTone = '', collapsedGroup = false;
+
+        if (repo === 'paja-a/career-hunt') {
+          if (relPath === 'tracker.md') {
+            cat = 'CAREER_CORE'; group = '01 · 구직 마스터 트래커 & 탐색 기준'; rank = 1; subRank = 1;
+            title = '구직 탐색 & 입사지원 마스터 현황판'; badge = '마스터 트래커'; badgeTone = 'accent';
+          } else if (relPath.indexOf('profile/') === 0 || relPath === 'README.md') {
+            cat = 'CAREER_CORE'; group = '01 · 구직 마스터 트래커 & 탐색 기준'; rank = 1; subRank = relPath === 'README.md' ? 3 : 2;
+            badge = relPath === 'README.md' ? '저장소 안내' : '탐색·필터 기준';
+          } else if (relPath.indexOf('applications/') === 0) {
+            cat = 'CAREER_APPS'; group = '02 · 이력서 · 맞춤 자기소개서'; rank = 10;
+            var isMasterRes = /master-resume/i.test(relPath);
+            subRank = isMasterRes ? 1 : 20;
+            badge = isMasterRes ? '마스터 이력서 코어' : '맞춤 자기소개서';
+            badgeTone = 'ok';
+          } else if (relPath.indexOf('postings/') === 0) {
+            var jM = relPath.match(/(JOB-\d+)/i) || title.match(/(JOB-\d+)/i);
+            var jCode = jM ? jM[1].toUpperCase() : '';
+            var jNum = jCode ? parseInt(jCode.replace(/\D+/g, ''), 10) : 0;
+            var jInfo = jCode ? jobStatusMap[jCode] : null;
+            var stLineM = body.match(/현재\s*상태\*\*:\s*([^\n]+)/);
+            var stLine = stLineM ? stripMdInline(stLineM[1]) : '';
+            var dlLineM = body.match(/마감일\*\*:\s*([^\n]+)/);
+            var dlLine = dlLineM ? stripMdInline(dlLineM[1]) : '';
+            if (dlLine) summary = '마감: ' + (dlLine.length > 52 ? dlLine.slice(0, 50) + '…' : dlLine) + (summary ? ' · ' + summary : '');
+
+            var isArchived = false;
+            if (jInfo) {
+              isArchived = (jInfo.bucket === 'ARCHIVE');
+            } else if (/(제외|불합격|만료|마감\s*\(|마감\s*종료|포기)/.test(stLine)) {
+              isArchived = true;
+            }
+
+            if (!isArchived) {
+              var isWipJob = jInfo && jInfo.bucket === 'WIP';
+              cat = 'CAREER_ACTIVE';
+              group = isWipJob ? '03 · 진행 · 접수 파이프라인 공고' : '04 · 보류 · 검토 대기 공고';
+              rank = isWipJob ? 20 : 25;
+              subRank = 1000 - jNum;
+              badge = (jInfo && jInfo.stage) ? (jInfo.stage.length > 18 ? jInfo.stage.slice(0, 18) + '…' : jInfo.stage) : '검토 공고';
+              badgeTone = isWipJob ? 'accent' : '';
+            } else {
+              cat = 'CAREER_ARCHIVE';
+              group = '05 · 종료 · 제외 공고 아카이브';
+              rank = 90;
+              subRank = 1000 - jNum;
+              badge = (jInfo && jInfo.stage) ? jInfo.stage : '종료·제외';
+              collapsedGroup = true;
+            }
+          }
+        } else if (repo === 'paja-a/housing-hunt') {
+          if (relPath === 'tracker.md' || relPath.indexOf('profile/') === 0 || relPath === 'README.md') {
+            cat = 'HSG_CORE'; group = '01 · 주거 마스터 트래커 & 선정 기준'; rank = 1;
+            subRank = relPath === 'tracker.md' ? 1 : (relPath.indexOf('profile/') === 0 ? 2 : 3);
+            badge = relPath === 'tracker.md' ? '마스터 트래커' : '선정 기준';
+            badgeTone = relPath === 'tracker.md' ? 'accent' : '';
+          } else if (relPath.indexOf('regions/') === 0) {
+            cat = 'HSG_REGIONS'; group = '02 · 권역 · 단지별 시세 & 주차 비교 리포트'; rank = 10;
+            subRank = /종합정리/.test(relPath) ? 1 : 10;
+            badge = /종합정리/.test(relPath) ? '부부 공유 종합본' : '권역·단지 비교';
+            badgeTone = 'accent';
+          } else if (relPath.indexOf('subscriptions/') === 0) {
+            cat = 'HSG_SUBS'; group = '03 · 공공지원 민간임대 · 청약 검토'; rank = 20;
+            badge = '청약·민간임대'; badgeTone = 'ok';
+          }
+        } else if (repo === 'paja-a/culture-archive') {
+          if (relPath === 'tracker.md' || relPath === 'home-library.md' || relPath === 'past-films.md' || relPath === 'README.md') {
+            cat = 'CULT_CORE'; group = '01 · 3루트 현황판 · 소장 도서 · 기시청 목록'; rank = 1;
+            subRank = relPath === 'tracker.md' ? 1 : (relPath === 'home-library.md' ? 2 : (relPath === 'past-films.md' ? 3 : 4));
+            badge = relPath === 'tracker.md' ? '3루트 트래커' : (relPath === 'home-library.md' ? '집 소장 도서' : (relPath === 'past-films.md' ? '기시청 영화' : '안내'));
+          } else if (relPath.indexOf('notes/') === 0) {
+            cat = 'CULT_NOTES'; group = '02 · 아카이브 비평 노트 · 논의 로그'; rank = 10;
+            badge = /논의로그/.test(relPath) ? '논의 로그' : (/레퍼런스|참고도서/.test(relPath) ? '이론·도서 레퍼런스' : '종합 비평 노트');
+            badgeTone = badge === '종합 비평 노트' ? 'ok' : '';
+          } else if (relPath.indexOf('insta-posts/') === 0) {
+            cat = 'CULT_INSTA'; group = '03 · 손글씨 비평 인스타 포스트 기획'; rank = 20;
+            badge = /account-strategy/.test(relPath) ? '계정 운영 전략' : '인스타 포스트 기획';
+            badgeTone = 'accent';
+          }
+        } else if (repo === 'paja-a/10cm') {
+          if (relPath === 'tracker.md' || relPath === 'README.md') {
+            cat = 'PORI_CORE'; group = '01 · 스튜디오 트래커 · 개요'; rank = 1; subRank = relPath === 'tracker.md' ? 1 : 2;
+            badge = relPath === 'tracker.md' ? '마스터 트래커' : '개요';
+          } else if (relPath.indexOf('patterns/') === 0) {
+            cat = 'PORI_PATTERNS'; group = '02 · 포리 10cm 창작 도안'; rank = 10;
+            badge = '창작 도안'; badgeTone = 'accent';
+          } else if (relPath.indexOf('costing/') === 0 || relPath.indexOf('specs/') === 0) {
+            cat = 'PORI_SPECS'; group = '03 · 원가 원장 · 모델 치수 · 원사 스펙'; rank = 20;
+            badge = relPath.indexOf('costing/') === 0 ? '원가·단가 원장' : '모델·원사 DB';
+            badgeTone = 'ok';
+          } else if (relPath.indexOf('insta-marketing/') === 0) {
+            cat = 'PORI_MKT'; group = '04 · 드랍 · 인스타 마케팅 기획'; rank = 30;
+            badge = '마케팅·드랍';
+          }
+        } else if (repo === 'paja-a/parttime-writing') {
+          if (relPath === 'tracker.md' || relPath === 'README.md' || relPath.indexOf('references/') === 0) {
+            cat = 'PT_CORE'; group = '01 · 원고함 트래커 · 스타일 가이드'; rank = 1;
+            subRank = relPath === 'tracker.md' ? 1 : 5;
+            badge = relPath === 'tracker.md' ? '원고함 트래커' : '가이드·샘플';
+          } else if (relPath.indexOf('plans/') === 0) {
+            cat = 'PT_PLANS'; group = '02 · 월별 연재 기획안 (2027.01~03)'; rank = 10;
+            badge = '월간 기획안'; badgeTone = 'accent';
+          } else if (relPath.indexOf('requests/') === 0) {
+            cat = 'PT_REQ'; group = '03 · 수시 요청 · 정기간행물'; rank = 15;
+            badge = '수시 요청';
+          } else if (relPath.indexOf('posts/') === 0) {
+            cat = 'PT_POSTS'; group = '04 · 정기 연재 완료 원고'; rank = 20;
+            badge = /기부사연/.test(relPath) ? '기부사연' : '일상칼럼';
+            badgeTone = 'ok';
+          }
+        } else {
+          // Universal classifier for calligraphy-studio, digital-products, cursive-archive, & future repos
+          if (relPath === 'tracker.md' || relPath === 'README.md') {
+            cat = 'PROJ_CORE'; group = '01 · 트래커 · 프로젝트 개요'; rank = 1;
+            subRank = relPath === 'tracker.md' ? 1 : 2;
+            badge = relPath === 'tracker.md' ? '마스터 트래커' : '프로젝트 개요';
+            badgeTone = relPath === 'tracker.md' ? 'accent' : '';
+          } else if (relPath.indexOf('strategy/') === 0 || relPath.indexOf('plans/') === 0) {
+            cat = 'PROJ_PLAN'; group = '02 · 마스터플랜 · 운영 전략'; rank = 10;
+            badge = '마스터플랜'; badgeTone = 'accent';
+          } else if (relPath.indexOf('entries/') === 0 || relPath.indexOf('portfolio/') === 0 || relPath.indexOf('catalog/') === 0) {
+            cat = 'PROJ_ITEMS'; group = '03 · 작품 · 카탈로그 · 시필 아카이브'; rank = 20;
+            badge = '작품·카탈로그'; badgeTone = 'ok';
+          } else {
+            cat = 'PROJ_DOCS'; group = '04 · 설계 문서 · 핸드오프 · 가이드'; rank = 30;
+            badge = '설계·가이드';
+          }
+        }
+
+        var metaParts = [];
+        if (badge) metaParts.push(badge);
+        if (dateTag) metaParts.push(dateTag);
+        metaParts.push(relPath);
+
+        return {
+          cat: cat,
+          group: group,
+          rank: rank,
+          subRank: subRank,
+          title: title,
+          subtitle: dateTag,
+          badge: badge || shortProjName,
+          badgeTone: badgeTone,
+          summary: summary,
+          meta: metaParts.join(' · '),
+          body: body,
+          fm: parsedFm.meta,
+          collapsedGroup: collapsedGroup
+        };
+      }
+
+      var SUBCAT_LABEL_MAP = {
+        'INDEX': '색인·용어',
+        'GLOBAL': '1. 전체특징',
+        'STROKES': '2. 획·형태',
+        'LOWER': '소문자 a–z',
+        'UPPER': '대문자 A–Z',
+        'NUM': '숫자·기호',
+        'TRAITS': '서명·특질',
+        'THEORY': '이론·응용',
+        'SOURCES': '출처·규칙',
+        'KNIT_WIP': '뜨는 중',
+        'KNIT_BABY': '아기·아동복',
+        'KNIT_ADULT': '성인 의류',
+        'KNIT_ACC': '소품·잡화',
+        'KNIT_ETC': '인형·리빙',
+        'KNIT_INDEX': '대장·양식',
+        'CAREER_CORE': '트래커·기준',
+        'CAREER_APPS': '이력서·자소서',
+        'CAREER_ACTIVE': '지원·보류 공고',
+        'CAREER_ARCHIVE': '종료·제외 공고',
+        'HSG_CORE': '트래커·기준',
+        'HSG_REGIONS': '권역·단지 비교',
+        'HSG_SUBS': '청약·민간임대',
+        'CULT_CORE': '현황·서재목록',
+        'CULT_NOTES': '비평 노트·논의',
+        'CULT_INSTA': '인스타 기획',
+        'PORI_CORE': '트래커·개요',
+        'PORI_PATTERNS': '창작 도안',
+        'PORI_SPECS': '원가·원사·모델',
+        'PORI_MKT': '마케팅·드랍',
+        'PT_CORE': '트래커·가이드',
+        'PT_PLANS': '월간 기획안',
+        'PT_REQ': '수시 요청',
+        'PT_POSTS': '연재 원고',
+        'PROJ_CORE': '트래커·개요',
+        'PROJ_PLAN': '마스터플랜',
+        'PROJ_ITEMS': '작품·카탈로그',
+        'PROJ_DOCS': '설계·가이드',
+        'TOWER_CORE': '운영 본진·연간플랜',
+        'TOWER_INC': '인큐베이터 기획안',
+        'TOWER_WEEKLY': '주간 보드 아카이브'
+      };
+
+      function repoToScopeKey(repo) {
+        return 'REPO:' + String(repo || '');
       }
 
       function buildDocsIndex(bundle, registry) {
@@ -7197,33 +8162,53 @@
           'gemini-web-prompts.md': '제미나이 공홈 연동 지침서'
         };
 
-        towerOrder.forEach(function (k) {
+        towerOrder.forEach(function (k, idx) {
           if (files[k]) {
+            var parsedT = parseFrontmatter(files[k]);
             docs.push({
               id: 'tower:' + k,
               scope: 'TOWER',
-              group: '컨트롤 타워 본진',
+              refCat: 'TOWER_CORE',
+              group: '01 · 컨트롤 타워 운영 본진',
+              rank: 1,
+              subRank: idx + 1,
+              repo: TOWER_OWNER + '/' + TOWER_REPO,
+              relPath: k,
+              badge: '운영 본진',
+              badgeTone: k === 'weekly-plan.md' ? 'accent' : '',
               title: towerLabels[k] || k,
-              meta: 'paja-a/control-tower · ' + k,
+              summary: extractCleanLeadSummary(parsedT.body || files[k]),
+              meta: '컨트롤 타워 · ' + k,
               content: files[k],
               body: files[k]
             });
           }
         });
 
-        Object.keys(files).sort().forEach(function (k) {
+        Object.keys(files).sort().reverse().forEach(function (k) {
           if (towerOrder.indexOf(k) >= 0) return;
           if (!/\.md$/i.test(k)) return;
+          if (/^incubator\/README\.md$/i.test(k) && String(files[k] || '').length < 600) return;
           var h1M = files[k].match(/^#\s+(.+)/m);
-          var grp = k.indexOf('incubator/') === 0
-            ? '인큐베이터 기획안'
-            : (k.indexOf('upcoming/') === 0 ? '예정 주간 보드' : '지난 주간 아카이브');
+          var isInc = k.indexOf('incubator/') === 0;
+          var isUpc = k.indexOf('upcoming/') === 0;
+          var grp = isInc
+            ? '02 · 신규 프로젝트 인큐베이터 기획안'
+            : (isUpc ? '03 · 예정 주간 보드' : '04 · 지난 주간 아카이브');
           docs.push({
             id: 'tower:' + k,
             scope: 'TOWER',
+            refCat: isInc ? 'TOWER_INC' : 'TOWER_WEEKLY',
             group: grp,
-            title: h1M ? stripMdInline(h1M[1]) : k,
-            meta: 'paja-a/control-tower · ' + k,
+            rank: isInc ? 10 : (isUpc ? 20 : 30),
+            subRank: 10,
+            repo: TOWER_OWNER + '/' + TOWER_REPO,
+            relPath: k,
+            badge: isInc ? '인큐베이터' : (isUpc ? '예정 주간' : '지난 주간'),
+            badgeTone: isInc ? 'ok' : '',
+            title: h1M ? stripLeadingTitleDecor(stripMdInline(h1M[1])) : k,
+            summary: extractCleanLeadSummary(files[k]),
+            meta: '컨트롤 타워 · ' + k,
             content: files[k],
             body: files[k]
           });
@@ -7231,28 +8216,65 @@
 
         var repos = bundle.repos || {};
         var seenDocKey = {};
+
+        // Group managed projects by unique repo so shared repos (like culture-archive) classify cleanly once
+        var repoProjMap = {};
         registry.managed.forEach(function (proj) {
-          var rObj = repos[proj.repo];
-          if (!rObj || !rObj.files) return;
-          Object.keys(rObj.files).sort().forEach(function (relPath) {
-            var docKey = proj.repo + '/' + relPath;
+          if (!repoProjMap[proj.repo]) repoProjMap[proj.repo] = [];
+          repoProjMap[proj.repo].push(proj);
+        });
+
+        Object.keys(repoProjMap).forEach(function (repoName) {
+          var projs = repoProjMap[repoName];
+          var primaryProj = projs[0];
+          var scopeKey = repoToScopeKey(repoName);
+          var rObj = repos[repoName];
+          var rFilesMap = (rObj && rObj.files) ? rObj.files : {};
+          var allPaths = Object.keys(rFilesMap).sort();
+          if (!allPaths.length) return;
+
+          var jobStatusMap = (repoName === 'paja-a/career-hunt' && rFilesMap['tracker.md'])
+            ? parseCareerJobStatusMap(rFilesMap['tracker.md'])
+            : {};
+
+          var repoDocs = [];
+          allPaths.forEach(function (relPath) {
+            var docKey = repoName + '/' + relPath;
             if (seenDocKey[docKey]) return;
+            var content = rFilesMap[relPath];
+            var cls = classifyManagedRepoDoc(repoName, relPath, content, allPaths, jobStatusMap, primaryProj.shortName);
+            if (!cls) return;
             seenDocKey[docKey] = true;
-            var content = rObj.files[relPath];
-            var h1M = content.match(/^#\s+(.+)/m);
-            docs.push({
+            repoDocs.push({
               id: 'repo:' + docKey,
-              scope: 'TRACKER',
-              group: '연동 실무 트래커',
-              projectCode: proj.code,
-              repo: proj.repo,
+              scope: scopeKey,
+              refCat: cls.cat,
+              group: cls.group,
+              rank: cls.rank,
+              subRank: cls.subRank,
+              collapsedGroup: cls.collapsedGroup,
+              projectCode: primaryProj.code,
+              repo: repoName,
               relPath: relPath,
-              title: h1M ? stripMdInline(h1M[1]) : (proj.name + ' · ' + relPath),
-              meta: proj.shortName + ' · ' + docKey,
+              title: cls.title,
+              subtitle: cls.subtitle,
+              badge: cls.badge,
+              badgeTone: cls.badgeTone,
+              summary: cls.summary,
+              meta: cls.meta,
+              fm: cls.fm,
               content: content,
-              body: content
+              body: cls.body
             });
           });
+
+          repoDocs.sort(function (a, b) {
+            if (a.rank !== b.rank) return a.rank - b.rank;
+            if (a.subRank !== b.subRank) return a.subRank - b.subRank;
+            if (a.subtitle && b.subtitle && a.subtitle !== b.subtitle) return b.subtitle.localeCompare(a.subtitle);
+            return a.title.localeCompare(b.title, 'ko');
+          });
+          repoDocs.forEach(function (d) { docs.push(d); });
         });
 
         (registry.references || []).forEach(function (ref) {
@@ -7279,11 +8301,19 @@
                 parentKey: cls.parentKey || '',
                 collapsedGroup: cls.collapsedGroup,
                 isReference: true,
+                isKnitPattern: !!cls.isKnitPattern,
+                isWip: !!cls.isWip,
+                coverImg: cls.coverImg || '',
+                kDesigner: cls.kDesigner || '',
+                kNeedle: cls.kNeedle || '',
+                kStatus: cls.kStatus || '',
+                kCatLabel: cls.kCatLabel || '',
                 projectCode: ref.code,
                 repo: ref.repo,
                 relPath: relPath,
                 title: cls.title,
                 subtitle: cls.subtitle,
+                summary: cls.summary || '',
                 meta: cls.meta,
                 imgCount: cls.imgCount,
                 formCount: cls.formCount,
@@ -7302,13 +8332,14 @@
             refDocs.forEach(function (d) { docs.push(d); });
           } else {
             var stMsg = (rObj && rObj.status === 'empty')
-              ? ('## 저장소 연결 완료 (문서 대기 중)\n\n`' + ref.repo + '` 저장소가 관제탑에 연결되었습니다. 마크다운(`.md`) 또는 텍스트(`.txt`) 파일이 푸시된 뒤 우측 상단 **실시간 동기화** 버튼을 누르면 하위 폴더까지 전체 문서가 자동 수집됩니다.')
+              ? ('## 저장소 연결 완료 (문서 대기 중)\n\n`' + ref.repo + '` 저장소가 관제탑에 연결되었습니다. 마크다운(`.md`) 또는 텍스트(`.txt`) 파일이 푸시된 뒤 우측 상단 **동기화** 버튼을 누르면 하위 폴더까지 전체 문서가 자동 수집됩니다.')
               : ((rObj && rObj.status && rObj.status !== 'ok')
-                ? ('## 동기화 권한 확인 필요 (`' + rObj.status + '`)\n\n우측 상단 **동기화** 창에서 `All repositories · Contents: Read-only` 마스터 토큰이 저장되어 있는지 확인해 주세요. 연결 즉시 `' + ref.repo + '`의 전체 문서를 불러옵니다.')
-                : ('## 실시간 동기화 시 전체 문서 자동 로드\n\n관제탑 웹앱(`https://paja-a.github.io/`)에서는 기존에 등록하신 **통합 마스터 토큰(`All repositories · Read-only`)**으로 `' + ref.repo + '` 저장소의 전체 문서를 자동 연결합니다.\n\n- **별도 토큰 추가 발급 불필요**: 새로고침하거나 우측 상단 동기화 버튼에서 **저장 · 지금 동기화**를 한 번 누르면 분류별 목차와 전문 키워드 검색이 즉시 활성화됩니다.'));
+                ? ('## 동기화 권한 확인 필요 (`' + rObj.status + '`)\n\n우측 상단 **동기화** 창에서 마스터 토큰이 저장되어 있는지 확인해 주세요. 연결 즉시 `' + ref.repo + '`의 전체 문서를 불러옵니다.')
+                : ('## 실시간 동기화 시 전체 문서 자동 로드\n\n관제탑 웹앱(`https://paja-a.github.io/`)에서는 등록하신 **통합 마스터 토큰**으로 `' + ref.repo + '` 저장소의 전체 문서를 자동 연결합니다.'));
             docs.push({
               id: 'ref-guide:' + ref.code,
               scope: ref.code,
+              refCat: 'INDEX',
               group: ref.name,
               projectCode: ref.code,
               repo: ref.repo,
@@ -7322,6 +8353,206 @@
         });
 
         return docs;
+      }
+
+      function buildBookshelfCollections(docs, registry) {
+        var collections = [];
+        var byScope = {};
+
+        function makeSubcatsForScope(scopeKey, scopeDocs) {
+          var counts = {};
+          var order = [];
+          if (scopeKey === 'REF-02') {
+            var wipCnt = scopeDocs.filter(function (d) { return d.isWip; }).length;
+            if (wipCnt > 0) {
+              counts['KNIT_WIP'] = wipCnt;
+              order.push('KNIT_WIP');
+            }
+          }
+          scopeDocs.forEach(function (d) {
+            var ck = d.refCat || 'OTHER';
+            if (!counts[ck]) {
+              counts[ck] = 0;
+              if (order.indexOf(ck) < 0) order.push(ck);
+            }
+            counts[ck]++;
+          });
+          var list = [{
+            key: 'ALL',
+            label: scopeKey === 'REPO:paja-a/career-hunt' ? '주요 문서' : '전체',
+            count: scopeKey === 'REPO:paja-a/career-hunt'
+              ? scopeDocs.filter(function (d) { return d.refCat !== 'CAREER_ARCHIVE'; }).length
+              : scopeDocs.length
+          }];
+          order.forEach(function (ck) {
+            list.push({
+              key: ck,
+              label: SUBCAT_LABEL_MAP[ck] || ck,
+              count: counts[ck]
+            });
+          });
+          return list;
+        }
+
+        // 1. Reference Vaults (REF-02 Knit Library first for quick visual access, then REF-01 Graphology)
+        var refsOrdered = (registry.references || []).slice().sort(function (a, b) {
+          if (a.code === 'REF-02') return -1;
+          if (b.code === 'REF-02') return 1;
+          return a.code.localeCompare(b.code);
+        });
+        refsOrdered.forEach(function (rf) {
+          var sDocs = docs.filter(function (d) { return d.scope === rf.code && d.id.indexOf('ref-guide:') !== 0; });
+          var isKnit = rf.repo === 'paja-a/knit-library';
+          var mainCnt = isKnit
+            ? sDocs.filter(function (d) { return d.isKnitPattern; }).length
+            : sDocs.filter(function (d) { return d.refCat !== 'SOURCES'; }).length;
+          var subcats = makeSubcatsForScope(rf.code, sDocs);
+          var pills = subcats.filter(function (sc) { return sc.key !== 'ALL' && sc.key !== 'SOURCES' && sc.key !== 'KNIT_INDEX'; }).slice(0, 4).map(function (sc) {
+            return sc.label + ' ' + sc.count;
+          });
+          var col = {
+            scope: rf.code,
+            tier: 'vault',
+            kind: isKnit ? 'knit' : 'graphology',
+            title: isKnit ? '소장 뜨개 도안 & 작업 노트함' : '필적학 자료 백과사전',
+            shortName: rf.shortName,
+            repo: rf.repo,
+            desc: isKnit
+              ? '구매·번역해 둔 개인 뜨개 도안과 내 게이지·선택 사이즈·실전 체크포인트를 사진 카드로 모아 봅니다.'
+              : '영문 필적학 8대 분류, 알파벳(a–z·A–Z) 형태별 해석, 성격 특질 역색인과 도판을 열람합니다.',
+            countLabel: (mainCnt || sDocs.length) + (isKnit ? '종 도안' : '개 항목'),
+            totalDocs: sDocs.length,
+            pills: pills,
+            subcats: subcats,
+            app: null
+          };
+          collections.push(col);
+          byScope[col.scope] = col;
+        });
+
+        // 2. Managed Project Document Shelves (deduped by repo, ordered so non-app repos like Career/Housing/Studio are prominent)
+        var repoGroups = {};
+        var repoOrder = [];
+        var priorityRepoRank = {
+          'paja-a/career-hunt': 1,
+          'paja-a/housing-hunt': 2,
+          'paja-a/10cm': 3,
+          'paja-a/culture-archive': 4,
+          'paja-a/calligraphy-studio': 5,
+          'paja-a/digital-products': 6,
+          'paja-a/cursive-archive': 7,
+          'paja-a/parttime-writing': 8
+        };
+        var customRepoMeta = {
+          'paja-a/career-hunt': {
+            title: '구직 자료실 · 자소서 · 공고함',
+            desc: '마스터 이력서 코어, 기업별 맞춤 자기소개서, 진행·보류 공고 분석 시트를 전형 단계별로 모아 봅니다.'
+          },
+          'paja-a/housing-hunt': {
+            title: '주거 · 시세 · 청약 비교함',
+            desc: '2027년 5월 이사 대비 고양·파주·청라 단지별 실거래 시세, 2대 주차·전기차 검증, 민간임대 리포트입니다.'
+          },
+          'paja-a/culture-archive': {
+            title: '교양 3루트 & 손글씨 비평 노트함',
+            desc: '영화·도서·이론 아카이브 비평 노트, 논의 로그, 손글씨 인스타그램 포스트 기획서입니다.'
+          },
+          'paja-a/10cm': {
+            title: '포리 10cm 스튜디오 문서함',
+            desc: '포리 기준 창작 도안(P-001~004), 정밀 원가·단가 원장, 원사 DB와 드랍 기획서입니다.'
+          },
+          'paja-a/calligraphy-studio': {
+            title: '영문 캘리 룩북 스튜디오 기획함',
+            desc: '다서체 12피드 상업 룩북 마스터플랜, Type A/B 수주 단가 기준, 포트폴리오 트래커입니다.'
+          },
+          'paja-a/digital-products': {
+            title: '디지털 파일 · 에셋 스토어 기획함',
+            desc: '무재고 템플릿·전자책(Line A), 캘리 에셋(Line B), 자작 폰트(Line C) 상품 기획서와 카탈로그입니다.'
+          },
+          'paja-a/cursive-archive': {
+            title: '영문 필적학 손글씨 인스타 기획함',
+            desc: '계정 운영 전략, 만년필·장비 어휘집, 폰트 파운드리 연동 가이드 및 시필 샘플입니다.'
+          },
+          'paja-a/parttime-writing': {
+            title: '알바 연재 원고 & 기획 보관함',
+            desc: '2027년 1~3월분 정기 연재 기획안, 완료 원고 24편, 수시 간행물 초안 아카이브입니다.'
+          }
+        };
+
+        registry.managed.forEach(function (proj) {
+          if (!repoGroups[proj.repo]) {
+            repoGroups[proj.repo] = { repo: proj.repo, projs: [] };
+            repoOrder.push(proj.repo);
+          }
+          repoGroups[proj.repo].projs.push(proj);
+        });
+
+        repoOrder.sort(function (ra, rb) {
+          var pa = priorityRepoRank[ra] || 50;
+          var pb = priorityRepoRank[rb] || 50;
+          return pa - pb;
+        });
+
+        repoOrder.forEach(function (repoName) {
+          var grp = repoGroups[repoName];
+          var firstP = grp.projs[0];
+          var scopeKey = repoToScopeKey(repoName);
+          var sDocs = docs.filter(function (d) { return d.scope === scopeKey; });
+          var subcats = makeSubcatsForScope(scopeKey, sDocs);
+          var custom = customRepoMeta[repoName] || {};
+          var appObj = null;
+          grp.projs.forEach(function (pr) { if (!appObj && pr.app && pr.app.url) appObj = pr.app; });
+
+          var activeCnt = repoName === 'paja-a/career-hunt'
+            ? sDocs.filter(function (d) { return d.refCat !== 'CAREER_ARCHIVE'; }).length
+            : sDocs.length;
+          var cntLbl = repoName === 'paja-a/career-hunt'
+            ? ('주요 ' + activeCnt + '편 · 전체 ' + sDocs.length)
+            : (sDocs.length + '편 문서');
+
+          var pills = subcats.filter(function (sc) { return sc.key !== 'ALL'; }).slice(0, 4).map(function (sc) {
+            return sc.label + ' ' + sc.count;
+          });
+
+          var col = {
+            scope: scopeKey,
+            tier: 'project',
+            kind: 'project',
+            title: custom.title || (firstP.name + ' 문서함'),
+            shortName: grp.projs.map(function (x) { return x.shortName; }).join(' · '),
+            repo: repoName,
+            desc: custom.desc || firstP.rule,
+            countLabel: cntLbl,
+            totalDocs: sDocs.length,
+            pills: pills,
+            subcats: subcats,
+            app: appObj,
+            projectCodes: grp.projs.map(function (x) { return x.code; })
+          };
+          collections.push(col);
+          byScope[col.scope] = col;
+        });
+
+        // 3. Control Tower System & Incubator Archive
+        var tDocs = docs.filter(function (d) { return d.scope === 'TOWER'; });
+        var tSubcats = makeSubcatsForScope('TOWER', tDocs);
+        var towerCol = {
+          scope: 'TOWER',
+          tier: 'tower',
+          kind: 'tower',
+          title: '타워 운영 · 인큐베이터 · 주간 기록',
+          shortName: '컨트롤 타워',
+          repo: TOWER_OWNER + '/' + TOWER_REPO,
+          desc: '이번 주 블럭 보드 원본, 2027 연간 마스터 플랜, 신규 프로젝트 인큐베이터 기획안(무손목 운동·달팽이 매트 등) 및 지난 주간 기록입니다.',
+          countLabel: tDocs.length + '편 문서',
+          totalDocs: tDocs.length,
+          pills: tSubcats.filter(function (sc) { return sc.key !== 'ALL'; }).map(function (sc) { return sc.label + ' ' + sc.count; }),
+          subcats: tSubcats,
+          app: null
+        };
+        collections.push(towerCol);
+        byScope['TOWER'] = towerCol;
+
+        return { list: collections, byScope: byScope };
       }
 
       function buildWeeksTimeline(files) {
@@ -7925,6 +9156,7 @@
 
         var master = parseMasterTracker(files['tracker.md'] || '');
         var docs = buildDocsIndex(bundle, registry);
+        var shelfModel = buildBookshelfCollections(docs, registry);
 
         var projByCode = {}, localByCode = {}, refByCode = {}, allByCode = {};
         registry.managed.forEach(function (p) { projByCode[p.code] = p; allByCode[p.code] = p; });
@@ -7941,7 +9173,9 @@
           weekByKey: weekByKey,
           weekly: currentWeek,
           master: master,
-          docs: docs
+          docs: docs,
+          collections: shelfModel.list,
+          collectionByScope: shelfModel.byScope
         };
 
         if (!state.activeDocId && docs.length) state.activeDocId = docs[0].id;
@@ -9536,18 +10770,109 @@
       /* ============================================================
          RENDER VIEW 2: PORTFOLIO HUB & VISUAL PROGRESS CARDS
          ============================================================ */
+      function renderManagedProjectCard(proj, p, reposMap, isHoldCard) {
+        var liveInfo = extractRepoLiveWip(proj, reposMap);
+        var summary = p.master.summaryMap[proj.code] || {};
+        var statusText = summary.status || (liveInfo.live ? '정상 연동' : '요약 참조');
+        var statusClass = (isHoldCard || /(Hold|보류|주의|대기)/i.test(statusText)) ? 'warn' : 'ok';
+
+        var meter = computeProjectProgress(proj, liveInfo, summary);
+
+        var wipBullets = liveInfo.items.length
+          ? liveInfo.items
+          : (summary.wipHtml ? summary.wipHtml.split(/<br\s*\/?>/i).map(function (s) { return stripMdInline(s).replace(/^[•·-]\s*/, ''); }) : ['연결된 진행 항목 없음']);
+
+        var maxShow = isHoldCard ? 2 : 3;
+        var visibleWip = wipBullets.slice(0, maxShow);
+        var hiddenWip = wipBullets.slice(maxShow);
+
+        var targetDoc = p.docs.find(function (d) {
+          return d.repo === proj.repo && (d.relPath === proj.trackPath || (d.relPath && d.relPath.indexOf(proj.trackPath + '/') === 0));
+        }) || p.docs.find(function (d) { return d.repo === proj.repo; });
+
+        var shelfScope = repoToScopeKey(proj.repo);
+        var shelfSub = proj.code === 'PRJ-02' ? 'CULT_INSTA' : 'ALL';
+        var colInfo = p.collectionByScope && p.collectionByScope[shelfScope];
+        var shelfCount = 0;
+        if (colInfo) {
+          shelfCount = proj.repo === 'paja-a/career-hunt'
+            ? p.docs.filter(function (d) { return d.scope === shelfScope && d.refCat !== 'CAREER_ARCHIVE'; }).length
+            : (proj.code === 'PRJ-02'
+              ? p.docs.filter(function (d) { return d.scope === shelfScope && d.refCat === 'CULT_INSTA'; }).length
+              : colInfo.totalDocs);
+        }
+
+        var actionsHtml = '';
+        if (proj.app && proj.app.url) {
+          actionsHtml += renderAppLink(proj.app, 'btn-primary', ' 열기');
+          actionsHtml += '<button type="button" class="btn-secondary" data-open-shelf="' + esc(shelfScope) + '" data-open-subcat="' + esc(shelfSub) + '">문서함' + (shelfCount > 0 ? ' (' + shelfCount + ')' : '') + '</button>';
+        } else {
+          actionsHtml += '<button type="button" class="btn-primary" data-open-shelf="' + esc(shelfScope) + '" data-open-subcat="' + esc(shelfSub) + '">문서함 열기' + (shelfCount > 0 ? ' (' + shelfCount + '편)' : '') + ' →</button>';
+          if (targetDoc) {
+            actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">트래커</button>';
+          }
+        }
+
+        var moreHtml = hiddenWip.length
+          ? '<details class="more-wip"><summary>+ 나머지 ' + hiddenWip.length + '개 항목 보기</summary><ul>' +
+              hiddenWip.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') +
+            '</ul></details>'
+          : '';
+
+        return '<article class="project-card' + (isHoldCard ? ' is-hold' : '') + '">' +
+          '<div class="proj-head">' +
+            '<span class="proj-code">' + esc(proj.shortName) + '</span>' +
+            '<h3 class="proj-title">' + esc(proj.name) + '</h3>' +
+            '<span class="proj-status meta-chip ' + statusClass + '">' + esc(statusText) + '</span>' +
+            '<div class="proj-meta">' +
+              '<span>' + esc(proj.laborType) + '</span>' +
+              (liveInfo.commitDate ? '<span class="num-tab">· 최근 갱신 ' + esc(liveInfo.commitDate) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="proj-meter-box">' +
+            '<div class="proj-meter-head">' +
+              '<span class="proj-meter-label">' + esc(meter.label) + '</span>' +
+              '<span class="proj-meter-pct num-tab">' + esc(meter.right) + '</span>' +
+            '</div>' +
+            '<div class="prog-track"><div class="prog-fill ' + esc(meter.tone) + '" style="width:' + meter.pct + '%"></div></div>' +
+          '</div>' +
+          '<ul class="proj-wip-list">' +
+            visibleWip.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') +
+            (moreHtml ? '<li style="padding-left:0;">' + moreHtml + '</li>' : '') +
+          '</ul>' +
+          '<div class="proj-actions">' + actionsHtml + '</div>' +
+        '</article>';
+      }
+
       function renderPortfolio() {
         var p = state.parsed;
         if (!p) return;
         var reposMap = (state.bundle && state.bundle.repos) || {};
         var managed = p.registry.managed;
 
+        var activeWeekBlocks = (p.weekly && p.weekly.blocks) || [];
+        var scheduledCodes = {};
+        activeWeekBlocks.forEach(function (b) {
+          if (b.project && !b.isDeferred) scheduledCodes[b.project] = true;
+        });
+
+        var activeProjs = [];
+        var holdProjs = [];
+        managed.forEach(function (proj) {
+          var summary = p.master.summaryMap[proj.code] || {};
+          var st = summary.status || '';
+          var isHold = !scheduledCodes[proj.code] && (/(Hold|보류|동결)/i.test(st) || /Hold\s*대기|슬로우\s*트랙/i.test(proj.rule));
+          if (isHold) holdProjs.push(proj);
+          else activeProjs.push(proj);
+        });
+
         var genDate = state.bundle && state.bundle.generatedAt ? state.bundle.generatedAt.slice(0, 10) : '';
         document.getElementById('portfolio-header-chips').innerHTML =
-          '<span class="meta-chip accent num-tab">관리 프로젝트 ' + managed.length + '개</span>' +
+          '<span class="meta-chip accent num-tab">주력 가동 ' + activeProjs.length + '개</span>' +
+          (holdProjs.length ? '<span class="meta-chip num-tab">보류(Hold) ' + holdProjs.length + '개</span>' : '') +
           (genDate ? '<span class="meta-chip num-tab">동기화 ' + esc(genDate) + '</span>' : '');
 
-        // Collapsible 1-line Bottleneck Alerts (no wall of text!)
+        // Collapsible 1-line Bottleneck Alerts
         var alerts = p.master.bottlenecks.slice();
         document.getElementById('bottleneck-count-meta').textContent = alerts.length + '건 · 눌러서 상세 보기';
         document.getElementById('bottleneck-list').innerHTML = alerts.length ? alerts.map(function (al) {
@@ -9560,103 +10885,76 @@
           '</details>';
         }).join('') : '<div class="day-empty">현재 교차 병목 경보 없음</div>';
 
-        // Managed Project Cards with Visual Progress Meters & Max-3 Crisp Items
-        document.getElementById('managed-count-meta').textContent = managed.length + '개 운영 중';
-        var cardsHtml = managed.map(function (proj) {
-          var liveInfo = extractRepoLiveWip(proj, reposMap);
-          var summary = p.master.summaryMap[proj.code] || {};
-          var statusText = summary.status || (liveInfo.live ? '정상 연동' : '요약 참조');
-          var statusClass = statusText.indexOf('주의') >= 0 || statusText.indexOf('대기') >= 0 ? 'warn' : 'ok';
-
-          var meter = computeProjectProgress(proj, liveInfo, summary);
-
-          var wipBullets = liveInfo.items.length
-            ? liveInfo.items
-            : (summary.wipHtml ? summary.wipHtml.split(/<br\s*\/?>/i).map(function (s) { return stripMdInline(s).replace(/^[•·-]\s*/, ''); }) : ['연결된 진행 항목 없음']);
-
-          var visibleWip = wipBullets.slice(0, 3);
-          var hiddenWip = wipBullets.slice(3);
-
-          var targetDoc = p.docs.find(function (d) {
-            return d.repo === proj.repo && (d.relPath === proj.trackPath || (d.relPath && d.relPath.indexOf(proj.trackPath + '/') === 0));
-          });
-
-          var actionsHtml = '';
-          if (proj.app && proj.app.url) {
-            actionsHtml += renderAppLink(proj.app, 'btn-primary', ' 열기');
-          }
-          if (targetDoc) {
-            actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">상세 트래커</button>';
-          } else {
-            actionsHtml += '<button type="button" class="btn-secondary" data-open-doc="tower:tracker.md">요약 보기</button>';
-          }
-
-          var moreHtml = hiddenWip.length
-            ? '<details class="more-wip"><summary>+ 나머지 ' + hiddenWip.length + '개 항목 보기</summary><ul>' +
-                hiddenWip.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') +
-              '</ul></details>'
-            : '';
-
-          return '<article class="project-card">' +
-            '<div class="proj-head">' +
-              '<span class="proj-code">' + esc(proj.shortName) + '</span>' +
-              '<h3 class="proj-title">' + esc(proj.name) + '</h3>' +
-              '<span class="proj-status meta-chip ' + statusClass + '">' + esc(statusText) + '</span>' +
-              '<div class="proj-meta">' +
-                '<span>' + esc(proj.laborType) + '</span>' +
-                (liveInfo.commitDate ? '<span class="num-tab">· 최근 갱신 ' + esc(liveInfo.commitDate) + '</span>' : '') +
-              '</div>' +
-            '</div>' +
-            '<div class="proj-meter-box">' +
-              '<div class="proj-meter-head">' +
-                '<span class="proj-meter-label">' + esc(meter.label) + '</span>' +
-                '<span class="proj-meter-pct num-tab">' + esc(meter.right) + '</span>' +
-              '</div>' +
-              '<div class="prog-track"><div class="prog-fill ' + esc(meter.tone) + '" style="width:' + meter.pct + '%"></div></div>' +
-            '</div>' +
-            '<ul class="proj-wip-list">' +
-              visibleWip.map(function (b) { return '<li>' + esc(replaceProjectCodes(b)) + '</li>'; }).join('') +
-              (moreHtml ? '<li style="padding-left:0;">' + moreHtml + '</li>' : '') +
-            '</ul>' +
-            '<div class="proj-actions">' + actionsHtml + '</div>' +
-          '</article>';
+        // 1. Active Managed Project Cards
+        document.getElementById('managed-count-meta').textContent = activeProjs.length + '개 가동 중';
+        document.getElementById('project-grid').innerHTML = activeProjs.map(function (proj) {
+          return renderManagedProjectCard(proj, p, reposMap, false);
         }).join('');
 
-        cardsHtml += '<div class="expansion-card">' +
-          '<div class="eyebrow" style="margin-bottom:0;">Upcoming Slot</div>' +
-          '<div style="font-size:16px;font-weight:700;color:var(--ink);">신규 프로젝트 자동 편입 슬롯</div>' +
-          '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-muted);">총괄 채팅방에서 새 프로젝트를 추가하면 진행 바·트래커·전용 웹앱 런처가 자동 생성됩니다.</p>' +
-          '<div style="margin-top:4px;"><button type="button" class="btn-secondary" data-open-doc="tower:registry.md">레지스트리 보기</button></div>' +
-        '</div>';
+        // 2. Hold & Slow-Track Projects (Collapsible group so active focus stays clean while keeping 1-tap document access)
+        var holdSec = document.getElementById('hold-projects-section');
+        if (holdSec) {
+          if (holdProjs.length) {
+            holdSec.style.display = 'block';
+            var holdCardsHtml = holdProjs.map(function (proj) {
+              return renderManagedProjectCard(proj, p, reposMap, true);
+            }).join('') +
+            '<div class="expansion-card">' +
+              '<div class="eyebrow" style="margin-bottom:0;">Upcoming Slot</div>' +
+              '<div style="font-size:16px;font-weight:700;color:var(--ink);">신규 프로젝트 자동 편입 슬롯</div>' +
+              '<p style="margin:0;font-size:13px;line-height:1.6;color:var(--ink-muted);">총괄 채팅방에서 새 프로젝트를 추가하면 진행 게이지와 전용 문서함 책장이 자동 생성됩니다.</p>' +
+              '<div style="margin-top:4px;"><button type="button" class="btn-secondary" data-open-doc="tower:registry.md">레지스트리 보기</button></div>' +
+            '</div>';
+            holdSec.innerHTML =
+              '<details class="hub-hold-details" open>' +
+                '<summary>' +
+                  '<div class="hub-hold-title-wrap">' +
+                    '<span class="hub-hold-title">보류 · 슬로우 트랙 (Hold)</span>' +
+                    '<span class="meta-chip num-tab">' + holdProjs.length + '개 프로젝트</span>' +
+                  '</div>' +
+                  '<span class="hub-hold-caret"></span>' +
+                '</summary>' +
+                '<p class="hub-hold-note">현재 구직 · 1차 드랍 집중기 동안 주간 일정 배정을 보류해 둔 트랙입니다. 마스터플랜·시세 비교 리포트·트래커는 각 문서함에서 언제든 분류별로 열람할 수 있습니다.</p>' +
+                '<div class="project-grid">' + holdCardsHtml + '</div>' +
+              '</details>';
+          } else {
+            holdSec.style.display = 'none';
+            holdSec.innerHTML = '';
+          }
+        }
 
-        document.getElementById('project-grid').innerHTML = cardsHtml;
-
-        // Reference Knowledge Archives (e.g., paja-a/graphology)
-        var refs = p.registry.references || [];
+        // 3. Reference Knowledge & Pattern Vault Cards
+        var vaultCols = (p.collections || []).filter(function (c) { return c.tier === 'vault'; });
         var refSec = document.getElementById('reference-archives-section');
         if (refSec) {
-          if (refs.length) {
+          if (vaultCols.length) {
             refSec.style.display = 'block';
-            var reposMap = (state.bundle && state.bundle.repos) || {};
-            document.getElementById('reference-archives-list').innerHTML = refs.map(function (rf) {
-              var rInfo = reposMap[rf.repo];
-              var fileCnt = (rInfo && rInfo.files) ? Object.keys(rInfo.files).length : 0;
-              var chipTxt = fileCnt > 0 ? (fileCnt + '개 문서 동기화됨') : '실시간 동기화 시 전체 로드';
-              return '<div class="milestone-entry">' +
-                '<span class="ms-id">' + esc(rf.shortName) + '</span>' +
-                '<div class="ms-title">' + esc(rf.name) + ' <code style="font-size:12px;">' + esc(rf.repo) + '</code></div>' +
-                '<button type="button" class="btn-secondary ms-status" data-open-ref="' + esc(rf.code) + '" style="height:28px;padding:0 10px;font-size:12px;">문서 열기 · 검색 →</button>' +
-                '<div class="ms-details">' +
-                  '<span>' + esc(replaceProjectCodes(rf.note)) + ' · <strong class="num-tab">' + esc(chipTxt) + '</strong></span>' +
+            document.getElementById('reference-archives-list').innerHTML = vaultCols.map(function (vc) {
+              var pillsHtml = (vc.pills || []).map(function (pl) {
+                return '<span class="bs-mini-pill">' + esc(pl) + '</span>';
+              }).join('');
+              return '<button type="button" class="ref-vault-card" data-open-shelf="' + esc(vc.scope) + '">' +
+                '<div>' +
+                  '<div class="ref-vault-top">' +
+                    '<span class="eyebrow" style="margin:0;">' + esc(vc.shortName) + '</span>' +
+                    '<span class="meta-chip accent num-tab">' + esc(vc.countLabel) + '</span>' +
+                  '</div>' +
+                  '<div class="ref-vault-title">' + esc(vc.title) + '</div>' +
+                  '<div class="ref-vault-desc">' + esc(vc.desc) + '</div>' +
                 '</div>' +
-              '</div>';
+                (pillsHtml ? ('<div class="bs-card-pills">' + pillsHtml + '</div>') : '') +
+                '<div class="ref-vault-foot">' +
+                  '<span class="bs-card-repo">' + esc(vc.repo) + '</span>' +
+                  '<span>' + (vc.kind === 'knit' ? '도안 갤러리 책장 열기 →' : '백과 목차 · 역색인 열기 →') + '</span>' +
+                '</div>' +
+              '</button>';
             }).join('');
           } else {
             refSec.style.display = 'none';
           }
         }
 
-        // Local tracks with visual bar
+        // 4. Local tracks with direct incubator planning doc link
         var locals = p.registry.localTracks;
         var localSec = document.getElementById('local-tracks-section');
         if (locals.length) {
@@ -9664,9 +10962,19 @@
           document.getElementById('local-tracks-list').innerHTML = locals.map(function (lt) {
             var ltPct = lt.status.indexOf('가동') >= 0 ? 60 : (lt.status.indexOf('완료') >= 0 || lt.status.indexOf('준수') >= 0 ? 100 : 10);
             var ltTone = ltPct >= 100 ? 'ok' : (ltPct >= 50 ? 'accent' : 'soft');
+            var incHit = p.docs.find(function (d) {
+              if (d.id.indexOf('tower:incubator/') !== 0) return false;
+              if (d.content.indexOf(lt.code) >= 0) return true;
+              if (lt.code === 'INC-06' && /기초체력|운동/.test(d.id)) return true;
+              if (lt.code === 'INC-02' && /달팽이매트/.test(d.id)) return true;
+              return false;
+            });
+            var docBtn = incHit
+              ? (' <button type="button" class="btn-secondary" data-open-doc="' + esc(incHit.id) + '" style="height:24px;padding:0 8px;font-size:11.5px;margin-left:6px;">기획안 →</button>')
+              : '';
             return '<div class="milestone-entry">' +
               '<span class="ms-id">' + esc(lt.shortName) + '</span>' +
-              '<div class="ms-title">' + esc(lt.name) + '</div>' +
+              '<div class="ms-title">' + esc(lt.name) + docBtn + '</div>' +
               '<span class="ms-status meta-chip">' + esc(lt.status) + '</span>' +
               '<div class="ms-details">' +
                 '<div class="prog-track thin"><div class="prog-fill ' + ltTone + '" style="width:' + ltPct + '%"></div></div>' +
@@ -9702,7 +11010,6 @@
         if (!p) return;
         var ms = p.master.milestones;
 
-        // Render 4-Quarter Visual Timeline Cards
         document.getElementById('quarter-timeline').innerHTML = QUARTERS_2027.map(function (q) {
           var qItems = ms.filter(function (m) { return q.match.test(m.target); });
           var qAvg = qItems.length
@@ -9767,33 +11074,15 @@
       }
 
       /* ============================================================
-         RENDER VIEW 4: EDITORIAL DOCUMENT READER
+         RENDER VIEW 4: 3-STAGE INTEGRATED LIBRARY SHELVES & READER
+         (Stage 1: Bookshelf Home -> Stage 2: Scoped Shelf -> Stage 3: Scoped Reader)
          ============================================================ */
-      var REF_SUBCAT_LABELS = [
-        { key: 'ALL', label: '분류 전체' },
-        { key: 'INDEX', label: '색인·용어' },
-        { key: 'GLOBAL', label: '1. 전체특징' },
-        { key: 'STROKES', label: '2. 획·형태' },
-        { key: 'LOWER', label: '소문자 a–z' },
-        { key: 'UPPER', label: '대문자 A–Z' },
-        { key: 'NUM', label: '숫자·기호' },
-        { key: 'TRAITS', label: '서명·특질' },
-        { key: 'THEORY', label: '이론·응용' },
-        { key: 'SOURCES', label: '출처·규칙' },
-        { key: 'KNIT_INDEX', label: '대장·양식' },
-        { key: 'KNIT_BABY', label: '아기·아동복' },
-        { key: 'KNIT_ADULT', label: '성인 의류' },
-        { key: 'KNIT_ACC', label: '소품·잡화' },
-        { key: 'KNIT_ETC', label: '리빙·기타' }
-      ];
-
       function scrollToHeadingSlug(rawHash) {
         if (!rawHash) return;
         var slug = String(rawHash).replace(/^#/, '');
         try { slug = decodeURIComponent(slug); } catch (e) {}
         var el = document.getElementById(slug) || document.getElementById(slugifyHeading(slug));
         if (!el) return;
-        // Eagerly start loading visible specimen images in the jumped-to section
         var sib = el.nextElementSibling;
         var preloaded = 0;
         while (sib && !/^H[1-3]$/.test(sib.tagName) && preloaded < 8) {
@@ -9823,16 +11112,64 @@
           docId: cur.id,
           title: cur.title,
           scope: state.docScope,
+          stage: state.docStage,
           subcat: state.docSubcat,
           scrollY: window.scrollY || 0
         });
         if (state.docHistory.length > 18) state.docHistory.shift();
       }
 
+      function openBookshelfOverview(scopeKey, subcatKey) {
+        if (!state.parsed) return;
+        document.body.classList.remove('mobile-reading');
+        if (!scopeKey || scopeKey === 'HOME' || !state.parsed.collectionByScope[scopeKey]) {
+          state.docScope = 'HOME';
+          state.docStage = 'home';
+          state.docSubcat = 'ALL';
+          state.docSearch = '';
+          renderDocs();
+          switchTab('docs', false);
+          return;
+        }
+        state.docScope = scopeKey;
+        state.docStage = 'shelf';
+        state.docSubcat = subcatKey || 'ALL';
+        state.docSearch = '';
+        var sInp = document.getElementById('docs-shelf-search-input');
+        if (sInp) sInp.value = '';
+        var rInp = document.getElementById('doc-search-input');
+        if (rInp) rInp.value = '';
+        renderDocs();
+        switchTab('docs', false);
+      }
+
+      function openDocInScopedReader(docId, pushHist) {
+        if (!state.parsed || !docId) return;
+        var hit = state.parsed.docs.find(function (d) { return d.id === docId; });
+        if (!hit) return;
+        if (pushHist && state.docStage === 'reader' && hit.id !== state.activeDocId) {
+          pushDocHistory();
+        }
+        state.docScope = hit.scope || 'TOWER';
+        state.docStage = 'reader';
+        if (state.docSubcat !== 'ALL' && state.docSubcat !== 'KNIT_WIP' && hit.refCat && state.docSubcat !== hit.refCat) {
+          state.docSubcat = 'ALL';
+        }
+        state.activeDocId = hit.id;
+        var isMob = window.innerWidth <= 960;
+        if (isMob) document.body.classList.add('mobile-reading');
+        if (state.activeTab !== 'docs') {
+          switchTab('docs', isMob);
+        }
+        renderDocs();
+        window.scrollTo(0, 0);
+      }
+
       function navigateToRepoDoc(repo, relPath, hash, pushHist) {
         if (!state.parsed) return;
         var cleanRel = String(relPath || '').replace(/^\/+/, '');
-        var targetId = 'repo:' + repo + '/' + cleanRel;
+        var towerFull = TOWER_OWNER + '/' + TOWER_REPO;
+        var targetId = (repo === towerFull) ? ('tower:' + cleanRel) : ('repo:' + repo + '/' + cleanRel);
         var hit = state.parsed.docs.find(function (d) { return d.id === targetId; });
         if (!hit && cleanRel) {
           var lowerTarget = (repo + '/' + cleanRel).toLowerCase();
@@ -9841,21 +11178,24 @@
           });
         }
         if (!hit) {
-          showToast('아직 작성되지 않은 예정 항목입니다 (' + cleanRel.split('/').pop() + ')');
+          showToast('아직 동기화되지 않았거나 작성 전인 항목입니다 (' + cleanRel.split('/').pop() + ')');
           return;
         }
         if (pushHist !== false && hit.id !== state.activeDocId) {
           pushDocHistory();
         }
-        if (state.docScope !== 'ALL' && state.docScope !== hit.scope) {
-          state.docScope = hit.scope;
-        }
+        state.docScope = hit.scope;
+        state.docStage = 'reader';
         if (state.docSubcat !== 'ALL' && hit.refCat && state.docSubcat !== hit.refCat) {
           state.docSubcat = 'ALL';
         }
         state.activeDocId = hit.id;
         state.pendingDocHash = hash || '';
-        if (window.innerWidth <= 960) document.body.classList.add('mobile-reading');
+        var isMob = window.innerWidth <= 960;
+        if (isMob) document.body.classList.add('mobile-reading');
+        if (state.activeTab !== 'docs') {
+          switchTab('docs', isMob);
+        }
         renderDocs();
         if (!hash) window.scrollTo(0, 0);
       }
@@ -9875,6 +11215,7 @@
         }
         pushDocHistory();
         state.docScope = indexDoc.scope;
+        state.docStage = 'reader';
         state.docSubcat = 'ALL';
         state.activeDocId = indexDoc.id;
         state.pendingTraitQuery = traitName;
@@ -9884,74 +11225,438 @@
 
       function renderWorkEntryBtn(d) {
         var sel = d.id === state.activeDocId ? ' selected' : '';
-        var subHtml = d.subtitle ? ('<span class="work-entry-sub">' + esc(d.subtitle) + '</span>') : '';
+        var subTxt = d.badge || d.subtitle || '';
+        var subHtml = subTxt ? ('<span class="work-entry-sub">' + esc(subTxt) + '</span>') : '';
         return '<button type="button" class="work-entry' + sel + '" data-select-doc="' + esc(d.id) + '">' +
           '<span class="work-entry-head"><span class="work-entry-title">' + esc(d.title) + '</span>' + subHtml + '</span>' +
           '<span class="work-entry-meta">' + esc(d.meta) + '</span>' +
         '</button>';
       }
 
+      function renderDocItemCardHtml(d) {
+        var badgeTxt = d.badge || d.kStatus || d.group.replace(/^\d+[-A-Z·\s]*·\s*/, '');
+        var toneCls = d.badgeTone ? (' ' + d.badgeTone) : (d.isWip ? ' accent' : '');
+        var rightMeta = d.subtitle || d.updated || (d.relPath ? d.relPath.split('/').pop() : '');
+        var bodyLen = (d.body || d.content || '').length;
+        return '<button type="button" class="doc-item-card" data-select-doc="' + esc(d.id) + '">' +
+          '<div class="doc-item-top">' +
+            '<span class="meta-chip' + toneCls + '">' + esc(badgeTxt) + '</span>' +
+            (rightMeta ? '<span class="num-tab" style="font-size:11.5px;color:var(--ink-faint);">' + esc(rightMeta) + '</span>' : '') +
+          '</div>' +
+          '<div class="doc-item-title">' + esc(d.title) + '</div>' +
+          (d.summary ? '<div class="doc-item-summary">' + esc(d.summary) + '</div>' : '') +
+          '<div class="doc-item-foot">' +
+            '<span>' + esc(d.relPath || d.meta) + '</span>' +
+            '<span class="num-tab">' + bodyLen.toLocaleString() + '자 →</span>' +
+          '</div>' +
+        '</button>';
+      }
+
+      function renderKnitPatternCardHtml(d) {
+        var repoRec = (state.bundle && state.bundle.repos && state.bundle.repos[d.repo]) || null;
+        var sha = (d.coverImg && repoRec && repoRec.imageShas && repoRec.imageShas[d.coverImg]) || '';
+        var thumbHtml = '';
+        if (d.coverImg) {
+          var statusMsg = getPat() ? '도안 사진 불러오는 중…' : '마스터 토큰 연결 시 사진 표시';
+          thumbHtml = '<div class="knit-thumb-stage">' +
+            '<img class="knit-thumb-img gh-private-img" data-gh-repo="' + esc(d.repo) + '" data-gh-path="' + esc(d.coverImg) + '"' + (sha ? (' data-gh-sha="' + esc(sha) + '"') : '') + ' alt="' + esc(d.title) + '" />' +
+            '<span class="specimen-status">' + esc(statusMsg) + '</span>' +
+          '</div>';
+        } else {
+          thumbHtml = '<div class="knit-thumb-stage no-photo">' +
+            '<div class="knit-thumb-placeholder">' +
+              '<strong>완역 · 내 게이지 작업노트</strong>' +
+              '<span>' + esc((d.kDesigner ? d.kDesigner + ' · ' : '') + (d.kNeedle || '코수 치트시트 포함')) + '</span>' +
+            '</div>' +
+          '</div>';
+        }
+        var metaLine = [d.kDesigner, d.kNeedle].filter(Boolean).join(' · ') || d.meta;
+        return '<button type="button" class="knit-pattern-card" data-select-doc="' + esc(d.id) + '">' +
+          thumbHtml +
+          '<div class="knit-card-body">' +
+            '<div class="knit-card-chips">' +
+              '<span class="meta-chip' + (d.isWip ? ' accent' : '') + '">' + esc(d.kStatus || '소장 도안') + '</span>' +
+              '<span class="meta-chip">' + esc(d.kCatLabel || '도안') + '</span>' +
+            '</div>' +
+            '<div class="knit-card-title">' + esc(d.title) + '</div>' +
+            (d.subtitle ? '<div class="knit-card-sub">' + esc(d.subtitle) + '</div>' : '') +
+            '<div class="knit-card-meta">' + esc(metaLine) + '</div>' +
+          '</div>' +
+        '</button>';
+      }
+
+      function buildBookshelfCardHtml(col) {
+        var pillsHtml = (col.pills || []).map(function (pl) {
+          return '<span class="bs-mini-pill">' + esc(pl) + '</span>';
+        }).join('');
+        var ctaLabel = col.kind === 'knit'
+          ? '도안 갤러리 열기 →'
+          : (col.kind === 'graphology' ? '백과 목차 열기 →' : '문서 책장 열기 →');
+        return '<button type="button" class="bookshelf-card" data-open-shelf="' + esc(col.scope) + '">' +
+          '<div>' +
+            '<div class="bs-card-top">' +
+              '<span class="eyebrow" style="margin:0;">' + esc(col.shortName) + '</span>' +
+              '<span class="meta-chip' + (col.tier === 'vault' ? ' accent' : '') + ' num-tab">' + esc(col.countLabel) + '</span>' +
+            '</div>' +
+            '<div class="bs-card-title">' + esc(col.title) + '</div>' +
+            '<div class="bs-card-desc">' + esc(col.desc) + '</div>' +
+          '</div>' +
+          (pillsHtml ? ('<div class="bs-card-pills">' + pillsHtml + '</div>') : '') +
+          '<div class="bs-card-foot">' +
+            '<span class="bs-card-repo">' + esc(col.repo) + '</span>' +
+            '<span>' + ctaLabel + '</span>' +
+          '</div>' +
+        '</button>';
+      }
+
+      function renderDocsHomeStage(p) {
+        var cols = p.collections || [];
+        var chipsEl = document.getElementById('docs-home-chips');
+        if (chipsEl) {
+          chipsEl.innerHTML =
+            '<span class="meta-chip accent num-tab">' + cols.length + '개 책장</span>' +
+            '<span class="meta-chip num-tab">총 ' + p.docs.length + '편 문서</span>';
+        }
+
+        var gq = (state.globalDocSearch || '').trim().toLowerCase();
+        var bodyEl = document.getElementById('docs-home-body');
+        if (!bodyEl) return;
+
+        if (gq) {
+          var hits = p.docs.filter(function (d) {
+            return d.title.toLowerCase().indexOf(gq) >= 0 ||
+              (d.subtitle && d.subtitle.toLowerCase().indexOf(gq) >= 0) ||
+              (d.badge && d.badge.toLowerCase().indexOf(gq) >= 0) ||
+              d.meta.toLowerCase().indexOf(gq) >= 0 ||
+              d.content.toLowerCase().indexOf(gq) >= 0;
+          });
+          if (!hits.length) {
+            bodyEl.innerHTML = '<div class="day-empty">"' + esc(state.globalDocSearch) + '" 검색 결과가 없습니다.</div>';
+            return;
+          }
+          var byCol = {};
+          var colOrder = [];
+          hits.forEach(function (d) {
+            if (!byCol[d.scope]) { byCol[d.scope] = []; colOrder.push(d.scope); }
+            byCol[d.scope].push(d);
+          });
+          bodyEl.innerHTML = colOrder.map(function (scKey) {
+            var col = p.collectionByScope[scKey];
+            var cTitle = col ? col.title : scKey;
+            var list = byCol[scKey];
+            var shown = list.slice(0, 12);
+            return '<div class="doc-group-section">' +
+              '<div class="section-head" style="margin-top:0;">' +
+                '<h2 class="section-h2" style="font-size:17px;">' + esc(cTitle) + '</h2>' +
+                '<span class="section-meta num-tab">' + list.length + '건 일치</span>' +
+              '</div>' +
+              '<div class="doc-card-grid">' + shown.map(renderDocItemCardHtml).join('') + '</div>' +
+              (list.length > 12 ? '<div style="margin-top:8px;"><button type="button" class="btn-secondary" data-open-shelf="' + esc(scKey) + '">이 책장에서 전체 결과 보기 (' + list.length + '건) →</button></div>' : '') +
+            '</div>';
+          }).join('');
+          return;
+        }
+
+        var vaultCols = cols.filter(function (c) { return c.tier === 'vault'; });
+        var projCols = cols.filter(function (c) { return c.tier === 'project'; });
+        var towerCols = cols.filter(function (c) { return c.tier === 'tower'; });
+
+        var html = '';
+        if (vaultCols.length) {
+          html += '<div class="section-head" style="margin-top:0;">' +
+            '<h2 class="section-h2">도안 · 지식 아카이브</h2>' +
+            '<span class="section-meta">사진 갤러리 · 백과사전 역색인</span>' +
+          '</div>' +
+          '<div class="bookshelf-grid featured-two">' + vaultCols.map(buildBookshelfCardHtml).join('') + '</div>';
+        }
+        if (projCols.length) {
+          html += '<div class="section-head">' +
+            '<h2 class="section-h2">실무 프로젝트 문서함</h2>' +
+            '<span class="section-meta num-tab">' + projCols.length + '개 저장소</span>' +
+          '</div>' +
+          '<div class="bookshelf-grid">' + projCols.map(buildBookshelfCardHtml).join('') + '</div>';
+        }
+        if (towerCols.length) {
+          html += '<div class="section-head">' +
+            '<h2 class="section-h2">컨트롤 타워 · 인큐베이터 기획함</h2>' +
+            '<span class="section-meta">운영 본진 · 지난 주간 보드</span>' +
+          '</div>' +
+          '<div class="bookshelf-grid featured-two">' + towerCols.map(buildBookshelfCardHtml).join('') + '</div>';
+        }
+        bodyEl.innerHTML = html;
+      }
+
+      function renderScopedShelfStage(p) {
+        var col = p.collectionByScope[state.docScope];
+        if (!col) {
+          state.docScope = 'HOME';
+          state.docStage = 'home';
+          renderDocs();
+          return;
+        }
+
+        var selEl = document.getElementById('scoped-shelf-select');
+        if (selEl) {
+          selEl.innerHTML = p.collections.map(function (c) {
+            return '<option value="' + esc(c.scope) + '"' + (c.scope === col.scope ? ' selected' : '') + '>' + esc(c.shortName + ' (' + c.totalDocs + ')') + '</option>';
+          }).join('');
+        }
+
+        var headEl = document.getElementById('scoped-shelf-header');
+        if (headEl) {
+          var appLinkHtml = (col.app && col.app.url) ? renderAppLink(col.app, 'btn-secondary', ' 전용앱') : '';
+          headEl.innerHTML =
+            '<div>' +
+              '<div class="eyebrow">' + esc(col.repo) + '</div>' +
+              '<h1 class="folio-h1">' + esc(col.title) + '</h1>' +
+              '<p class="folio-sub">' + esc(col.desc) + '</p>' +
+            '</div>' +
+            '<div class="header-meta-right">' +
+              '<span class="meta-chip accent num-tab">' + esc(col.countLabel) + '</span>' +
+              appLinkHtml +
+            '</div>';
+        }
+
+        var subtabsEl = document.getElementById('scoped-subtabs');
+        var subcats = col.subcats || [];
+        if (!subcats.some(function (sc) { return sc.key === state.docSubcat; })) {
+          state.docSubcat = 'ALL';
+        }
+        if (subtabsEl) {
+          if (subcats.length > 1) {
+            subtabsEl.style.display = 'flex';
+            subtabsEl.innerHTML = subcats.map(function (sc) {
+              return '<button type="button" class="filter-chip' + (state.docSubcat === sc.key ? ' active' : '') + '" data-doc-subcat="' + esc(sc.key) + '">' +
+                esc(sc.label) + ' <span class="num-tab" style="opacity:0.75;">' + sc.count + '</span>' +
+              '</button>';
+            }).join('');
+          } else {
+            subtabsEl.style.display = 'none';
+            subtabsEl.innerHTML = '';
+          }
+        }
+
+        var sq = (state.docSearch || '').trim().toLowerCase();
+        var scopeDocs = p.docs.filter(function (d) { return d.scope === col.scope; });
+        var filtered = scopeDocs.filter(function (d) {
+          if (state.docSubcat !== 'ALL') {
+            if (state.docSubcat === 'KNIT_WIP') {
+              if (!d.isWip) return false;
+            } else if (d.refCat !== state.docSubcat) {
+              return false;
+            }
+          }
+          if (!sq) return true;
+          return d.title.toLowerCase().indexOf(sq) >= 0 ||
+            (d.subtitle && d.subtitle.toLowerCase().indexOf(sq) >= 0) ||
+            (d.badge && d.badge.toLowerCase().indexOf(sq) >= 0) ||
+            d.meta.toLowerCase().indexOf(sq) >= 0 ||
+            d.content.toLowerCase().indexOf(sq) >= 0;
+        });
+
+        var bodyEl = document.getElementById('scoped-shelf-body');
+        if (!bodyEl) return;
+
+        if (!filtered.length) {
+          bodyEl.innerHTML = '<div class="day-empty">조건에 맞는 문서가 없습니다.</div>';
+          return;
+        }
+
+        // Custom Visual View 1: Knit Pattern Photo Gallery (REF-02)
+        if (col.kind === 'knit') {
+          var patDocs = filtered.filter(function (d) { return d.isKnitPattern; });
+          var idxDocs = filtered.filter(function (d) { return !d.isKnitPattern; });
+          var kHtml = '';
+          if (patDocs.length) {
+            kHtml += '<div class="knit-pattern-grid">' + patDocs.map(renderKnitPatternCardHtml).join('') + '</div>';
+          }
+          if (idxDocs.length) {
+            kHtml += '<div class="doc-group-section" style="margin-top:' + (patDocs.length ? '20px' : '0') + ';">' +
+              '<div class="section-head" style="margin-top:0;"><h2 class="section-h2" style="font-size:16px;">소장 도안 대장 · 정리 양식</h2></div>' +
+              '<div class="doc-card-grid">' + idxDocs.map(renderDocItemCardHtml).join('') + '</div>' +
+            '</div>';
+          }
+          bodyEl.innerHTML = kHtml;
+          hydratePrivateImages(bodyEl);
+          return;
+        }
+
+        // Custom Visual View 2: Graphology Encyclopedia Directory (REF-01 when browsing ALL without search)
+        if (col.kind === 'graphology' && !sq && state.docSubcat === 'ALL') {
+          var idxEntries = scopeDocs.filter(function (d) { return d.refCat === 'INDEX'; });
+          var lowerKeys = scopeDocs.filter(function (d) { return d.refCat === 'LOWER' && !!d.alphaKey; });
+          var upperKeys = scopeDocs.filter(function (d) { return d.refCat === 'UPPER' && !!d.alphaKey; });
+          var numKeys = scopeDocs.filter(function (d) { return d.refCat === 'NUM' && !!d.alphaKey; });
+
+          var gHtml = '';
+          if (idxEntries.length) {
+            gHtml += '<div class="graph-quick-grid">' + idxEntries.slice(0, 2).map(renderDocItemCardHtml).join('') + '</div>';
+          }
+          if (lowerKeys.length || upperKeys.length) {
+            gHtml += '<div class="graph-keypads-grid">';
+            if (lowerKeys.length) {
+              gHtml += '<div class="graph-keypad-box">' +
+                '<div class="rail-group-title" style="margin-bottom:6px;">3-A · 소문자 (a–z) 형태별 바로가기</div>' +
+                '<div class="alpha-keypad">' + lowerKeys.map(function (d) {
+                  return '<button type="button" class="alpha-key" data-select-doc="' + esc(d.id) + '" title="' + esc(d.title) + '">' + esc(d.alphaKey) + '</button>';
+                }).join('') + '</div>' +
+              '</div>';
+            }
+            if (upperKeys.length || numKeys.length) {
+              gHtml += '<div class="graph-keypad-box">' +
+                '<div class="rail-group-title" style="margin-bottom:6px;">3-B/C · 대문자 (A–Z · I) &amp; 숫자</div>' +
+                '<div class="alpha-keypad">' + upperKeys.concat(numKeys).map(function (d) {
+                  return '<button type="button" class="alpha-key" data-select-doc="' + esc(d.id) + '" title="' + esc(d.title) + '">' + esc(d.alphaKey) + '</button>';
+                }).join('') + '</div>' +
+              '</div>';
+            }
+            gHtml += '</div>';
+          }
+
+          var topicCats = ['GLOBAL', 'STROKES', 'TRAITS', 'THEORY', 'SOURCES'];
+          topicCats.forEach(function (tc) {
+            var tDocs = scopeDocs.filter(function (d) { return d.refCat === tc; });
+            if (!tDocs.length) return;
+            var gTitle = tDocs[0].group;
+            if (tc === 'SOURCES') {
+              gHtml += '<details class="hub-hold-details" style="margin-top:16px;">' +
+                '<summary>' +
+                  '<div class="hub-hold-title-wrap"><span class="hub-hold-title">' + esc(gTitle) + '</span><span class="meta-chip num-tab">' + tDocs.length + '건</span></div>' +
+                  '<span class="hub-hold-caret"></span>' +
+                '</summary>' +
+                '<div class="doc-card-grid" style="margin-top:12px;">' + tDocs.map(renderDocItemCardHtml).join('') + '</div>' +
+              '</details>';
+            } else {
+              gHtml += '<div class="graph-topic-section">' +
+                '<div class="section-head" style="margin-top:0;">' +
+                  '<h2 class="section-h2" style="font-size:16.5px;">' + esc(gTitle) + '</h2>' +
+                  '<span class="section-meta num-tab">' + tDocs.length + '개 항목</span>' +
+                '</div>' +
+                '<div class="doc-card-grid">' + tDocs.map(renderDocItemCardHtml).join('') + '</div>' +
+              '</div>';
+            }
+          });
+          bodyEl.innerHTML = gHtml;
+          return;
+        }
+
+        // Standard Grouped Structured Document Cards (Career, Housing, Studio, Culture, Pori, Part-time, Tower)
+        var groups = {};
+        var groupOrder = [];
+        filtered.forEach(function (d) {
+          if (!groups[d.group]) { groups[d.group] = []; groupOrder.push(d.group); }
+          groups[d.group].push(d);
+        });
+
+        bodyEl.innerHTML = groupOrder.map(function (gName) {
+          var gDocs = groups[gName];
+          var shouldCollapse = !sq && state.docSubcat === 'ALL' && gDocs[0] && gDocs[0].collapsedGroup;
+          if (shouldCollapse) {
+            return '<details class="hub-hold-details" style="margin-top:14px;">' +
+              '<summary>' +
+                '<div class="hub-hold-title-wrap">' +
+                  '<span class="hub-hold-title">' + esc(gName) + '</span>' +
+                  '<span class="meta-chip num-tab">' + gDocs.length + '건 보관</span>' +
+                '</div>' +
+                '<span class="hub-hold-caret"></span>' +
+              '</summary>' +
+              '<div class="doc-card-grid" style="margin-top:12px;">' + gDocs.map(renderDocItemCardHtml).join('') + '</div>' +
+            '</details>';
+          }
+          return '<div class="doc-group-section">' +
+            '<div class="section-head" style="margin-top:0;">' +
+              '<h2 class="section-h2" style="font-size:16.5px;">' + esc(gName) + '</h2>' +
+              '<span class="section-meta num-tab">' + gDocs.length + '편</span>' +
+            '</div>' +
+            '<div class="doc-card-grid">' + gDocs.map(renderDocItemCardHtml).join('') + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
       function renderDocs() {
         var p = state.parsed;
         if (!p) return;
 
-        var scopeOpts = [
-          { key: 'ALL', label: '전체' },
-          { key: 'TOWER', label: '타워·일정' },
-          { key: 'TRACKER', label: '실무 트래커' }
-        ];
-        (p.registry.references || []).forEach(function (rf) {
-          var rfCnt = p.docs.filter(function (d) { return d.scope === rf.code && d.id.indexOf('ref-guide:') !== 0 && d.refCat !== 'SOURCES'; }).length;
-          scopeOpts.push({ key: rf.code, label: rf.shortName + (rfCnt > 0 ? ' (' + rfCnt + ')' : '') });
-        });
-        if (!scopeOpts.some(function (s) { return s.key === state.docScope; })) state.docScope = 'ALL';
+        var homeStage = document.getElementById('docs-home-stage');
+        var shelfStage = document.getElementById('docs-shelf-stage');
+        var readerStage = document.getElementById('docs-reader-workspace');
 
-        var scopeEl = document.getElementById('doc-scope-chips');
-        if (scopeEl) {
-          scopeEl.innerHTML = scopeOpts.map(function (s) {
-            return '<button type="button" class="filter-chip' + (state.docScope === s.key ? ' active' : '') + '" data-doc-scope="' + esc(s.key) + '" style="height:26px;padding:0 9px;font-size:11.5px;">' + esc(s.label) + '</button>';
-          }).join('');
+        if (!state.docScope || state.docScope === 'HOME' || state.docStage === 'home') {
+          state.docScope = 'HOME';
+          state.docStage = 'home';
+          document.body.classList.remove('mobile-reading');
+          if (homeStage) homeStage.classList.add('active');
+          if (shelfStage) shelfStage.classList.remove('active');
+          if (readerStage) readerStage.classList.remove('active');
+          renderDocsHomeStage(p);
+          return;
         }
 
-        var isRefScope = !!(p.refByCode && p.refByCode[state.docScope]);
+        if (!p.collectionByScope[state.docScope]) {
+          var fallbackDoc = p.docs.find(function (d) { return d.id === state.activeDocId; });
+          state.docScope = fallbackDoc ? fallbackDoc.scope : 'HOME';
+          if (state.docScope === 'HOME') {
+            state.docStage = 'home';
+            renderDocs();
+            return;
+          }
+        }
+
+        if (state.docStage === 'shelf') {
+          document.body.classList.remove('mobile-reading');
+          if (homeStage) homeStage.classList.remove('active');
+          if (shelfStage) shelfStage.classList.add('active');
+          if (readerStage) readerStage.classList.remove('active');
+          renderScopedShelfStage(p);
+          return;
+        }
+
+        // Stage 3: Scoped Reader Workspace
+        if (homeStage) homeStage.classList.remove('active');
+        if (shelfStage) shelfStage.classList.remove('active');
+        if (readerStage) readerStage.classList.add('active');
+
+        var col = p.collectionByScope[state.docScope];
+        var railNameEl = document.getElementById('rail-shelf-name');
+        if (railNameEl && col) {
+          railNameEl.innerHTML = '<span>' + esc(col.title) + '</span><span class="meta-chip num-tab">' + esc(col.countLabel) + '</span>';
+        }
+
         var subcatEl = document.getElementById('doc-subcat-chips');
+        var subOpts = (col && col.subcats) ? col.subcats : [];
         if (subcatEl) {
-          if (isRefScope) {
-            var scopeDocs = p.docs.filter(function (d) { return d.scope === state.docScope; });
-            var availCats = {};
-            scopeDocs.forEach(function (d) { if (d.refCat) availCats[d.refCat] = (availCats[d.refCat] || 0) + 1; });
-            var subOpts = REF_SUBCAT_LABELS.filter(function (sc) { return sc.key === 'ALL' || availCats[sc.key]; });
-            if (!subOpts.some(function (sc) { return sc.key === state.docSubcat; })) state.docSubcat = 'ALL';
-            if (subOpts.length > 2) {
-              subcatEl.style.display = 'flex';
-              subcatEl.innerHTML = subOpts.map(function (sc) {
-                return '<button type="button" class="filter-chip' + (state.docSubcat === sc.key ? ' active' : '') + '" data-doc-subcat="' + esc(sc.key) + '" style="height:24px;padding:0 8px;font-size:11px;">' + esc(sc.label) + '</button>';
-              }).join('');
-            } else {
-              subcatEl.style.display = 'none';
-              subcatEl.innerHTML = '';
-            }
+          if (!subOpts.some(function (sc) { return sc.key === state.docSubcat; })) state.docSubcat = 'ALL';
+          if (subOpts.length > 2) {
+            subcatEl.style.display = 'flex';
+            subcatEl.innerHTML = subOpts.map(function (sc) {
+              return '<button type="button" class="filter-chip' + (state.docSubcat === sc.key ? ' active' : '') + '" data-doc-subcat="' + esc(sc.key) + '" style="height:24px;padding:0 8px;font-size:11px;">' + esc(sc.label) + '</button>';
+            }).join('');
           } else {
-            state.docSubcat = 'ALL';
             subcatEl.style.display = 'none';
             subcatEl.innerHTML = '';
           }
         }
 
-        var q = state.docSearch.trim().toLowerCase();
+        var q = (state.docSearch || '').trim().toLowerCase();
         var filtered = p.docs.filter(function (d) {
-          if (state.docScope !== 'ALL' && d.scope !== state.docScope) return false;
-          if (isRefScope && state.docSubcat !== 'ALL' && d.refCat !== state.docSubcat) return false;
+          if (d.scope !== state.docScope) return false;
+          if (state.docSubcat !== 'ALL') {
+            if (state.docSubcat === 'KNIT_WIP') {
+              if (!d.isWip) return false;
+            } else if (d.refCat !== state.docSubcat) {
+              return false;
+            }
+          }
           if (!q) return true;
           return d.title.toLowerCase().indexOf(q) >= 0 ||
             (d.subtitle && d.subtitle.toLowerCase().indexOf(q) >= 0) ||
+            (d.badge && d.badge.toLowerCase().indexOf(q) >= 0) ||
             d.meta.toLowerCase().indexOf(q) >= 0 ||
             d.content.toLowerCase().indexOf(q) >= 0;
         });
 
-        var activeInAll = p.docs.find(function (d) { return d.id === state.activeDocId; });
-        var activeMatchesScope = activeInAll && (state.docScope === 'ALL' || activeInAll.scope === state.docScope);
-        var doc = activeMatchesScope ? activeInAll : (filtered[0] || activeInAll || p.docs[0]);
+        var activeInScope = p.docs.find(function (d) { return d.id === state.activeDocId && d.scope === state.docScope; });
+        var doc = activeInScope || filtered[0] || p.docs.find(function (d) { return d.scope === state.docScope; }) || p.docs[0];
         if (doc) state.activeDocId = doc.id;
 
         var groups = {};
@@ -9965,10 +11670,10 @@
           var gDocs = groups[gName];
           var firstD = gDocs[0];
           var isAlphaGroup = !q && firstD && (firstD.refCat === 'LOWER' || firstD.refCat === 'UPPER' || firstD.refCat === 'NUM');
-          var isCollapsedSources = !q && state.docSubcat === 'ALL' && firstD && firstD.collapsedGroup;
+          var isCollapsed = !q && state.docSubcat === 'ALL' && firstD && firstD.collapsedGroup;
           var hasActiveInGroup = gDocs.some(function (d) { return d.id === state.activeDocId; });
 
-          if (isCollapsedSources) {
+          if (isCollapsed) {
             return '<details class="rail-details"' + (hasActiveInGroup ? ' open' : '') + '>' +
               '<summary><span>' + esc(gName) + ' (' + gDocs.length + ')</span></summary>' +
               '<div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div>' +
@@ -10003,7 +11708,7 @@
               subFamilyHtml +
               (showCardsDirect
                 ? ('<div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div>')
-                : ('<details class="rail-details"' + (hasActiveInGroup && subFamilyDocs.length <= 1 ? '' : '') + ' style="border-top:0;padding-top:0;margin-top:0;"><summary style="padding-top:0;"><span>상세 카드 보기 (' + gDocs.length + ')</span></summary><div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div></details>')) +
+                : ('<details class="rail-details" style="border-top:0;padding-top:0;margin-top:0;"><summary style="padding-top:0;"><span>상세 카드 보기 (' + gDocs.length + ')</span></summary><div class="work-list">' + gDocs.map(renderWorkEntryBtn).join('') + '</div></details>')) +
             '</div>';
           }
 
@@ -10016,12 +11721,16 @@
         if (!doc) return;
 
         document.getElementById('reader-mobile-title').textContent = doc.title;
+        var mobBackBtn = document.getElementById('mobile-back-btn');
+        if (mobBackBtn) {
+          mobBackBtn.textContent = '← ' + (col ? col.shortName : '책장');
+        }
 
-        var topBarLeft = '';
+        var leftNavBtns = '<button type="button" class="doc-back-btn" data-shelf-overview="1">← ' + esc(col ? col.shortName : '책장') + ' 카드 목록</button>';
         if (state.docHistory.length > 0) {
           var prevHist = state.docHistory[state.docHistory.length - 1];
-          var shortPrev = prevHist.title.length > 18 ? (prevHist.title.slice(0, 18) + '…') : prevHist.title;
-          topBarLeft = '<button type="button" class="doc-back-btn" id="doc-history-back-btn">← 이전: ' + esc(shortPrev) + '</button>';
+          var shortPrev = prevHist.title.length > 16 ? (prevHist.title.slice(0, 16) + '…') : prevHist.title;
+          leftNavBtns += ' <button type="button" class="doc-back-btn" id="doc-history-back-btn">이전: ' + esc(shortPrev) + '</button>';
         }
         var topBarRight = '';
         if (doc.isReference && doc.repo === 'paja-a/graphology' && doc.refCat !== 'INDEX' && doc.refCat !== 'SOURCES') {
@@ -10029,9 +11738,8 @@
             (state.expandAllNotes ? '문헌 세부 진술: 전체 펼침 ✓' : '문헌 세부 진술: 요약 보기') +
           '</button>';
         }
-        var topBarHtml = (topBarLeft || topBarRight)
-          ? ('<div class="doc-top-bar">' + (topBarLeft || '<span></span>') + topBarRight + '</div>')
-          : '';
+        var onlyShelfBackCls = (!state.docHistory.length && !topBarRight) ? ' only-shelf-back' : '';
+        var topBarHtml = '<div class="doc-top-bar' + onlyShelfBackCls + '"><span>' + leftNavBtns + '</span>' + topBarRight + '</div>';
 
         var subTitleHtml = doc.subtitle ? ('<div class="article-sub">' + esc(doc.subtitle) + '</div>') : '';
         var sourcesDrawerHtml = '';
@@ -10059,23 +11767,26 @@
           '</div>' +
           sourcesDrawerHtml;
 
-        // Build In-Article Quick TOC & Sub-Form Jump Bar
+        // Build In-Article Quick TOC & Sub-Form Jump Bar (active for Reference archives & any multi-section document)
         var tocEl = document.getElementById('doc-article-toc');
         if (tocEl) {
           var hdInfo = extractDocHeadings(bodyText);
-          if (doc.isReference && (hdInfo.sections.length >= 2 || hdInfo.forms.length >= 2)) {
+          var showToc = doc.isReference
+            ? (hdInfo.sections.length >= 2 || hdInfo.forms.length >= 2)
+            : (hdInfo.sections.length >= 3);
+          if (showToc) {
             var isKnitDoc = doc.repo === 'paja-a/knit-library';
-            var subUnitWord = isKnitDoc ? '구간' : '형태';
-            var subDrawerTitle = isKnitDoc ? '파트 · 세부 구간 바로가기' : '세부 형태 · 항목 바로가기';
+            var subUnitWord = isKnitDoc ? '구간' : '항목';
+            var subDrawerTitle = isKnitDoc ? '파트 · 세부 구간 바로가기' : '세부 항목 · 형태 바로가기';
             var secChips = hdInfo.sections.map(function (sec) {
-              var cntTxt = sec.subCount > 0 ? (' (' + sec.subCount + ')') : '';
+              var cntTxt = (doc.isReference && sec.subCount > 0) ? (' (' + sec.subCount + ')') : '';
               return '<a href="#' + esc(sec.id) + '" class="toc-chip" data-scroll-hash="' + esc(sec.id) + '"><span>' + esc(sec.title + cntTxt) + '</span></a>';
             }).join('');
             var formsDrawer = '';
-            if (hdInfo.forms.length >= 2 && !/^INDEX\.md$/i.test(doc.relPath || '')) {
+            if (doc.isReference && hdInfo.forms.length >= 2 && !/^INDEX\.md$/i.test(doc.relPath || '')) {
               var openDefault = hdInfo.forms.length <= 14 ? ' open' : '';
               var filterInp = hdInfo.forms.length > 12
-                ? '<input type="search" class="toc-filter-input" id="toc-form-filter-input" placeholder="세부 ' + subUnitWord + ' 빠른 검색 (' + hdInfo.forms.length + '개 ' + subUnitWord + ' 중 필터)" aria-label="세부 ' + subUnitWord + ' 검색" />'
+                ? '<input type="search" class="toc-filter-input" id="toc-form-filter-input" placeholder="세부 ' + subUnitWord + ' 빠른 검색 (' + hdInfo.forms.length + '개 중 필터)" aria-label="세부 ' + subUnitWord + ' 검색" />'
                 : '';
               formsDrawer = '<details class="toc-forms-details"' + openDefault + '>' +
                 '<summary><span>' + subDrawerTitle + ' (' + hdInfo.forms.length + '개)</span></summary>' +
@@ -10119,7 +11830,9 @@
           }, 30);
         }
 
-        var navList = filtered.length ? filtered : p.docs.filter(function (d) { return d.scope === doc.scope; });
+        var navList = filtered.length
+          ? filtered.filter(function (d) { return !d.collapsedGroup || d.id === doc.id; })
+          : p.docs.filter(function (d) { return d.scope === doc.scope; });
         var navIdx = navList.findIndex(function (d) { return d.id === doc.id; });
         var prevDoc = navIdx > 0 ? navList[navIdx - 1] : null;
         var nextDoc = (navIdx >= 0 && navIdx < navList.length - 1) ? navList[navIdx + 1] : null;
@@ -10218,12 +11931,9 @@
           actHtml += renderAppLink(proj.app, 'btn-secondary', '');
         }
         if (proj && proj.repo) {
-          var targetDoc = p.docs.find(function (d) { return d.repo === proj.repo; });
-          if (targetDoc) {
-            actHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(targetDoc.id) + '">트래커</button>';
-          }
+          actHtml += '<button type="button" class="btn-secondary" data-open-shelf="' + esc(repoToScopeKey(proj.repo)) + '">문서함</button>';
         } else if (proj) {
-          var incDoc = p.docs.find(function (d) { return d.id.indexOf('tower:incubator/') === 0 && d.content.indexOf(proj.code) >= 0; });
+          var incDoc = p.docs.find(function (d) { return d.id.indexOf('tower:incubator/') === 0 && (d.content.indexOf(proj.code) >= 0 || (proj.code === 'INC-06' && /기초체력|운동/.test(d.id))); });
           actHtml += '<button type="button" class="btn-secondary" data-open-doc="' + esc(incDoc ? incDoc.id : 'tower:tracker.md') + '">기획안</button>';
         }
         document.getElementById('bs-actions').innerHTML = actHtml;
@@ -10279,7 +11989,11 @@
         });
         window.scrollTo(0, 0);
         if (tabName === 'docs') {
-          hydratePrivateImages(document.getElementById('doc-prose'));
+          if (state.docStage === 'shelf') {
+            hydratePrivateImages(document.getElementById('scoped-shelf-body'));
+          } else if (state.docStage === 'reader') {
+            hydratePrivateImages(document.getElementById('doc-prose'));
+          }
         }
       }
 
@@ -10373,69 +12087,21 @@
           }
         }
 
-        // 2. Dynamically parse registry.md and fetch every registered Managed Repo!
+        // 2. Unified Recursive Tree & Incremental SHA Sync across ALL Managed & Reference Repositories
         var reg = parseRegistry(towerFiles['registry.md'] || '');
         var reposData = {};
-        var uniqueRepos = {};
-        reg.managed.forEach(function (m) {
-          if (!uniqueRepos[m.repo]) uniqueRepos[m.repo] = [];
-          uniqueRepos[m.repo].push(m.trackPath);
+        var repoSpecs = {};
+        (reg.managed || []).forEach(function (m) {
+          if (!m.repo || m.repo === TOWER_OWNER + '/' + TOWER_REPO) return;
+          if (!repoSpecs[m.repo]) repoSpecs[m.repo] = { repo: m.repo, isReference: false };
+        });
+        (reg.references || []).forEach(function (rf) {
+          if (!rf.repo || rf.repo === TOWER_OWNER + '/' + TOWER_REPO) return;
+          repoSpecs[rf.repo] = { repo: rf.repo, isReference: true };
         });
 
-        await Promise.all(Object.keys(uniqueRepos).map(async function (repoName) {
-          var rec = { repo: repoName, status: 'ok', commit: {}, files: {} };
-          var cResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/commits?per_page=1', jsonHeaders);
-          if (!cResp.ok) {
-            rec.status = 'HTTP ' + cResp.status;
-            reposData[repoName] = rec;
-            return;
-          }
-          if (cResp.data && cResp.data[0] && cResp.data[0].commit) {
-            rec.commit = {
-              date: cResp.data[0].commit.committer.date,
-              message: cResp.data[0].commit.message.split('\n')[0]
-            };
-          }
-
-          await Promise.all(uniqueRepos[repoName].map(async function (tpath) {
-            if (tpath.endsWith('.md')) {
-              var txt = await ghFetchText('https://api.github.com/repos/' + repoName + '/contents/' + tpath, rawHeaders);
-              if (txt != null) rec.files[tpath] = txt;
-              if (tpath === 'README.md') {
-                await Promise.all(['docs', 'entries'].map(async function (subDir) {
-                  var sResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/contents/' + subDir, jsonHeaders);
-                  if (sResp.ok && Array.isArray(sResp.data)) {
-                    var sFiles = sResp.data.filter(function (e) { return e.type === 'file' && /\.md$/.test(e.name); }).slice(0, 6);
-                    await Promise.all(sFiles.map(async function (e) {
-                      var rel = subDir + '/' + e.name;
-                      var stxt = await ghFetchText('https://api.github.com/repos/' + repoName + '/contents/' + encodeURI(rel), rawHeaders);
-                      if (stxt != null) rec.files[rel] = stxt;
-                    }));
-                  }
-                }));
-              }
-            } else {
-              var listResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/contents/' + tpath, jsonHeaders);
-              if (listResp.ok && Array.isArray(listResp.data)) {
-                var mdEntries = listResp.data.filter(function (e) {
-                  return e.type === 'file' && /\.md$/.test(e.name) && e.name !== 'account-strategy.md';
-                }).slice(0, 6);
-                await Promise.all(mdEntries.map(async function (e) {
-                  var rel = tpath + '/' + e.name;
-                  var txt = await ghFetchText('https://api.github.com/repos/' + repoName + '/contents/' + encodeURI(rel), rawHeaders);
-                  if (txt != null) rec.files[rel] = txt;
-                }));
-              }
-            }
-          }));
-
-          reposData[repoName] = rec;
-        }));
-
-        // 3. Fetch Reference Knowledge Archives (e.g. paja-a/graphology) with incremental SHA cache & private image SHA map
-        await Promise.all((reg.references || []).map(async function (rf) {
-          var repoName = rf.repo;
-          if (!repoName || reposData[repoName]) return;
+        await Promise.all(Object.keys(repoSpecs).map(async function (repoName) {
+          var spec = repoSpecs[repoName];
           var prevRec = await getRefRepoFromIdb(repoName);
           var rec = {
             repo: repoName,
@@ -10446,8 +12112,10 @@
             files: {},
             fileShas: {},
             imageShas: {},
-            isReference: true
+            isReference: !!spec.isReference,
+            syncSchema: 2
           };
+
           var metaResp = await ghFetchJson('https://api.github.com/repos/' + repoName, jsonHeaders);
           if (!metaResp.ok) {
             if (prevRec && prevRec.files && Object.keys(prevRec.files).length > 0) {
@@ -10461,8 +12129,12 @@
           var defBranch = (metaResp.data && metaResp.data.default_branch) || 'main';
           rec.defaultBranch = defBranch;
 
-          var cResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/commits?per_page=1', jsonHeaders);
+          var cResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/commits?per_page=1&_t=' + Date.now(), jsonHeaders);
           if (!cResp.ok) {
+            if (prevRec && prevRec.files && Object.keys(prevRec.files).length > 0 && cResp.status !== 409) {
+              reposData[repoName] = prevRec;
+              return;
+            }
             rec.status = cResp.status === 409 ? 'empty' : ('HTTP ' + cResp.status);
             reposData[repoName] = rec;
             return;
@@ -10476,52 +12148,54 @@
             };
           }
 
-          // Fast reuse if commit SHA is unchanged and files (plus imageShas for graphology) are already cached in IndexedDB
+          var needsImages = (repoName === 'paja-a/graphology' || repoName === 'paja-a/knit-library');
           if (
             headSha &&
             prevRec &&
+            prevRec.syncSchema === 2 &&
             prevRec.headSha === headSha &&
             prevRec.imageShas &&
-            (repoName !== 'paja-a/graphology' || Object.keys(prevRec.imageShas).length > 0) &&
+            (!needsImages || Object.keys(prevRec.imageShas).length > 0) &&
             Object.keys(prevRec.files || {}).length > 0
           ) {
             prevRec.commit = rec.commit;
             prevRec.status = 'ok';
+            prevRec.isReference = !!spec.isReference;
             reposData[repoName] = prevRec;
             return;
           }
 
           var treeRef = headSha || defBranch;
-          var refTreeResp = await ghFetchJson('https://api.github.com/repos/' + repoName + '/git/trees/' + encodeURIComponent(treeRef) + '?recursive=1', jsonHeaders);
-          if (!refTreeResp.ok || !refTreeResp.data) {
-            rec.status = refTreeResp.status === 409 ? 'empty' : ('HTTP ' + refTreeResp.status);
+          var treeRespExt = await ghFetchJson('https://api.github.com/repos/' + repoName + '/git/trees/' + encodeURIComponent(treeRef) + '?recursive=1', jsonHeaders);
+          if (!treeRespExt.ok || !treeRespExt.data) {
+            rec.status = treeRespExt.status === 409 ? 'empty' : ('HTTP ' + treeRespExt.status);
             reposData[repoName] = rec;
             return;
           }
 
-          var allTreeItems = refTreeResp.data.tree || [];
+          var allTreeItems = treeRespExt.data.tree || [];
           allTreeItems.forEach(function (it) {
             if (it.type === 'blob' && /\.(png|jpe?g|webp|gif|svg)$/i.test(it.path)) {
               rec.imageShas[it.path] = it.sha;
             }
           });
 
-          var refTargets = allTreeItems.filter(function (it) {
+          var mdTargets = allTreeItems.filter(function (it) {
             return it.type === 'blob' &&
               /\.(md|markdown|txt)$/i.test(it.path) &&
-              !/^(node_modules|\.git|\.github|dist|build)\//i.test(it.path) &&
-              !/^(AGENTS|CLAUDE|GEMINI)\.md$/i.test(it.path) &&
+              !/^(node_modules|\.git|\.github|dist|build|skills|scripts|docs\/assets)\//i.test(it.path) &&
+              !/(^|\/)(AGENTS|CLAUDE|GEMINI)\.md$/i.test(it.path) &&
               (it.size || 0) <= 2500000;
           }).slice(0, 800);
 
-          if (!refTargets.length) {
+          if (!mdTargets.length) {
             rec.status = 'empty';
             reposData[repoName] = rec;
             return;
           }
 
           var toDownload = [];
-          refTargets.forEach(function (it) {
+          mdTargets.forEach(function (it) {
             rec.fileShas[it.path] = it.sha;
             if (
               prevRec &&
@@ -10658,7 +12332,40 @@
 
         var navBtn = target.closest('[data-nav]');
         if (navBtn) {
-          switchTab(navBtn.getAttribute('data-nav'), false);
+          var navTarget = navBtn.getAttribute('data-nav');
+          if (navTarget === 'docs' && state.activeTab === 'docs' && state.docStage !== 'home') {
+            openBookshelfOverview('HOME');
+            return;
+          }
+          switchTab(navTarget, false);
+          return;
+        }
+
+        var openShelfBtn = target.closest('[data-open-shelf]');
+        if (openShelfBtn) {
+          closeBlockSheet();
+          openBookshelfOverview(
+            openShelfBtn.getAttribute('data-open-shelf') || 'HOME',
+            openShelfBtn.getAttribute('data-open-subcat') || 'ALL'
+          );
+          return;
+        }
+
+        if (target.closest('[data-shelf-home]')) {
+          openBookshelfOverview('HOME');
+          return;
+        }
+
+        if (target.closest('[data-shelf-overview]')) {
+          document.body.classList.remove('mobile-reading');
+          if (state.docScope && state.docScope !== 'HOME') {
+            state.docStage = 'shelf';
+          } else {
+            state.docScope = 'HOME';
+            state.docStage = 'home';
+          }
+          renderDocs();
+          window.scrollTo(0, 0);
           return;
         }
 
@@ -10940,14 +12647,7 @@
 
         var dsc = target.closest('[data-doc-scope]');
         if (dsc) {
-          var nextScope = dsc.getAttribute('data-doc-scope') || 'ALL';
-          state.docScope = nextScope;
-          state.docSubcat = 'ALL';
-          if (state.parsed && nextScope !== 'ALL') {
-            var firstHit = state.parsed.docs.find(function (d) { return d.scope === nextScope; });
-            if (firstHit) state.activeDocId = firstHit.id;
-          }
-          renderDocs();
+          openBookshelfOverview(dsc.getAttribute('data-doc-scope') || 'HOME', 'ALL');
           return;
         }
 
@@ -10955,9 +12655,11 @@
         if (dsub) {
           var nextSub = dsub.getAttribute('data-doc-subcat') || 'ALL';
           state.docSubcat = nextSub;
-          if (state.parsed && nextSub !== 'ALL') {
+          if (state.docStage === 'reader' && state.parsed && nextSub !== 'ALL') {
             var firstSubHit = state.parsed.docs.find(function (d) {
-              return (state.docScope === 'ALL' || d.scope === state.docScope) && d.refCat === nextSub;
+              if (d.scope !== state.docScope) return false;
+              if (nextSub === 'KNIT_WIP') return !!d.isWip;
+              return d.refCat === nextSub;
             });
             if (firstSubHit) state.activeDocId = firstSubHit.id;
           }
@@ -10967,18 +12669,7 @@
 
         var oref = target.closest('[data-open-ref]');
         if (oref) {
-          var refCode = oref.getAttribute('data-open-ref');
-          state.docScope = refCode || 'ALL';
-          state.docSubcat = 'ALL';
-          state.docSearch = '';
-          var sInp = document.getElementById('doc-search-input');
-          if (sInp) sInp.value = '';
-          if (state.parsed) {
-            var firstRefDoc = state.parsed.docs.find(function (d) { return d.scope === refCode; });
-            if (firstRefDoc) state.activeDocId = firstRefDoc.id;
-          }
-          renderDocs();
-          switchTab('docs', false);
+          openBookshelfOverview(oref.getAttribute('data-open-ref') || 'HOME', 'ALL');
           return;
         }
 
@@ -10986,6 +12677,7 @@
           var prevEntry = state.docHistory.pop();
           if (prevEntry) {
             state.docScope = prevEntry.scope || state.docScope;
+            state.docStage = prevEntry.stage || 'reader';
             state.docSubcat = prevEntry.subcat || 'ALL';
             state.activeDocId = prevEntry.docId;
             renderDocs();
@@ -11038,25 +12730,13 @@
         var od = target.closest('[data-open-doc]');
         if (od) {
           closeBlockSheet();
-          state.docScope = 'ALL';
-          state.activeDocId = od.getAttribute('data-open-doc');
-          var isMob = window.innerWidth <= 960;
-          if (isMob) document.body.classList.add('mobile-reading');
-          switchTab('docs', isMob);
-          renderDocs();
+          openDocInScopedReader(od.getAttribute('data-open-doc'), false);
           return;
         }
 
         var sd = target.closest('[data-select-doc]');
         if (sd) {
-          var nextDocId = sd.getAttribute('data-select-doc');
-          if (nextDocId && nextDocId !== state.activeDocId) {
-            pushDocHistory();
-          }
-          state.activeDocId = nextDocId;
-          if (window.innerWidth <= 960) document.body.classList.add('mobile-reading');
-          renderDocs();
-          window.scrollTo(0, 0);
+          openDocInScopedReader(sd.getAttribute('data-select-doc'), true);
           return;
         }
 
@@ -11091,6 +12771,8 @@
           var fDayR = state.todayFocusDay || resolveRealTodayDay(cwR, getKstNowParts());
           setDayEnergy(cwR.fullCode, fDayR, Number(t.value || 100));
           refreshInteractiveViews();
+        } else if (t && t.id === 'scoped-shelf-select') {
+          openBookshelfOverview(t.value || 'HOME', 'ALL');
         }
       });
 
@@ -11105,6 +12787,14 @@
             var mLive = valLive >= 75 ? '평상시 모드' : (valLive >= 35 ? '반전력 모드' : '저전력 · 손목 보호 모드');
             lblEl.textContent = '컨디션 · 손목 배터리 · ' + valLive + '% ' + mLive;
           }
+        } else if (t && t.id === 'docs-global-search-input') {
+          state.globalDocSearch = t.value;
+          renderDocs();
+        } else if (t && t.id === 'docs-shelf-search-input') {
+          state.docSearch = t.value;
+          var rInp = document.getElementById('doc-search-input');
+          if (rInp && rInp.value !== t.value) rInp.value = t.value;
+          renderDocs();
         } else if (t && t.id === 'toc-form-filter-input') {
           var fq = t.value.trim().toLowerCase();
           var listEl = document.getElementById('toc-forms-chip-list');
@@ -11153,6 +12843,14 @@
       });
       document.getElementById('mobile-back-btn').addEventListener('click', function () {
         document.body.classList.remove('mobile-reading');
+        if (state.docScope && state.docScope !== 'HOME') {
+          state.docStage = 'shelf';
+        } else {
+          state.docScope = 'HOME';
+          state.docStage = 'home';
+        }
+        renderDocs();
+        window.scrollTo(0, 0);
       });
 
       document.querySelectorAll('#theme-strip button').forEach(function (b) {
@@ -11180,6 +12878,8 @@
 
       document.getElementById('doc-search-input').addEventListener('input', function (e) {
         state.docSearch = e.target.value;
+        var sInp = document.getElementById('docs-shelf-search-input');
+        if (sInp && sInp.value !== e.target.value) sInp.value = e.target.value;
         renderDocs();
       });
 
