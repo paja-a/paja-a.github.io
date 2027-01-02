@@ -5237,6 +5237,241 @@
         max-width: 175px;
       }
     }
+
+    /* ============================================================
+       READING & VIEWING MEMO PAD (Separate from Task Quick Inbox)
+       ============================================================ */
+    .rm-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      margin-left: 4px;
+      border-radius: var(--r-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .rm-count-pill.dirty {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .rm-launcher-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-md);
+      font-size: 12.5px;
+    }
+    .rm-launcher-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      color: var(--ink-body);
+    }
+    .rm-launcher-title {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .rm-launcher-sub {
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rm-sheet {
+      max-width: 640px;
+    }
+    .rm-composer {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .rm-quick-works {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .rm-work-chip {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: var(--r-full);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--ink-body);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rm-work-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .rm-field-row {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) 118px;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .rm-input,
+    .rm-select,
+    .rm-textarea {
+      width: 100%;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 7px 10px;
+    }
+    .rm-textarea {
+      min-height: 76px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+    .rm-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rm-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rm-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .rm-group {
+      border: 1px solid var(--card-border);
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .rm-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+    .rm-group-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .rm-group-actions {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .rm-mini-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--surface);
+      color: var(--ink-body);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rm-mini-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .rm-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .rm-item:last-child { border-bottom: 0; }
+    .rm-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .rm-loc-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--card-border);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 5px;
+    }
+    .rm-item-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-body);
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+    .rm-item-actions {
+      display: inline-flex;
+      gap: 6px;
+    }
+    @media (max-width: 560px) {
+      .rm-field-row {
+        grid-template-columns: 78px minmax(0, 1fr);
+      }
+      .rm-field-row .rm-loc-input {
+        grid-column: 1 / -1;
+      }
+    }
+    body[data-theme="eink"] .rm-launcher-strip,
+    body[data-theme="eink"] .rm-composer,
+    body[data-theme="eink"] .rm-group,
+    body[data-theme="eink"] .rm-work-chip,
+    body[data-theme="eink"] .rm-mini-btn,
+    body[data-theme="eink"] .rm-input,
+    body[data-theme="eink"] .rm-select,
+    body[data-theme="eink"] .rm-textarea {
+      background: #FFFFFF;
+      color: #000000;
+      border: 1.25px solid #000000;
+    }
+    body[data-theme="eink"] .rm-work-chip.active,
+    body[data-theme="eink"] .rm-mini-btn.primary,
+    body[data-theme="eink"] .rm-count-pill {
+      background: #000000;
+      color: #FFFFFF;
+      border-color: #000000;
+    }
   </style>
 </head>
 <body data-theme="paper" data-font="sans">
@@ -5256,6 +5491,10 @@
       </nav>
 
       <div class="mast-actions">
+        <button type="button" class="icon-btn" id="open-reading-memo-btn" aria-label="감상·독서 실시간 메모장">
+          <span>메모</span>
+          <span class="rm-count-pill num-tab" id="rm-mast-count" style="display:none;">0</span>
+        </button>
         <button type="button" class="icon-btn" id="open-sync-btn" aria-label="저장소 동기화">
           <span class="sync-dot" id="sync-dot"></span>
           <span id="sync-btn-label">동기화</span>
@@ -5352,6 +5591,13 @@
           <button type="submit" class="quick-capture-submit">+ 추가</button>
         </form>
         <div id="quick-inbox-container"></div>
+        <div class="rm-launcher-strip" id="today-reading-memo-strip">
+          <div class="rm-launcher-left">
+            <span class="rm-launcher-title">감상 · 독서 메모장</span>
+            <span class="rm-launcher-sub" id="today-rm-summary">영화 · 책 · 문서 보며 조각 메모 &amp; 바로 공유</span>
+          </div>
+          <button type="button" class="rm-mini-btn" data-open-rm="1">메모장 열기 →</button>
+        </div>
       </section>
 
       <!-- Today + Tomorrow + Day-After 3-Column Board -->
@@ -5603,7 +5849,10 @@
         <div class="reader-mobile-top">
           <button type="button" class="icon-btn" id="mobile-back-btn" style="height:32px;padding:0 10px;">← 책장 목록</button>
           <span class="reader-mobile-title" id="reader-mobile-title">문서</span>
-          <button type="button" class="icon-btn" id="mobile-aa-btn" style="height:32px;padding:0 10px;">Aa</button>
+          <div style="display:inline-flex;gap:5px;align-items:center;">
+            <button type="button" class="icon-btn" data-open-rm="doc" style="height:32px;padding:0 9px;">메모</button>
+            <button type="button" class="icon-btn" id="mobile-aa-btn" style="height:32px;padding:0 10px;">Aa</button>
+          </div>
         </div>
         <article class="article-canvas">
           <header class="article-head" id="doc-article-head"></header>
@@ -5665,7 +5914,7 @@
         <button type="button" class="sheet-close" id="sync-close" aria-label="닫기">×</button>
       </div>
       <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink-muted);">
-        마스터 토큰 1개로 <code>관제탑</code>과 모든 하위 웹앱이 공통 키(<code>paja_master_pat_v1</code>)를 공유합니다. <code>Contents: Read-only</code>로도 전 기기 열람이 되며, <code>paja-a/control-tower</code>에 <code>Read and write</code>를 켜면 웹에서 체크·빠른메모를 GitHub 및 아이폰 위젯으로 바로 저장할 수 있습니다.
+        마스터 토큰 1개로 <code>관제탑</code>과 모든 하위 웹앱이 공통 키(<code>paja_master_pat_v1</code>)를 공유합니다. <code>Contents: Read-only</code>로도 전 기기 열람이 되며, <code>paja-a/control-tower</code> 및 <code>paja-a/culture-archive</code>에 <code>Read and write</code>를 켜면 체크·빠른메모·감상 독서메모를 GitHub로 바로 저장할 수 있습니다.
       </p>
       <div class="repo-sync-list" id="repo-sync-list"></div>
       <form id="sync-pat-form" autocomplete="on">
@@ -5693,6 +5942,60 @@
         </div>
         <button type="button" class="btn-secondary" id="copy-ios-widget-btn" style="width:100%;">iOS 위젯 코드 복사 (토큰 자동 포함)</button>
       </div>
+      <div style="margin-top:10px;padding:12px;background:var(--bg);border:1px solid var(--card-border);border-radius:var(--r-md);">
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">BOOX 팔마 2 프로 독서 위젯 · 대기화면 (.apk)</div>
+        <div style="font-size:12px;line-height:1.55;color:var(--ink-muted);margin-bottom:10px;">
+          팔마 브라우저에서 내려받아 설치하면 1비트 E-Ink 홈 위젯(<code>4×5</code> · 타이머·연속일·미니달력·주간체크·1비트 표지)과 <code>Locked</code> 잠금화면 이미지(<code>Pictures/Screensaver/palma_lockscreen.png</code>) 자동 출력을 지원합니다.
+        </div>
+        <a href="./downloads/palma-reading-widget.apk" download="palma-reading-widget.apk" class="btn-secondary" style="display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;">팔마 서재 위젯 .apk 다운로드</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- READING & VIEWING MEMO PAD MODAL / DRAWER -->
+  <div class="sheet-backdrop" id="reading-memo-backdrop" role="dialog" aria-modal="true" aria-labelledby="rm-modal-title">
+    <div class="modal-sheet rm-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">Reading &amp; Viewing Memo Pad</div>
+          <h2 class="sheet-title" id="rm-modal-title">감상 · 독서 실시간 메모장</h2>
+        </div>
+        <button type="button" class="sheet-close" id="rm-close-btn" aria-label="닫기">×</button>
+      </div>
+
+      <form class="rm-composer" id="rm-form" autocomplete="off">
+        <div class="rm-quick-works" id="rm-quick-works"></div>
+        <div class="rm-field-row">
+          <select class="rm-select" id="rm-cat-select" aria-label="메모 구분">
+            <option value="영화">영화</option>
+            <option value="도서" selected>도서</option>
+            <option value="이론">이론</option>
+            <option value="문서">문서</option>
+            <option value="기타">기타</option>
+          </select>
+          <input type="text" class="rm-input" id="rm-work-input" placeholder="작품 · 문서 제목 (예: 파워 오브 도그)" aria-label="작품 또는 대상 제목" />
+          <input type="text" class="rm-input rm-loc-input" id="rm-loc-input" placeholder="위치 (p.42, 38%)" aria-label="쪽수 또는 장면 위치" />
+        </div>
+        <textarea class="rm-textarea" id="rm-body-input" placeholder="읽거나 보면서 떠오른 장면·문장·의문을 바로 적어 두세요 (Cmd/Ctrl+Enter 저장)"></textarea>
+        <div class="rm-submit-row">
+          <span style="font-size:12px;color:var(--ink-muted);" id="rm-edit-indicator">이 기기에 즉시 저장되며 교양 서재와 공유됩니다.</span>
+          <div style="display:inline-flex;gap:6px;">
+            <button type="button" class="rm-mini-btn" id="rm-cancel-edit-btn" style="display:none;">취소</button>
+            <button type="submit" class="rm-mini-btn primary" id="rm-submit-btn">+ 메모 남기기</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="rm-toolbar">
+        <div class="rm-filter-row" id="rm-filter-pills"></div>
+        <div style="display:inline-flex;gap:5px;flex-wrap:wrap;">
+          <button type="button" class="rm-mini-btn" id="rm-share-filtered-btn">공유</button>
+          <button type="button" class="rm-mini-btn" id="rm-copy-filtered-btn">채팅용 복사</button>
+          <button type="button" class="rm-mini-btn primary" id="rm-github-sync-btn">GitHub 저장</button>
+        </div>
+      </div>
+
+      <div id="rm-list-container"></div>
     </div>
   </div>
 
@@ -9183,6 +9486,7 @@
         document.getElementById('lock-view').style.display = 'none';
         renderSyncIndicator();
         renderAll();
+        if (typeof refreshReadingMemoUI === 'function') refreshReadingMemoUI();
       }
 
       function getActiveWeek() {
@@ -11764,6 +12068,7 @@
             '<code>' + esc(doc.meta) + '</code>' +
             (doc.updated ? ('<span class="num-tab">· 갱신 ' + esc(doc.updated) + '</span>') : '') +
             '<span class="num-tab">· ' + bodyText.length.toLocaleString() + '자</span>' +
+            '<button type="button" class="rm-mini-btn" data-open-rm="doc" style="margin-left:auto;">+ 이 문서 메모</button>' +
           '</div>' +
           sourcesDrawerHtml;
 
@@ -13055,6 +13360,675 @@
         showToast('마스터 토큰과 캐시를 삭제했습니다');
       });
 
+      /* ============================================================
+         READING & VIEWING MEMO PAD (paja_reading_memos_v1 ↔ culture-archive/reading-memos.md)
+         ============================================================ */
+      var LS_READING_MEMOS = 'paja_reading_memos_v1';
+      var CULTURE_REPO_FULL = 'paja-a/culture-archive';
+      var READING_MEMOS_PATH = 'reading-memos.md';
+      var rmUi = {
+        filterWork: 'ALL',
+        editingId: null,
+        syncing: false
+      };
+
+      function loadReadingMemoStore() {
+        var raw = loadJSON(LS_READING_MEMOS, null);
+        if (!raw || typeof raw !== 'object') {
+          return { items: [], deletedIds: {}, dirty: false };
+        }
+        return {
+          items: Array.isArray(raw.items) ? raw.items : [],
+          deletedIds: (raw.deletedIds && typeof raw.deletedIds === 'object') ? raw.deletedIds : {},
+          dirty: !!raw.dirty
+        };
+      }
+
+      function saveReadingMemoStore(store) {
+        saveJSON(LS_READING_MEMOS, store);
+      }
+
+      function decodeCellBr(s) {
+        return String(s == null ? '' : s)
+          .replace(/<br\s*\/?>/gi, '\n')
+          .replace(/／/g, '|')
+          .trim();
+      }
+
+      function encodeCellBr(s) {
+        return String(s == null ? '' : s)
+          .replace(/\|/g, '／')
+          .replace(/\r\n/g, '\n')
+          .replace(/\n/g, '<br>')
+          .trim();
+      }
+
+      function parseReadingMemosMd(mdText) {
+        var rows = extractMarkedTable(String(mdText || ''), '<!-- READING_MEMOS_START -->', '<!-- READING_MEMOS_END -->');
+        var list = [];
+        rows.forEach(function (r) {
+          if (r.length < 6) return;
+          var id = cleanCell(r[0]);
+          if (!id || id === '-' || id === 'ID') return;
+          var st = cleanCell(r[6] || '활성');
+          if (st.indexOf('삭제') >= 0) return;
+          list.push({
+            id: id,
+            createdAt: cleanCell(r[1]),
+            category: cleanCell(r[2]) || '도서',
+            work: decodeCellBr(stripMdInline(r[3])) || '자유 메모',
+            loc: cleanCell(r[4]) === '-' ? '' : decodeCellBr(stripMdInline(r[4])),
+            text: decodeCellBr(r[5]),
+            synced: true
+          });
+        });
+        return list;
+      }
+
+      function buildReadingMemosMd(items) {
+        var lines = [
+          '# 감상 · 독서 실시간 메모장 (`Reading & Viewing Memos`)',
+          '',
+          '> 영화 시청 · 도서 독서 · 문서 열람 도중 남긴 실시간 조각 메모입니다.',
+          '> `관제탑`, `교양 서재`, `BOOX 팔마 위젯 앱`에서 양방향 동기화되며, 교양 본진(`culture-curator`) 논의 시작 시 함께 참조합니다.',
+          '',
+          '<!-- READING_MEMOS_START -->',
+          '| ID | 기록 시각 | 구분 | 작품 · 대상 | 위치 · 장면 | 메모 내용 | 상태 |',
+          '| :--- | :---: | :---: | :--- | :--- | :--- | :---: |'
+        ];
+        (items || []).forEach(function (it) {
+          lines.push(
+            '| `' + encodeCellBr(it.id) + '` | `' + encodeCellBr(it.createdAt || '') + '` | `' + encodeCellBr(it.category || '도서') + '` | ' +
+            encodeCellBr(it.work || '자유 메모') + ' | ' + (it.loc ? encodeCellBr(it.loc) : '-') + ' | ' + encodeCellBr(it.text || '') + ' | `활성` |'
+          );
+        });
+        lines.push('<!-- READING_MEMOS_END -->');
+        lines.push('');
+        return lines.join('\n');
+      }
+
+      function getBundleReadingMemosMd() {
+        var b = state.bundle;
+        if (!b || !b.repos || !b.repos[CULTURE_REPO_FULL] || !b.repos[CULTURE_REPO_FULL].files) return '';
+        return b.repos[CULTURE_REPO_FULL].files[READING_MEMOS_PATH] || '';
+      }
+
+      function getMergedReadingMemos() {
+        var store = loadReadingMemoStore();
+        var remoteItems = parseReadingMemosMd(getBundleReadingMemosMd());
+        var byId = {};
+        var order = [];
+
+        store.items.forEach(function (it) {
+          if (!it || !it.id || store.deletedIds[it.id]) return;
+          byId[it.id] = it;
+          order.push(it.id);
+        });
+        remoteItems.forEach(function (it) {
+          if (!it || !it.id || store.deletedIds[it.id]) return;
+          if (!byId[it.id]) {
+            byId[it.id] = it;
+            order.push(it.id);
+          }
+        });
+
+        return order.map(function (id) { return byId[id]; });
+      }
+
+      function getReadingMemoDirtyCount() {
+        var store = loadReadingMemoStore();
+        var unsynced = store.items.filter(function (it) { return !it.synced; }).length;
+        var deleted = Object.keys(store.deletedIds || {}).length;
+        return unsynced + deleted + (store.dirty ? 1 : 0);
+      }
+
+      function getSuggestedReadingWorks() {
+        var out = [];
+        var seen = {};
+        function pushWork(cat, title) {
+          var t = String(title || '').trim();
+          if (!t || seen[t]) return;
+          seen[t] = true;
+          out.push({ category: cat || '도서', title: t });
+        }
+
+        // 1. Currently open document in Control Tower Reader (if in docs reader view)
+        if (state.activeTab === 'docs' && state.docStage === 'reader' && state.parsed && state.activeDocId) {
+          var curDoc = (state.parsed.docs || []).find(function (d) { return d.id === state.activeDocId; });
+          if (curDoc && curDoc.title) {
+            var dCat = curDoc.repo === 'paja-a/culture-archive' ? '이론' : '문서';
+            pushWork(dCat, curDoc.title);
+          }
+        }
+
+        // 2. Active slots from culture-archive/tracker.md
+        var b = state.bundle;
+        var trackerMd = (b && b.repos && b.repos[CULTURE_REPO_FULL] && b.repos[CULTURE_REPO_FULL].files && b.repos[CULTURE_REPO_FULL].files['tracker.md']) || '';
+        if (trackerMd) {
+          var tables = parseMarkdownTables(trackerMd);
+          tables.forEach(function (t) {
+            if (t.heading.indexOf('현재 진행 슬롯') >= 0) {
+              t.rows.forEach(function (r) {
+                if (r.length < 3) return;
+                var c0 = stripMdInline(r[0]);
+                var wRaw = stripMdInline(r[2]);
+                if (!wRaw || wRaw.charAt(0) === '(' || wRaw.indexOf('신규 배정') >= 0) return;
+                var cat = c0.indexOf('영화') >= 0 ? '영화' : (c0.indexOf('참고') >= 0 ? '이론' : '도서');
+                var pIdx = wRaw.indexOf('(');
+                var cleanT = (pIdx > 0 ? wRaw.slice(0, pIdx) : wRaw).trim();
+                pushWork(cat, cleanT);
+              });
+            }
+          });
+        }
+
+        // 3. Works already present in memos
+        getMergedReadingMemos().forEach(function (m) {
+          pushWork(m.category, m.work);
+        });
+
+        return out.slice(0, 8);
+      }
+
+      function formatMemoSharePacket(items, titleHint) {
+        if (!items || !items.length) return '';
+        var byWork = {};
+        var workOrder = [];
+        items.forEach(function (m) {
+          var key = '[' + (m.category || '메모') + '] ' + (m.work || '자유 메모');
+          if (!byWork[key]) {
+            byWork[key] = [];
+            workOrder.push(key);
+          }
+          byWork[key].push(m);
+        });
+
+        var lines = [];
+        if (workOrder.length === 1) {
+          lines.push('### ' + workOrder[0] + ' — 감상·독서 메모 (' + items.length + '건)');
+          byWork[workOrder[0]].forEach(function (m) {
+            var locPart = m.loc ? ('[' + m.loc + '] ') : '';
+            var timePart = m.createdAt ? (' (' + m.createdAt + ')') : '';
+            lines.push('- ' + locPart + m.text.replace(/\n+/g, ' / ') + timePart);
+          });
+        } else {
+          lines.push('### 감상·독서 실시간 메모 모음 (' + (titleHint || ('총 ' + items.length + '건')) + ')');
+          workOrder.forEach(function (wk) {
+            lines.push('\n#### ' + wk);
+            byWork[wk].forEach(function (m) {
+              var locPart = m.loc ? ('[' + m.loc + '] ') : '';
+              lines.push('- ' + locPart + m.text.replace(/\n+/g, ' / '));
+            });
+          });
+        }
+        return lines.join('\n');
+      }
+
+      function shareOrCopyMemoText(packet, shareTitle) {
+        if (!packet) {
+          showToast('공유할 메모가 없습니다');
+          return;
+        }
+        if (navigator.share) {
+          navigator.share({
+            title: shareTitle || '감상·독서 메모',
+            text: packet
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyTextToClipboard(packet, '공유할 메모를 클립보드에 복사했습니다', '클립보드 복사가 차단되었습니다');
+          });
+          return;
+        }
+        copyTextToClipboard(packet, '공유 시트 미지원 브라우저 · 클립보드에 복사했습니다', '클립보드 복사가 차단되었습니다');
+      }
+
+      function refreshReadingMemoUI() {
+        var all = getMergedReadingMemos();
+        var dirty = getReadingMemoDirtyCount() > 0;
+
+        var mastBadge = document.getElementById('rm-mast-count');
+        if (mastBadge) {
+          if (all.length > 0 || dirty) {
+            mastBadge.style.display = 'inline-flex';
+            mastBadge.textContent = String(all.length);
+            mastBadge.classList.toggle('dirty', dirty);
+          } else {
+            mastBadge.style.display = 'none';
+          }
+        }
+
+        var todaySub = document.getElementById('today-rm-summary');
+        if (todaySub) {
+          if (all.length > 0) {
+            var latest = all[0];
+            todaySub.textContent = all.length + '건 기록됨 · 최근 [' + latest.work + '] ' + (dirty ? '(GitHub 미저장)' : '(동기화됨)');
+          } else {
+            todaySub.textContent = '영화 · 책 · 문서 보며 조각 메모 & 바로 공유';
+          }
+        }
+
+        var syncBtn = document.getElementById('rm-github-sync-btn');
+        if (syncBtn) {
+          syncBtn.textContent = rmUi.syncing ? '저장 중…' : (dirty ? 'GitHub 저장 ●' : 'GitHub 동기화');
+        }
+
+        // Quick Work Chips
+        var quickWrap = document.getElementById('rm-quick-works');
+        if (quickWrap) {
+          var suggestions = getSuggestedReadingWorks();
+          var curWorkVal = (document.getElementById('rm-work-input') && document.getElementById('rm-work-input').value || '').trim();
+          if (suggestions.length > 0) {
+            quickWrap.style.display = 'flex';
+            quickWrap.innerHTML = suggestions.map(function (s) {
+              var active = curWorkVal === s.title;
+              return '<button type="button" class="rm-work-chip' + (active ? ' active' : '') + '" data-rm-pick-work="' + esc(s.title) + '" data-rm-pick-cat="' + esc(s.category) + '">' +
+                esc(s.category + ' · ' + s.title) +
+              '</button>';
+            }).join('');
+          } else {
+            quickWrap.style.display = 'none';
+            quickWrap.innerHTML = '';
+          }
+        }
+
+        // Filter Pills
+        var worksCount = {};
+        var workNames = [];
+        all.forEach(function (m) {
+          var w = m.work || '자유 메모';
+          if (!worksCount[w]) {
+            worksCount[w] = 0;
+            workNames.push(w);
+          }
+          worksCount[w]++;
+        });
+        if (rmUi.filterWork !== 'ALL' && !worksCount[rmUi.filterWork]) {
+          rmUi.filterWork = 'ALL';
+        }
+
+        var filterEl = document.getElementById('rm-filter-pills');
+        if (filterEl) {
+          var pillsHtml = '<button type="button" class="rm-work-chip' + (rmUi.filterWork === 'ALL' ? ' active' : '') + '" data-rm-filter="ALL">전체 ' + all.length + '</button>';
+          workNames.forEach(function (w) {
+            pillsHtml += '<button type="button" class="rm-work-chip' + (rmUi.filterWork === w ? ' active' : '') + '" data-rm-filter="' + esc(w) + '">' + esc(w) + ' ' + worksCount[w] + '</button>';
+          });
+          filterEl.innerHTML = pillsHtml;
+        }
+
+        // Grouped List
+        var listEl = document.getElementById('rm-list-container');
+        if (!listEl) return;
+        var filtered = rmUi.filterWork === 'ALL'
+          ? all
+          : all.filter(function (m) { return (m.work || '자유 메모') === rmUi.filterWork; });
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="day-empty" style="height:96px;">아직 남긴 감상·독서 메모가 없습니다. 위 입력창에 짧은 문장이나 의문을 바로 적어 두세요.</div>';
+          return;
+        }
+
+        var groups = {};
+        var groupOrder = [];
+        filtered.forEach(function (m) {
+          var gKey = m.work || '자유 메모';
+          if (!groups[gKey]) {
+            groups[gKey] = { category: m.category || '도서', work: gKey, items: [] };
+            groupOrder.push(gKey);
+          }
+          groups[gKey].items.push(m);
+        });
+
+        listEl.innerHTML = groupOrder.map(function (gk) {
+          var g = groups[gk];
+          return '<div class="rm-group">' +
+            '<div class="rm-group-head">' +
+              '<div class="rm-group-title">[' + esc(g.category) + '] ' + esc(g.work) + ' <span class="num-tab" style="font-weight:500;color:var(--ink-muted);font-size:12px;">(' + g.items.length + ')</span></div>' +
+              '<div class="rm-group-actions">' +
+                '<button type="button" class="rm-mini-btn" data-rm-share-work="' + esc(g.work) + '">작품 공유</button>' +
+                '<button type="button" class="rm-mini-btn" data-rm-copy-work="' + esc(g.work) + '">복사</button>' +
+              '</div>' +
+            '</div>' +
+            g.items.map(function (it) {
+              return '<div class="rm-item">' +
+                '<div class="rm-item-top">' +
+                  '<div>' +
+                    (it.loc ? ('<span class="rm-loc-tag">' + esc(it.loc) + '</span>') : '') +
+                    '<span class="num-tab">' + esc(it.createdAt || '') + '</span>' +
+                    (!it.synced ? ' <span style="color:var(--accent);font-weight:700;">· 미동기화</span>' : '') +
+                  '</div>' +
+                  '<div class="rm-item-actions">' +
+                    '<button type="button" class="rm-mini-btn" style="height:22px;padding:0 6px;" data-rm-share-one="' + esc(it.id) + '">공유</button>' +
+                    '<button type="button" class="rm-mini-btn" style="height:22px;padding:0 6px;" data-rm-copy-one="' + esc(it.id) + '">복사</button>' +
+                    '<button type="button" class="rm-mini-btn" style="height:22px;padding:0 6px;" data-rm-edit-one="' + esc(it.id) + '">수정</button>' +
+                    '<button type="button" class="rm-mini-btn" style="height:22px;padding:0 6px;" data-rm-del-one="' + esc(it.id) + '">×</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="rm-item-body">' + esc(it.text) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+        }).join('');
+      }
+
+      function openReadingMemoPad(contextMode) {
+        var backdrop = document.getElementById('reading-memo-backdrop');
+        if (!backdrop) return;
+        var workInp = document.getElementById('rm-work-input');
+        var catSel = document.getElementById('rm-cat-select');
+
+        if (contextMode === 'doc' && state.parsed && state.activeDocId) {
+          var curDoc = (state.parsed.docs || []).find(function (d) { return d.id === state.activeDocId; });
+          if (curDoc && curDoc.title) {
+            workInp.value = curDoc.title;
+            catSel.value = curDoc.repo === 'paja-a/culture-archive' ? '이론' : '문서';
+          }
+        } else if (!workInp.value.trim()) {
+          var suggestions = getSuggestedReadingWorks();
+          if (suggestions.length > 0) {
+            workInp.value = suggestions[0].title;
+            catSel.value = suggestions[0].category;
+          }
+        }
+
+        refreshReadingMemoUI();
+        backdrop.classList.add('open');
+        setTimeout(function () {
+          var bodyInp = document.getElementById('rm-body-input');
+          if (bodyInp) bodyInp.focus();
+        }, 30);
+      }
+
+      function closeReadingMemoPad() {
+        var backdrop = document.getElementById('reading-memo-backdrop');
+        if (backdrop) backdrop.classList.remove('open');
+      }
+
+      function resetReadingMemoEditState() {
+        rmUi.editingId = null;
+        var ind = document.getElementById('rm-edit-indicator');
+        var cancelBtn = document.getElementById('rm-cancel-edit-btn');
+        var subBtn = document.getElementById('rm-submit-btn');
+        if (ind) ind.textContent = '이 기기에 즉시 저장되며 교양 서재와 공유됩니다.';
+        if (cancelBtn) cancelBtn.style.display = 'none';
+        if (subBtn) subBtn.textContent = '+ 메모 남기기';
+      }
+
+      async function syncReadingMemosToGithub() {
+        if (rmUi.syncing) return;
+        var pat = getPat();
+        if (!pat) {
+          showToast('먼저 우측 상단 동기화에서 마스터 토큰을 연결해 주세요');
+          return;
+        }
+        rmUi.syncing = true;
+        refreshReadingMemoUI();
+
+        var apiUrl = 'https://api.github.com/repos/' + CULTURE_REPO_FULL + '/contents/' + READING_MEMOS_PATH;
+        try {
+          var getRes = await fetch(apiUrl + '?ref=main', {
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': 'Bearer ' + pat
+            },
+            cache: 'no-store'
+          });
+
+          var remoteSha = '';
+          var remoteItems = [];
+          if (getRes.ok) {
+            var meta = await getRes.json();
+            remoteSha = meta.sha || '';
+            var rawMd = decodeUtf8Base64(meta.content || '');
+            remoteItems = parseReadingMemosMd(rawMd);
+          } else if (getRes.status !== 404) {
+            throw new Error('HTTP ' + getRes.status);
+          }
+
+          var store = loadReadingMemoStore();
+          var mergedById = {};
+          var mergedOrder = [];
+
+          store.items.forEach(function (it) {
+            if (!it || !it.id || store.deletedIds[it.id]) return;
+            mergedById[it.id] = Object.assign({}, it, { synced: true });
+            mergedOrder.push(it.id);
+          });
+          remoteItems.forEach(function (it) {
+            if (!it || !it.id || store.deletedIds[it.id]) return;
+            if (!mergedById[it.id]) {
+              mergedById[it.id] = Object.assign({}, it, { synced: true });
+              mergedOrder.push(it.id);
+            }
+          });
+
+          var finalItems = mergedOrder.map(function (id) { return mergedById[id]; });
+          var nextMd = buildReadingMemosMd(finalItems);
+
+          var bodyObj = {
+            message: 'chore(memo): 감상·독서 실시간 메모장 동기화 (' + finalItems.length + '건)',
+            content: encodeUtf8Base64(nextMd),
+            branch: 'main'
+          };
+          if (remoteSha) bodyObj.sha = remoteSha;
+
+          var putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: {
+              'Accept': 'application/vnd.github+json',
+              'Authorization': 'Bearer ' + pat,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(bodyObj)
+          });
+          if (!putRes.ok) {
+            throw new Error('HTTP ' + putRes.status + ' (토큰에 culture-archive Write 권한이 있는지 확인해 주세요)');
+          }
+
+          if (state.bundle && state.bundle.repos && state.bundle.repos[CULTURE_REPO_FULL] && state.bundle.repos[CULTURE_REPO_FULL].files) {
+            state.bundle.repos[CULTURE_REPO_FULL].files[READING_MEMOS_PATH] = nextMd;
+            saveBundleCache(state.bundle);
+          }
+          saveReadingMemoStore({ items: finalItems, deletedIds: {}, dirty: false });
+          showToast('감상·독서 메모장을 GitHub(culture-archive)에 저장했습니다');
+        } catch (err) {
+          showToast('메모 동기화 실패: ' + err.message);
+        } finally {
+          rmUi.syncing = false;
+          refreshReadingMemoUI();
+        }
+      }
+
+      document.getElementById('open-reading-memo-btn').addEventListener('click', function () {
+        openReadingMemoPad('default');
+      });
+      document.getElementById('rm-close-btn').addEventListener('click', closeReadingMemoPad);
+      document.getElementById('reading-memo-backdrop').addEventListener('click', function (ev) {
+        if (ev.target === this) closeReadingMemoPad();
+      });
+
+      document.getElementById('rm-form').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var cat = document.getElementById('rm-cat-select').value || '도서';
+        var work = (document.getElementById('rm-work-input').value || '').trim() || '자유 메모';
+        var loc = (document.getElementById('rm-loc-input').value || '').trim();
+        var body = (document.getElementById('rm-body-input').value || '').trim();
+        if (!body) {
+          showToast('메모 내용을 입력해 주세요');
+          return;
+        }
+
+        var store = loadReadingMemoStore();
+        var allNow = getMergedReadingMemos();
+        var kst = getKstNowParts();
+
+        if (rmUi.editingId) {
+          var updated = false;
+          allNow = allNow.map(function (it) {
+            if (it.id === rmUi.editingId) {
+              updated = true;
+              return {
+                id: it.id,
+                createdAt: it.createdAt || (kst.mmDd + ' ' + kst.hm),
+                category: cat,
+                work: work,
+                loc: loc,
+                text: body,
+                synced: false
+              };
+            }
+            return it;
+          });
+          if (updated) {
+            store.items = allNow;
+            store.dirty = true;
+            saveReadingMemoStore(store);
+            showToast('메모를 수정했습니다');
+          }
+          resetReadingMemoEditState();
+        } else {
+          var newId = 'M-' + Date.now().toString(36).slice(-5).toUpperCase();
+          var newItem = {
+            id: newId,
+            createdAt: kst.mmDd + ' ' + kst.hm,
+            category: cat,
+            work: work,
+            loc: loc,
+            text: body,
+            synced: false
+          };
+          store.items = [newItem].concat(allNow);
+          store.dirty = true;
+          saveReadingMemoStore(store);
+          showToast('메모를 기록했습니다');
+        }
+
+        document.getElementById('rm-loc-input').value = '';
+        document.getElementById('rm-body-input').value = '';
+        refreshReadingMemoUI();
+      });
+
+      document.getElementById('rm-body-input').addEventListener('keydown', function (ev) {
+        if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') {
+          ev.preventDefault();
+          document.getElementById('rm-form').dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+      });
+
+      document.getElementById('rm-cancel-edit-btn').addEventListener('click', function () {
+        resetReadingMemoEditState();
+        document.getElementById('rm-loc-input').value = '';
+        document.getElementById('rm-body-input').value = '';
+      });
+
+      document.getElementById('rm-github-sync-btn').addEventListener('click', syncReadingMemosToGithub);
+
+      document.getElementById('rm-share-filtered-btn').addEventListener('click', function () {
+        var all = getMergedReadingMemos();
+        var list = rmUi.filterWork === 'ALL' ? all : all.filter(function (m) { return m.work === rmUi.filterWork; });
+        shareOrCopyMemoText(formatMemoSharePacket(list, rmUi.filterWork === 'ALL' ? '' : rmUi.filterWork), '감상·독서 메모');
+      });
+
+      document.getElementById('rm-copy-filtered-btn').addEventListener('click', function () {
+        var all = getMergedReadingMemos();
+        var list = rmUi.filterWork === 'ALL' ? all : all.filter(function (m) { return m.work === rmUi.filterWork; });
+        var pkt = formatMemoSharePacket(list, rmUi.filterWork === 'ALL' ? '' : rmUi.filterWork);
+        if (!pkt) { showToast('복사할 메모가 없습니다'); return; }
+        copyTextToClipboard(pkt, '채팅방·공유용 마크다운으로 복사했습니다', '클립보드 복사가 차단되었습니다');
+      });
+
+      document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        var openTrigger = t.closest('[data-open-rm]');
+        if (openTrigger) {
+          openReadingMemoPad(openTrigger.getAttribute('data-open-rm') || 'default');
+          return;
+        }
+        var pickBtn = t.closest('[data-rm-pick-work]');
+        if (pickBtn) {
+          document.getElementById('rm-work-input').value = pickBtn.getAttribute('data-rm-pick-work') || '';
+          document.getElementById('rm-cat-select').value = pickBtn.getAttribute('data-rm-pick-cat') || '도서';
+          refreshReadingMemoUI();
+          document.getElementById('rm-body-input').focus();
+          return;
+        }
+        var filtBtn = t.closest('[data-rm-filter]');
+        if (filtBtn) {
+          rmUi.filterWork = filtBtn.getAttribute('data-rm-filter') || 'ALL';
+          refreshReadingMemoUI();
+          return;
+        }
+        var shareWorkBtn = t.closest('[data-rm-share-work]');
+        if (shareWorkBtn) {
+          var wk = shareWorkBtn.getAttribute('data-rm-share-work');
+          var wItems = getMergedReadingMemos().filter(function (m) { return m.work === wk; });
+          shareOrCopyMemoText(formatMemoSharePacket(wItems, wk), wk + ' 메모');
+          return;
+        }
+        var copyWorkBtn = t.closest('[data-rm-copy-work]');
+        if (copyWorkBtn) {
+          var wk2 = copyWorkBtn.getAttribute('data-rm-copy-work');
+          var wItems2 = getMergedReadingMemos().filter(function (m) { return m.work === wk2; });
+          copyTextToClipboard(formatMemoSharePacket(wItems2, wk2), '[' + wk2 + '] 메모 전체를 복사했습니다', '클립보드 복사가 차단되었습니다');
+          return;
+        }
+        var shareOneBtn = t.closest('[data-rm-share-one]');
+        if (shareOneBtn) {
+          var sid = shareOneBtn.getAttribute('data-rm-share-one');
+          var sItem = getMergedReadingMemos().find(function (m) { return m.id === sid; });
+          if (sItem) {
+            var onePkt = '[' + sItem.work + (sItem.loc ? (' · ' + sItem.loc) : '') + ']\n' + sItem.text;
+            shareOrCopyMemoText(onePkt, sItem.work);
+          }
+          return;
+        }
+        var copyOneBtn = t.closest('[data-rm-copy-one]');
+        if (copyOneBtn) {
+          var cid = copyOneBtn.getAttribute('data-rm-copy-one');
+          var cItem = getMergedReadingMemos().find(function (m) { return m.id === cid; });
+          if (cItem) {
+            var cPkt = '[' + cItem.work + (cItem.loc ? (' · ' + cItem.loc) : '') + '] ' + cItem.text;
+            copyTextToClipboard(cPkt, '메모를 복사했습니다', '클립보드 복사가 차단되었습니다');
+          }
+          return;
+        }
+        var editOneBtn = t.closest('[data-rm-edit-one]');
+        if (editOneBtn) {
+          var eid = editOneBtn.getAttribute('data-rm-edit-one');
+          var eItem = getMergedReadingMemos().find(function (m) { return m.id === eid; });
+          if (eItem) {
+            rmUi.editingId = eItem.id;
+            document.getElementById('rm-cat-select').value = eItem.category || '도서';
+            document.getElementById('rm-work-input').value = eItem.work || '';
+            document.getElementById('rm-loc-input').value = eItem.loc || '';
+            document.getElementById('rm-body-input').value = eItem.text || '';
+            document.getElementById('rm-edit-indicator').textContent = '선택한 메모를 수정 중입니다.';
+            document.getElementById('rm-cancel-edit-btn').style.display = 'inline-block';
+            document.getElementById('rm-submit-btn').textContent = '수정 반영';
+            document.getElementById('rm-body-input').focus();
+          }
+          return;
+        }
+        var delOneBtn = t.closest('[data-rm-del-one]');
+        if (delOneBtn) {
+          var did = delOneBtn.getAttribute('data-rm-del-one');
+          var store2 = loadReadingMemoStore();
+          var remaining = getMergedReadingMemos().filter(function (m) { return m.id !== did; });
+          store2.items = remaining;
+          store2.deletedIds[did] = true;
+          store2.dirty = true;
+          saveReadingMemoStore(store2);
+          if (rmUi.editingId === did) resetReadingMemoEditState();
+          refreshReadingMemoUI();
+          showToast('메모를 삭제했습니다');
+          return;
+        }
+      });
+
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === LS_READING_MEMOS) refreshReadingMemoUI();
+      });
+
+      refreshReadingMemoUI();
       bootDataSources();
     })();
   </script>
