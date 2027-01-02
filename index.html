@@ -5943,11 +5943,15 @@
         <button type="button" class="btn-secondary" id="copy-ios-widget-btn" style="width:100%;">iOS 위젯 코드 복사 (토큰 자동 포함)</button>
       </div>
       <div style="margin-top:10px;padding:12px;background:var(--bg);border:1px solid var(--card-border);border-radius:var(--r-md);">
-        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">BOOX 팔마 2 프로 독서 위젯 · 대기화면 (.apk)</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;">BOOX 팔마 2 프로 서재 위젯 · 대기화면 (.apk v1.4)</div>
         <div style="font-size:12px;line-height:1.55;color:var(--ink-muted);margin-bottom:10px;">
-          팔마 브라우저에서 내려받아 설치하면 1비트 E-Ink 홈 위젯(<code>4×5</code> · 타이머·연속일·미니달력·주간체크·1비트 표지)과 <code>Locked</code> 잠금화면 이미지(<code>Pictures/Screensaver/palma_lockscreen.png</code>) 자동 출력을 지원합니다.
+          설치 후 아래 <strong>서재 앱 자동 연결</strong>만 누르면 토큰을 직접 입력할 필요 없이 트래커 진행 도서 3권·컬러 표지·독서 메모장이 관제탑과 바로 연결됩니다. (설치 직후 팔마에서 <code>서재</code> 아이콘 길게 누르기 → <code>동결 해제</code> 1회 필수)
         </div>
-        <a href="./downloads/palma-reading-widget.apk" download="palma-reading-widget.apk" class="btn-secondary" style="display:flex;align-items:center;justify-content:center;width:100%;text-decoration:none;">팔마 서재 위젯 .apk 다운로드</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="./downloads/palma-reading-widget.apk" download="palma-reading-widget.apk" class="btn-secondary" style="flex:1;min-width:140px;display:flex;align-items:center;justify-content:center;text-decoration:none;">1. 서재 .apk 다운로드</a>
+          <button type="button" class="btn-primary" id="pair-palma-app-btn" style="flex:1;min-width:140px;">2. 서재 앱 자동 연결</button>
+          <button type="button" class="btn-secondary" id="pair-palma-qr-btn">팔마 QR</button>
+        </div>
       </div>
     </div>
   </div>
@@ -12567,6 +12571,13 @@
         var hashToken = ingestHashPat();
         var pat = hashToken || getPat();
         if (hashToken) showToast('다른 기기 마스터 토큰 저장 완료 · 동기화 중...');
+        if (pendingPalmaPair) {
+          if (pat) {
+            showPalmaHandoffBanner(pat, true);
+          } else {
+            showToast('아이폰·PC 관제탑 [동기화 → 팔마 QR]을 스캔하거나 토큰을 1회 연결해 주세요');
+          }
+        }
 
         var cached = loadJSON(LS_CACHE, null);
         if (cached && cached.files && Object.keys(cached.files).length > 0) {
@@ -13204,6 +13215,62 @@
         if (e.target === this) closeSyncSheet();
       });
 
+      var pendingPalmaPair = /[?&]pair_palma=1\b/.test(window.location.search || '');
+
+      function buildPalmaDeepLink(pat) {
+        return 'palmawidget://pair?pat=' + encodeURIComponent(String(pat || '').trim());
+      }
+
+      function showPalmaHandoffBanner(pat, autoRedirect) {
+        var cleaned = String(pat || '').trim();
+        if (!cleaned) return;
+        pendingPalmaPair = false;
+        try {
+          if (/[?&]pair_palma=1\b/.test(window.location.search || '')) {
+            var nextSearch = (window.location.search || '').replace(/([?&])pair_palma=1(&|$)/, function (_, p1, p2) {
+              return (p1 === '?' && p2 === '&') ? '?' : (p2 === '&' ? '&' : '');
+            });
+            history.replaceState(null, '', window.location.pathname + nextSearch + (window.location.hash || ''));
+          }
+        } catch (e) {}
+
+        var deepUrl = buildPalmaDeepLink(cleaned);
+        var existing = document.getElementById('palma-handoff-bar');
+        if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+
+        var bar = document.createElement('div');
+        bar.id = 'palma-handoff-bar';
+        bar.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:9999;background:var(--surface,#fff);color:var(--ink,#111);border:2px solid var(--ink,#111);border-radius:12px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,0.12);display:flex;flex-direction:column;gap:10px;max-width:460px;margin:0 auto;';
+        bar.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+            '<strong style="font-size:14px;">팔마 [서재] 위젯 자동 연결</strong>' +
+            '<button type="button" id="palma-handoff-close" style="background:none;border:none;font-size:18px;line-height:1;cursor:pointer;color:var(--ink,#111);padding:2px 6px;" aria-label="닫기">×</button>' +
+          '</div>' +
+          '<div style="font-size:12.5px;line-height:1.5;color:var(--ink-muted,#444);">자동으로 앱이 열리지 않으면 아래 버튼을 한 번 눌러 주세요. 토큰과 진행 도서·표지가 바로 동기화됩니다.</div>' +
+          '<a id="palma-handoff-link" class="btn-primary" style="display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;padding:10px 12px;">서재 앱으로 돌아가 자동 연결</a>';
+        document.body.appendChild(bar);
+        var linkEl = document.getElementById('palma-handoff-link');
+        if (linkEl) linkEl.setAttribute('href', deepUrl);
+        var closeEl = document.getElementById('palma-handoff-close');
+        if (closeEl) {
+          closeEl.addEventListener('click', function () {
+            if (bar.parentNode) bar.parentNode.removeChild(bar);
+          });
+        }
+        if (autoRedirect) {
+          var fireDeepLink = function () {
+            setTimeout(function () {
+              try { window.location.href = deepUrl; } catch (e) {}
+            }, 220);
+          };
+          if (document.readyState === 'complete') {
+            fireDeepLink();
+          } else {
+            window.addEventListener('load', fireDeepLink, { once: true });
+          }
+        }
+      }
+
       async function handleConnectPat(patVal) {
         var cleaned = String(patVal || '').trim();
         if (!cleaned) { showToast('토큰을 입력해 주세요'); return; }
@@ -13215,6 +13282,9 @@
           switchTab(state.activeTab || 'today', false);
           closeSyncSheet();
           showToast('전체 저장소 실시간 동기화 완료');
+          if (pendingPalmaPair) {
+            showPalmaHandoffBanner(cleaned, true);
+          }
         } catch (err) {
           showToast('동기화 실패: ' + err.message);
         }
@@ -13229,11 +13299,45 @@
         handleConnectPat(document.getElementById('sync-pat-input').value);
       });
 
-      function buildPairingUrl(pat) {
-        var base = (window.location.origin === 'https://paja-a.github.io')
-          ? 'https://paja-a.github.io/'
-          : 'https://paja-a.github.io/';
-        return base + '#pat=' + encodeURIComponent(pat.trim());
+      function buildPairingUrl(pat, forPalmaApp) {
+        var base = 'https://paja-a.github.io/';
+        return base + (forPalmaApp ? '?pair_palma=1' : '') + '#pat=' + encodeURIComponent(pat.trim());
+      }
+
+      var pairPalmaAppBtn = document.getElementById('pair-palma-app-btn');
+      if (pairPalmaAppBtn) {
+        pairPalmaAppBtn.addEventListener('click', function () {
+          var pat = (document.getElementById('sync-pat-input').value || getPat() || '').trim();
+          if (!pat) {
+            showToast('먼저 마스터 토큰을 입력·저장해 주세요');
+            return;
+          }
+          savePat(pat);
+          showPalmaHandoffBanner(pat, true);
+        });
+      }
+
+      var lastQrForPalma = false;
+      var pairPalmaQrBtn = document.getElementById('pair-palma-qr-btn');
+      if (pairPalmaQrBtn) {
+        pairPalmaQrBtn.addEventListener('click', function () {
+          var panel = document.getElementById('qr-panel');
+          var pat = (document.getElementById('sync-pat-input').value || getPat() || '').trim();
+          if (!pat) {
+            showToast('먼저 마스터 토큰을 입력해 주세요');
+            return;
+          }
+          lastQrForPalma = true;
+          var url = buildPairingUrl(pat, true);
+          var svg = makeQrSvg(url);
+          if (!svg) {
+            showToast('토큰 길이가 QR 최대 용량을 초과했습니다');
+            return;
+          }
+          document.getElementById('qr-frame').innerHTML = svg;
+          panel.classList.add('open');
+          showToast('팔마 카메라로 스캔하면 관제탑과 서재 앱이 함께 연결됩니다');
+        });
       }
 
       document.getElementById('sync-qr-toggle-btn').addEventListener('click', function () {
@@ -13243,11 +13347,12 @@
           showToast('먼저 마스터 토큰을 입력해 주세요');
           return;
         }
-        if (panel.classList.contains('open')) {
+        if (panel.classList.contains('open') && !lastQrForPalma) {
           panel.classList.remove('open');
           return;
         }
-        var url = buildPairingUrl(pat);
+        lastQrForPalma = false;
+        var url = buildPairingUrl(pat, false);
         var svg = makeQrSvg(url);
         if (!svg) {
           showToast('토큰 길이가 QR 최대 용량을 초과했습니다');
@@ -13260,10 +13365,10 @@
       document.getElementById('copy-pair-link-btn').addEventListener('click', function () {
         var pat = (document.getElementById('sync-pat-input').value || getPat() || '').trim();
         if (!pat) { showToast('먼저 마스터 토큰을 입력해 주세요'); return; }
-        var url = buildPairingUrl(pat);
+        var url = buildPairingUrl(pat, lastQrForPalma);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(function () {
-            showToast('기기 연결 링크를 복사했습니다');
+            showToast(lastQrForPalma ? '팔마 자동 연결 링크를 복사했습니다' : '기기 연결 링크를 복사했습니다');
           }).catch(function () {
             showToast('클립보드 복사가 차단되었습니다');
           });
